@@ -41,3 +41,5 @@ jobs:
         run: |
           for f in tools/*.mjs khung/tools/*.mjs khung/web/shared/*.js; do node --check "$f"; done
           for f in tools/*.py; do python3 -I -m py_compile "$f"; done
+      - name: Kiểm thử lõi game
+        run: node --test tests/*.test.mjs
