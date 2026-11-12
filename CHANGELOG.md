@@ -19,6 +19,7 @@
   sản thương hiệu (12/11/2026).
 
 ### Thay đổi
+- `danh-muc.json`: `ban-do-3d` đổi thành `nuicam3d` (Núi Cấm 3D, `nuicam3d.tsudev.com`) theo phiếu 20261112-03 (12/11/2026).
 - `danh-muc.json`: mô tả `chu-chim-vo-canh` theo bản sắc Núi Cấm mới (12/11/2026).
 - `sinh-thuong-hieu.mjs`: tuỳ chọn `--dich <thư-mục-con>` (mặc định `web`), chặn ghi ra ngoài repo game; ghi chú
   `ban-do-3d` trong `danh-muc.json` cập nhật sau khi phiếu 20261112-01 hoàn tất (12/11/2026).

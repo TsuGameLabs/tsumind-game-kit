@@ -19,6 +19,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - Phiếu 20261112-03 ĐÓNG: `ban-do-3d` -> `nuicam3d` (Núi Cấm 3D) trong danh mục, README, AGENTS; sinh thử
+  thương hiệu id mới đạt.
 - 12/11/2026 - Phiếu 20261112-02 ĐÓNG: GĐ3 phiếu danh mục gửi repo `tsudev`; GĐ4 `data-theme` / `data-platform` 5 game,
   xin-chao nút header + lớp phủ, `kiem-tra` chặn tái phát; GĐ5 chu-chim bản sắc Núi Cấm, xin-chao hình nền, noi-hinh gỡ
   `sdk/`, xoá 2 thư mục backup, bổ sung đề xuất thương hiệu ở `tsudev-standards`. 5 game đã deploy production.

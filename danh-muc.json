@@ -88,19 +88,19 @@
       "hang": "C"
     },
     {
-      "id": "ban-do-3d",
-      "ten": "Bản đồ 3D Núi Cấm",
+      "id": "nuicam3d",
+      "ten": "Núi Cấm 3D",
       "the_loai": "Trò chơi thế giới mở 3D",
       "mo_ta": "Tham quan xã Núi Cấm trong thế giới 3D (three.js + Rapier), có studio World Editor riêng.",
-      "repo": "TsuGameLabs/tsudev-ban-do-3d",
-      "thu_muc": "tsudev-ban-do-3d",
+      "repo": "TsuGameLabs/tsudev-nuicam3d",
+      "thu_muc": "tsudev-nuicam3d",
       "kieu": "vite-three-workers",
       "khung_dong_bo": false,
-      "ghi_chu": "Repo có quy trình riêng (vite + three.js + workers, có studio studio-ban-do-3d.tsudev.com); không đồng bộ khung tự động. Tài sản thương hiệu nằm ở public/: sinh bằng `node tools/sinh-thuong-hieu.mjs ban-do-3d --dich public`.",
-      "ten_mien": "https://ban-do-3d.tsudev.com",
+      "ghi_chu": "Repo có quy trình riêng (vite + three.js + workers, có studio studio-nuicam3d.tsudev.com sau Cloudflare Access); không đồng bộ khung tự động. Đổi id từ `ban-do-3d` ngày 12/11/2026 (tên miền, Pages project cũ trả 301; tên nội bộ Worker / D1 / R2 giữ `ban-do-3d`). Tài sản thương hiệu nằm ở public/: sinh bằng `node tools/sinh-thuong-hieu.mjs nuicam3d --dich public`.",
+      "ten_mien": "https://nuicam3d.tsudev.com",
       "trien_khai": {
         "nen_tang": "cloudflare-pages",
-        "project": "tsudev-ban-do-3d",
+        "project": "tsudev-nuicam3d",
         "ngay": "12/11/2026"
       },
       "hang": "A"

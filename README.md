@@ -20,7 +20,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 ├─ tsudev-lat-manh-ghep/               TsuGameLabs/tsudev-lat-manh-ghep
 ├─ tsudev-noi-hinh-giong-nhau/         TsuGameLabs/tsudev-noi-hinh-giong-nhau
 ├─ tsudev-luyen-go-phim/               TsuGameLabs/tsudev-luyen-go-phim
-└─ tsudev-ban-do-3d/                   TsuGameLabs/tsudev-ban-do-3d        (repo tự quản, phiên riêng)
+└─ tsudev-nuicam3d/                    TsuGameLabs/tsudev-nuicam3d         (repo tự quản, phiên riêng)
 ```
 
 1. **Mỗi game một repo private**, vòng đời riêng (phiên bản, phát hành, tên miền `<id>.tsudev.com`). Không monorepo:
@@ -58,8 +58,8 @@ python3 -I tsudev-game-kit/tools/tao-tep-repo.py <id>                       # CS
 node tsudev-game-kit/tools/dong-bo-khung.mjs --apply
 python3 -I tsudev-game-kit/tools/chuan-hoa-tsudev.py <id>
 SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.mjs <id>
-# repo tự quản (vd ban-do-3d): ghi vào thư mục con khác `web/`
-SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.mjs ban-do-3d --dich public
+# repo tự quản (vd nuicam3d): ghi vào thư mục con khác `web/`
+SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.mjs nuicam3d --dich public
 cd tsudev-<id> && mkdir -p scripts && cp ../../tsudev-standards/tsudev-standards/scripts/sync-standards.sh scripts/ \
   && ./scripts/sync-standards.sh --ref <nhãn mới nhất>
 npm run prepare && npm run kiem-tra && npm run check-standards

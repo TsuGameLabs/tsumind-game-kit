@@ -46,7 +46,7 @@ node tools/dong-bo-khung.mjs --check        # khung đã đồng bộ tới mọ
 | --- | --- |
 | `khung/`, `tools/`, `danh-muc.json`, `brand/` | phiên làm việc của repo này |
 | Bản sao khung trong từng repo game | KHÔNG sửa ở repo game - sửa `khung/` rồi `--apply`, commit ở TỪNG repo game |
-| `tsudev-ban-do-3d` | phiên riêng của repo đó: không đồng bộ khung, không sửa hộ - viết phiếu vào `logs/handover/` của nó |
+| `tsudev-nuicam3d` (trước là `tsudev-ban-do-3d`) | phiên riêng của repo đó: không đồng bộ khung, không sửa hộ - viết phiếu vào `logs/handover/` của nó |
 
 ### B.4. Điểm lệch chuẩn đã biết
 
