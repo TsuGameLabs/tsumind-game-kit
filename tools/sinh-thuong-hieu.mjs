@@ -5,18 +5,21 @@
 // Nguồn: brand/nguon/ - bản 512 px ĐÃ QUA dây chuyền chính thức `tsudev-org/tsudev` packages/brand/build-assets.js
 // (xem brand/NGUON.md). Chỉ THU NHỎ (LANCZOS3), không phóng to, không cắt tay.
 //
-// Dùng: node tools/sinh-thuong-hieu.mjs <id-game> [--check]
+// Dùng: node tools/sinh-thuong-hieu.mjs <id-game> [--check] [--dich <thư-mục-con>]
+//   --dich: thư mục con trong repo game nhận tài sản (mặc định `web`; vd `public` cho repo vite tự quản).
 //   cần sharp: `npm i --no-save sharp` trong game-kit, hoặc đặt SHARP_DIR tới node_modules có sharp.
 import { createRequire } from 'node:module'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
+import { dirname, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const NGUON = join(KIT, 'brand', 'nguon')
 const [gid, ...co] = process.argv.slice(2)
 const kiem = co.includes('--check')
-if (!gid) { console.error('Dùng: node tools/sinh-thuong-hieu.mjs <id-game> [--check]'); process.exit(2) }
+const iDich = co.indexOf('--dich')
+const thuMucCon = iDich >= 0 ? co[iDich + 1] : 'web'
+if (!gid || !thuMucCon || thuMucCon.startsWith('--')) { console.error('Dùng: node tools/sinh-thuong-hieu.mjs <id-game> [--check] [--dich <thư-mục-con>]'); process.exit(2) }
 
 const req = createRequire(import.meta.url)
 let sharp
@@ -28,7 +31,12 @@ if (!sharp) { console.error('Thiếu sharp: chạy `npm i --no-save sharp` trong
 const danhMuc = JSON.parse(readFileSync(join(KIT, 'danh-muc.json'), 'utf8'))
 const g = danhMuc.games.find(x => x.id === gid)
 if (!g) { console.error(`Không có ${gid} trong danh-muc.json`); process.exit(2) }
-const WEB = join(KIT, '..', g.thu_muc, 'web')
+const REPO = resolve(KIT, '..', g.thu_muc)
+const WEB = resolve(REPO, thuMucCon)
+// Chặn ghi ra ngoài repo game (đường dẫn tuyệt đối, `..`).
+if (WEB === REPO || !WEB.startsWith(REPO + sep)) { console.error(`--dich phải là thư mục con trong ${g.thu_muc}`); process.exit(2) }
+if (!existsSync(WEB)) { console.error(`Không có thư mục ${g.thu_muc}/${thuMucCon}`); process.exit(2) }
+const NHAN = relative(join(REPO, '..'), WEB).split(sep).join('/')
 
 // Token tsudev v3.5.0 (tokens/tokens.css) - không tự đặt màu.
 const TOKEN = { sang: { nen: '#EEF4FB', chu: '#1C2B3A', phu: '#44607C', link: '#1D4ED8' }, toi: { nen: '#0F1B2D' } }
@@ -121,8 +129,8 @@ const ra = {
 let thieu = 0
 for (const [ten, sinh] of Object.entries(ra)) {
   const dich = join(WEB, ten)
-  if (kiem) { if (!existsSync(dich)) { console.log(`THIẾU ${g.thu_muc}/web/${ten}`); thieu++ } continue }
+  if (kiem) { if (!existsSync(dich)) { console.log(`THIẾU ${NHAN}/${ten}`); thieu++ } continue }
   writeFileSync(dich, await sinh())
-  console.log(`ghi ${g.thu_muc}/web/${ten}`)
+  console.log(`ghi ${NHAN}/${ten}`)
 }
 if (kiem && thieu) process.exit(1)

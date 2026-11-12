@@ -56,6 +56,8 @@ python3 -I tsudev-game-kit/tools/tao-tep-repo.py <id>                       # th
 node tsudev-game-kit/tools/dong-bo-khung.mjs --apply
 python3 -I tsudev-game-kit/tools/chuan-hoa-tsudev.py <id>
 SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.mjs <id>
+# repo tự quản (vd ban-do-3d): ghi vào thư mục con khác `web/`
+SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.mjs ban-do-3d --dich public
 cd tsudev-<id> && mkdir -p scripts && cp ../../tsudev-standards/tsudev-standards/scripts/sync-standards.sh scripts/ \
   && ./scripts/sync-standards.sh --ref <nhãn mới nhất>
 npm run prepare && npm run kiem-tra && npm run check-standards

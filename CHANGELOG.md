@@ -8,6 +8,10 @@
 - Danh mục game, khung dùng chung (`khung/`), công cụ đồng bộ khung, sinh tệp repo, chèn nhận diện tsudev, sinh tài
   sản thương hiệu (12/11/2026).
 
+### Thay đổi
+- `sinh-thuong-hieu.mjs`: tuỳ chọn `--dich <thư-mục-con>` (mặc định `web`), chặn ghi ra ngoài repo game; ghi chú
+  `ban-do-3d` trong `danh-muc.json` cập nhật sau khi phiếu 20261112-01 hoàn tất (12/11/2026).
+
 ### Sửa
 - `kiem-tra`: trong bản build bỏ qua `http://localhost` trần (không cổng, không đường dẫn) - thư viện dùng làm URL gốc
   để phân tích đường dẫn, không gọi mạng; mã nguồn vẫn bắt mọi dạng (12/11/2026).

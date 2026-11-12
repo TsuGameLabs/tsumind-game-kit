@@ -71,7 +71,7 @@
       "thu_muc": "tsudev-ban-do-3d",
       "kieu": "vite-three-workers",
       "khung_dong_bo": false,
-      "ghi_chu": "Repo có quy trình riêng; chuyển vào ~/projects/tsugamelabs/tsudev-ban-do-3d và đổi tên repo theo phiếu 20261112-01 trong logs/handover của repo đó. Không đồng bộ khung tự động.",
+      "ghi_chu": "Repo có quy trình riêng (vite + three.js + workers, có studio studio-ban-do-3d.tsudev.com); không đồng bộ khung tự động. Tài sản thương hiệu nằm ở public/: sinh bằng `node tools/sinh-thuong-hieu.mjs ban-do-3d --dich public`.",
       "ten_mien": "https://ban-do-3d.tsudev.com",
       "hang": "A"
     }
