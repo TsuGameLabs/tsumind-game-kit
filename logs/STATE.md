@@ -7,6 +7,10 @@
 
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
+- [ ] ADR-0001 việc tiếp: chọn nơi công bố bản cài (repo private không có Releases công khai) - đề xuất kho
+  `pkg.tsudev.com` qua phiếu sang repo `tsudev`; chạy workflow `desktop.yml` của luyen-go-phim để kiểm Windows / macOS;
+  sau thí điểm thì làm công cụ sinh `src-tauri/` cho mọi game từ `danh-muc.json`.
+- [ ] Game mới dùng `web/shared/tsudev-game-core.js` ngay từ đầu; game cũ chuyển dần (lưu trữ, vòng lặp, đầu vào).
 - [ ] Chờ phiên repo `tsudev` làm phiếu `~/projects/tsudev/logs/handover/20261112-02_yeu-cau-danh-muc-tro-choi.md`
   (mục "Trò chơi" ở `/apps` + chân trang) - kiểm lại khi có kết quả.
 - [ ] Chờ `tsudev-standards` duyệt phiếu `20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung mục trò chơi):
@@ -18,6 +22,10 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 12/11/2026 - ADR-0001 web trước, sẵn sàng đóng gói (chủ project giao phiên chọn phương án): lõi
+  `khung/web/shared/tsudev-game-core.js` + 9 kiểm thử (CI chạy), đồng bộ 5 game; thí điểm Tauri 2 ở luyen-go-phim
+  (`src-tauri/`, bản deb / rpm Linux, workflow `desktop.yml`).
 
 - 12/11/2026 - Phiếu 20261112-03 ĐÓNG: `ban-do-3d` -> `nuicam3d` (Núi Cấm 3D) trong danh mục, README, AGENTS; sinh thử
   thương hiệu id mới đạt.
@@ -43,6 +51,7 @@
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
+- 12/11/2026 - ADR-0001 (`docs/adr/0001-web-truoc-san-sang-dong-goi.md`): web trước, đóng gói Tauri 2 / Capacitor.
 - 12/11/2026 - Chủ project: mỗi dự án / game có đặc trưng, phong cách, giao diện riêng (chân thực, chuyên nghiệp).
 - 12/11/2026 - Chủ project: chấp nhận báo cáo CSP do Cloudflare JS Detections chèn script trên `*.tsudev.com`.
 - 12/11/2026 - Mảng game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs` (không ở `tsudev-org`), tên

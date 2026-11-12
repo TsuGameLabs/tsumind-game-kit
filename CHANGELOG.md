@@ -12,6 +12,11 @@
 - `tao-tep-repo.py`: CSP sinh ra luôn không có `'unsafe-inline'`; bỏ tuỳ chọn `--inline-script` (12/11/2026).
 
 ### Thêm
+- ADR-0001 (`docs/adr/0001-web-truoc-san-sang-dong-goi.md`): game làm trên web trước, thiết kế sẵn để đóng gói (PWA,
+  Tauri 2 cho máy tính, Capacitor cho điện thoại) (12/11/2026).
+- `khung/web/shared/tsudev-game-core.js`: lõi dùng chung - nhận biết nền tảng (`data-platform` web / desktop /
+  mobile), kho lưu có phiên bản + di trú, vòng lặp bước cố định, tự tạm dừng, mở khoá âm thanh, đầu vào hợp nhất
+  (bàn phím / chạm / tay cầm). Kiểm thử `tests/game-core.test.mjs`, chạy trong CI (12/11/2026).
 - `tools/chromium/`: kiểm CSP / lỗi console khi chơi và so computed style bằng Chromium headless (12/11/2026).
 - `tools/cloudflare.py`: gọi Cloudflare API tài khoản tsudev (deploy Pages, DNS) - token đọc từ
   `~/.config/tsudev/cloudflare.env`, không in ra (12/11/2026).

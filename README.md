@@ -39,13 +39,15 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 | Đường dẫn | Vai trò |
 |---|---|
 | `danh-muc.json` | Danh mục game - nguồn sự thật cho công cụ ở đây và trang danh mục ở tsudev.com. Trường: xem mục "Danh mục game" |
-| `khung/` | Tệp chung chép sang mọi repo game: `web/shared/` (token tsudev, chân trang tsudev, style / hành vi chung, dấu hiệu), `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/pre-commit`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierignore`, `SECURITY.md` |
+| `khung/` | Tệp chung chép sang mọi repo game: `web/shared/` (token tsudev, chân trang tsudev, style / hành vi chung, dấu hiệu, lõi game `tsudev-game-core.js`), `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/pre-commit`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierignore`, `SECURITY.md` |
 | `tools/dong-bo-khung.mjs` | `--check` / `--apply` đồng bộ `khung/` -> các repo (`kieu: spa-vite` thêm `client/public/shared/`) |
 | `tools/tao-tep-repo.py` | Sinh tệp riêng của repo game: README, AGENTS.md, CLAUDE.md, NOTICE, LICENSE, package.json, CSP, CHANGELOG, `logs/` |
 | `tools/chuan-hoa-tsudev.py` | Chèn `<head>` tsudev (`ECOSYSTEM_IDENTITY.md` mục 2.2) + chân trang vào `web/index.html`, thay em-dash / en-dash |
 | `tools/chromium/` | Kiểm bằng Chromium headless: `csp-test.mjs` (vi phạm CSP + lỗi console khi chơi theo `kich-ban/<id>.mjs`, máy dev hoặc tên miền thật), `so-style.mjs` (so computed style hai bản) - cần `playwright-core` |
 | `tools/cloudflare.py` | Gọi Cloudflare API tài khoản tsudev bằng token ở `~/.config/tsudev/cloudflare.env` (không in token) |
 | `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`) |
+| `tests/` | Kiểm thử lõi game: `node --test tests/*.test.mjs` |
+| `docs/adr/` | Quyết định kiến trúc của mảng game (ADR-0001: web trước, sẵn sàng đóng gói) |
 | `brand/nguon/` | Nguồn thương hiệu đã qua dây chuyền chính thức - xem `brand/NGUON.md` (kèm SHA-256) |
 
 ## Thêm một game mới
@@ -67,6 +69,25 @@ gh repo create TsuGameLabs/tsudev-<id> --private --source . --push \
   --description "<một câu tiếng Việt> | tsudev.com" --homepage https://tsudev.com
 gh repo edit TsuGameLabs/tsudev-<id> --add-topic tsudev,game
 ```
+
+## Hướng phát triển: web trước, sẵn sàng đóng gói (ADR-0001)
+
+Game làm trên web (HTML / JS hoặc TypeScript + Vite, Canvas 2D / PixiJS, 3D bằng three.js) rồi đóng gói CÙNG bản
+`web/` thành app: **Tauri 2** cho máy tính (thí điểm: `tsudev-luyen-go-phim/src-tauri/`), Capacitor cho điện thoại
+khi cần. Game mới dùng lõi `web/shared/tsudev-game-core.js`:
+
+```js
+import { apNenTang, taoKhoLuu, taoVongLap, tuTamDung, taoDauVao, moKhoaAmThanh } from './shared/tsudev-game-core.js'
+
+apNenTang()                                              // <body data-platform="web|desktop|mobile">
+const luu = taoKhoLuu({ khoa: '<id>:tien-do', phienBan: 1, macDinh: { diemCao: 0 } })
+const dv = taoDauVao({ nhay: ['Space', 'ArrowUp', 'cham', 'tay:0'] })
+const vl = taoVongLap({ capNhat: buoc => { dv.capNhat(); /* logic */ }, ve: alpha => { /* vẽ */ } })
+tuTamDung({ tamDung: vl.dung, tiepTuc: vl.batDau })
+vl.batDau()
+```
+
+Điều kiện bắt buộc và đường lùi (Godot 4 cho game 3D nặng): `docs/adr/0001-web-truoc-san-sang-dong-goi.md`.
 
 ## Danh mục game (`danh-muc.json`)
 
