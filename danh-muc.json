@@ -1,0 +1,79 @@
+{
+  "$mo_ta": "Danh mục trò chơi tsudev (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu và trang danh mục ở tsudev.com. 'thu_muc' tính từ ~/projects/tsugamelabs/. 'ten_mien' là ĐỀ XUẤT, chưa trỏ DNS - chủ project chốt.",
+  "org": "TsuGameLabs",
+  "games": [
+    {
+      "id": "xin-chao-nui-cam",
+      "ten": "Xin Chào Núi Cấm",
+      "the_loai": "Trò chơi khám phá",
+      "mo_ta": "Trò chơi khám phá vùng Núi Cấm (An Giang): ghép các ô cùng cấp trên lưới để nâng dần lên các biểu tượng của Núi Cấm. Phù hợp trẻ em, đồ hoạ tươi sáng, âm thanh nhẹ nhàng.",
+      "repo": "TsuGameLabs/tsudev-xin-chao-nui-cam",
+      "thu_muc": "tsudev-xin-chao-nui-cam",
+      "kieu": "tinh",
+      "khung_dong_bo": true,
+      "ten_mien": "https://xin-chao-nui-cam.tsudev.com",
+      "hang": "C"
+    },
+    {
+      "id": "chu-chim-vo-canh",
+      "ten": "Chú Chim Vỗ Cánh",
+      "the_loai": "Trò chơi hành động",
+      "mo_ta": "Nhấn để chú chim vỗ cánh, bay qua các chướng ngại vật càng xa càng tốt. Rèn tập trung và phản xạ, có ba mức độ khó.",
+      "repo": "TsuGameLabs/tsudev-chu-chim-vo-canh",
+      "thu_muc": "tsudev-chu-chim-vo-canh",
+      "kieu": "tinh",
+      "khung_dong_bo": true,
+      "ten_mien": "https://chu-chim-vo-canh.tsudev.com",
+      "hang": "C"
+    },
+    {
+      "id": "lat-manh-ghep",
+      "ten": "Lật Mảnh Ghép",
+      "the_loai": "Trò chơi giải đố",
+      "mo_ta": "Lật thẻ tìm cặp hình giống nhau qua nhiều cấp độ và chủ đề - rèn trí nhớ, sự tập trung và tư duy logic.",
+      "repo": "TsuGameLabs/tsudev-lat-manh-ghep",
+      "thu_muc": "tsudev-lat-manh-ghep",
+      "kieu": "tinh",
+      "khung_dong_bo": true,
+      "ten_mien": "https://lat-manh-ghep.tsudev.com",
+      "hang": "C"
+    },
+    {
+      "id": "noi-hinh-giong-nhau",
+      "ten": "Nối Hình Giống Nhau",
+      "the_loai": "Trò chơi trí tuệ",
+      "mo_ta": "Nối các cặp hình giống nhau bằng đường gấp khúc tối đa hai lần rẽ để xoá khỏi bảng; có điểm, combo và cấp độ tăng dần.",
+      "repo": "TsuGameLabs/tsudev-noi-hinh-giong-nhau",
+      "thu_muc": "tsudev-noi-hinh-giong-nhau",
+      "kieu": "tinh",
+      "khung_dong_bo": true,
+      "ten_mien": "https://noi-hinh-giong-nhau.tsudev.com",
+      "hang": "C"
+    },
+    {
+      "id": "luyen-go-phim",
+      "ten": "Luyện Gõ Phím",
+      "the_loai": "Công cụ luyện tập",
+      "mo_ta": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.",
+      "repo": "TsuGameLabs/tsudev-luyen-go-phim",
+      "thu_muc": "tsudev-luyen-go-phim",
+      "kieu": "spa-vite",
+      "khung_dong_bo": true,
+      "ten_mien": "https://luyen-go-phim.tsudev.com",
+      "hang": "C"
+    },
+    {
+      "id": "ban-do-3d",
+      "ten": "Bản đồ 3D Núi Cấm",
+      "the_loai": "Trò chơi thế giới mở 3D",
+      "mo_ta": "Tham quan xã Núi Cấm trong thế giới 3D (three.js + Rapier), có studio World Editor riêng.",
+      "repo": "TsuGameLabs/tsudev-ban-do-3d",
+      "thu_muc": "tsudev-ban-do-3d",
+      "kieu": "vite-three-workers",
+      "khung_dong_bo": false,
+      "ghi_chu": "Repo có quy trình riêng; chuyển vào ~/projects/tsugamelabs/tsudev-ban-do-3d và đổi tên repo theo phiếu 20261112-01 trong logs/handover của repo đó. Không đồng bộ khung tự động.",
+      "ten_mien": "https://ban-do-3d.tsudev.com",
+      "hang": "A"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+#!/usr/bin/env node
+// Đồng bộ khung dùng chung (game-kit/khung/) sang mọi repo trò chơi có "khung_dong_bo": true trong danh-muc.json.
+// node tools/dong-bo-khung.mjs --check   -> liệt kê tệp lệch, thoát 1 nếu lệch (dùng trước phát hành game-kit)
+// node tools/dong-bo-khung.mjs --apply   -> ghi đè tệp khung trong từng repo (sau đó commit ở từng repo)
+// Chỉ đồng bộ tệp trong khung/. Tệp riêng từng game (README, CLAUDE.md, web/_headers, package.json) KHÔNG đụng tới.
+import { chmodSync, copyFileSync, existsSync, mkdirSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { dirname, join, relative, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const KHUNG = join(KIT, 'khung')
+const GOC = resolve(KIT, '..')
+const che = process.argv.includes('--apply') ? 'apply' : 'check'
+
+const tepKhung = (function duyet (d, kq = []) {
+  for (const t of readdirSync(d)) { const p = join(d, t); statSync(p).isDirectory() ? duyet(p, kq) : kq.push(relative(KHUNG, p)) }
+  return kq
+})(KHUNG)
+
+const { games } = JSON.parse(readFileSync(join(KIT, 'danh-muc.json'), 'utf8'))
+let lech = 0
+for (const g of games.filter(g => g.khung_dong_bo)) {
+  const repo = join(GOC, g.thu_muc)
+  if (!existsSync(repo)) { console.warn(`BỎ QUA ${g.id}: chưa có ${repo}`); continue }
+  // SPA (Vite): web/ là bản build, nên shared/ còn phải có trong client/public/ để build ra đủ.
+  const cap = tepKhung.map(t => [t, t])
+  if (g.kieu === 'spa-vite') for (const t of tepKhung) if (t.startsWith('web/shared/')) cap.push([t, t.replace(/^web\//, 'client/public/')])
+  for (const [t, tDich] of cap) {
+    const nguon = join(KHUNG, t)
+    const dich = join(repo, tDich)
+    if (existsSync(dich) && readFileSync(dich).equals(readFileSync(nguon))) continue
+    lech++
+    console.log(`${che === 'apply' ? 'GHI ' : 'LỆCH'} ${g.id}/${tDich}`)
+    if (che === 'apply') {
+      mkdirSync(dirname(dich), { recursive: true })
+      copyFileSync(nguon, dich)
+      chmodSync(dich, statSync(nguon).mode)
+    }
+  }
+}
+console.log(`dong-bo-khung: ${lech} tệp ${che === 'apply' ? 'đã ghi' : 'lệch'}`)
+if (che === 'check' && lech) process.exit(1)

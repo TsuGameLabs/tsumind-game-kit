@@ -1,0 +1,43 @@
+name: Cổng kiểm
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  quy-uoc:
+    name: Kiểm quy ước tsudev + khung
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      # Binary ghim phiên bản + checksum - gitleaks-action đòi license khi repo thuộc Organization.
+      GITLEAKS_VERSION: '8.30.1'
+      GITLEAKS_SHA256: '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Cổng kiểm quy ước cục bộ
+        run: ./scripts/check-standards.sh
+      - name: Đối chiếu với bộ quy ước trung tâm
+        run: ./scripts/sync-standards.sh --check
+      - name: Tải gitleaks (ghim phiên bản, kiểm checksum)
+        run: |
+          set -euo pipefail
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/${tarball}"
+          echo "${GITLEAKS_SHA256}  $RUNNER_TEMP/$tarball" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP" gitleaks
+      - name: Quét toàn lịch sử git
+        run: '"$RUNNER_TEMP/gitleaks" git --redact --ignore-gitleaks-allow --no-banner --exit-code 1 .'
+      - name: Cú pháp công cụ
+        run: |
+          for f in tools/*.mjs khung/tools/*.mjs khung/web/shared/*.js; do node --check "$f"; done
+          for f in tools/*.py; do python3 -I -m py_compile "$f"; done
