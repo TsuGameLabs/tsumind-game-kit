@@ -7,12 +7,13 @@
 
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
-- [ ] ADR-0001 việc tiếp: chọn nơi công bố bản cài (repo private không có Releases công khai) - đề xuất kho
-  `pkg.tsudev.com` qua phiếu sang repo `tsudev`; chạy workflow `desktop.yml` của luyen-go-phim để kiểm Windows / macOS;
-  sau thí điểm thì làm công cụ sinh `src-tauri/` cho mọi game từ `danh-muc.json`.
+- [ ] ADR-0001 kênh cài: CHỜ CHỦ DỰ ÁN chọn phương án A (repo Releases công khai riêng trong `TsuGameLabs`) / B (đẩy
+  thẳng R2) ở `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md` mục 2 (chuyển từ
+  phiếu `tsudev` 20261112-03). Có quyết định thì: CI luyen-go-phim tạo Release + `SHA256SUMS`, điền `channels` trong
+  `packaging/package.json`, báo `linux-packages` thêm dòng `products.json`, báo `tsudev` thêm khối lệnh ở `/apps#tro-choi`.
+- [ ] ADR-0001: sau khi thí điểm có kênh cài, làm công cụ sinh `src-tauri/` cho mọi game từ `danh-muc.json` (bài học
+  bắt buộc: `productName` ASCII, `dangerousDisableAssetCspModification: true` - xem README luyen-go-phim).
 - [ ] Game mới dùng `web/shared/tsudev-game-core.js` ngay từ đầu; game cũ chuyển dần (lưu trữ, vòng lặp, đầu vào).
-- [ ] Chờ phiên repo `tsudev` làm phiếu `~/projects/tsudev/logs/handover/20261112-02_yeu-cau-danh-muc-tro-choi.md`
-  (mục "Trò chơi" ở `/apps` + chân trang) - kiểm lại khi có kết quả.
 - [ ] Chờ `tsudev-standards` duyệt phiếu `20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung mục trò chơi):
   khi phát hành thì đồng bộ quy ước, làm logo / og-image riêng cho từng game, bỏ `sinh-thuong-hieu.mjs`, gỡ B.4.
 
@@ -23,9 +24,13 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - `tsudev.com/apps#tro-choi` lên production (phiên `tsudev` deploy theo phiếu 20261112-03 mục 4, đã curl
+  kiểm). Workflow `desktop.yml` của luyen-go-phim chạy được: Linux deb / rpm / AppImage + Windows NSIS (2,6 MB).
+
 - 12/11/2026 - ADR-0001 web trước, sẵn sàng đóng gói (chủ project giao phiên chọn phương án): lõi
   `khung/web/shared/tsudev-game-core.js` + 9 kiểm thử (CI chạy), đồng bộ 5 game; thí điểm Tauri 2 ở luyen-go-phim
-  (`src-tauri/`, bản deb / rpm Linux, workflow `desktop.yml`).
+  (`src-tauri/`, deb / rpm 3,4 MiB, chạy thử WebKitGTK hiển thị đủ; PR luyen-go-phim #5, workflow `desktop.yml`).
+  Production 5 game đã deploy lại với lõi mới. Phiếu kênh phân phối gửi repo `tsudev` (20261112-03).
 
 - 12/11/2026 - Phiếu 20261112-03 ĐÓNG: `ban-do-3d` -> `nuicam3d` (Núi Cấm 3D) trong danh mục, README, AGENTS; sinh thử
   thương hiệu id mới đạt.
