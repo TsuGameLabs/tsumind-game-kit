@@ -7,10 +7,10 @@
 
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
-- [ ] ADR-0001 kênh cài: CHỜ CHỦ DỰ ÁN chọn phương án A (repo Releases công khai riêng trong `TsuGameLabs`) / B (đẩy
-  thẳng R2) ở `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md` mục 2 (chuyển từ
-  phiếu `tsudev` 20261112-03). Có quyết định thì: CI luyen-go-phim tạo Release + `SHA256SUMS`, điền `channels` trong
-  `packaging/package.json`, báo `linux-packages` thêm dòng `products.json`, báo `tsudev` thêm khối lệnh ở `/apps#tro-choi`.
+- [ ] ADR-0001 kênh cài: chủ dự án chọn **phương án A** (mỗi game một repo CÔNG KHAI `TsuGameLabs/tsudev-<id>-releases`
+  chỉ chứa Releases). luyen-go-phim đã sẵn sàng (PR #7, chạy thử `phat-hanh.sh` đạt). CHỜ chủ dự án tạo repo công khai
+  (phiên agent bị chặn quyền tạo bề mặt công khai) rồi `packaging/tools/phat-hanh.sh 43260576774 --that` ở luyen-go-phim,
+  ghi một dòng vào mục 4 phiếu `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md`.
 - [ ] ADR-0001: sau khi thí điểm có kênh cài, làm công cụ sinh `src-tauri/` cho mọi game từ `danh-muc.json` (bài học
   bắt buộc: `productName` ASCII, `dangerousDisableAssetCspModification: true` - xem README luyen-go-phim).
 - [ ] Game mới dùng `web/shared/tsudev-game-core.js` ngay từ đầu; game cũ chuyển dần (lưu trữ, vòng lặp, đầu vào).
