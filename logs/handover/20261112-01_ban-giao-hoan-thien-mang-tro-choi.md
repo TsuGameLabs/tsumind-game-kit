@@ -25,7 +25,7 @@
    `python3 -I tools/cloudflare.py <METHOD> <path> [json]` hoặc `set -a; . ~/.config/tsudev/cloudflare.env; set +a`
    trước `npx wrangler ...`. KHÔNG `wrangler login` (OAuth trên máy là tài khoản Cloudflare khác, các phiên khác đang dùng).
    Không in token ra màn hình / log.
-   Token HẾT HẠN trước 19/11/2026 - kiểm `python3 -I tools/cloudflare.py GET /user/tokens/verify` đầu phiên; hết hạn thì
+   Token hết hạn 12/11/2027 23:59 (giờ VN; đã gia hạn 12/11/2026) - kiểm `python3 -I tools/cloudflare.py GET /user/tokens/verify` đầu phiên; hết hạn thì
    nhờ chủ project gia hạn / tạo lại (quyền: Pages, Workers Scripts, D1, R2, Access Apps Edit, Account Settings Read;
    Zone tsudev.com: DNS Edit, Workers Routes Edit, Zone Read; User Details Read).
 
