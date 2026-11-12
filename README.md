@@ -20,7 +20,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 ├─ tsudev-lat-manh-ghep/               TsuGameLabs/tsudev-lat-manh-ghep
 ├─ tsudev-noi-hinh-giong-nhau/         TsuGameLabs/tsudev-noi-hinh-giong-nhau
 ├─ tsudev-luyen-go-phim/               TsuGameLabs/tsudev-luyen-go-phim
-└─ tsudev-ban-do-3d/                   TsuGameLabs/tsudev-ban-do-3d        (đang chuyển - phiếu 20261112-01 của repo đó)
+└─ tsudev-ban-do-3d/                   TsuGameLabs/tsudev-ban-do-3d        (repo tự quản, phiên riêng)
 ```
 
 1. **Mỗi game một repo private**, vòng đời riêng (phiên bản, phát hành, tên miền `<id>.tsudev.com`). Không monorepo:
@@ -38,7 +38,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 
 | Đường dẫn | Vai trò |
 |---|---|
-| `danh-muc.json` | Danh mục game: id, tên, mô tả, thể loại, repo, thư mục, tên miền dự kiến, hạng |
+| `danh-muc.json` | Danh mục game - nguồn sự thật cho công cụ ở đây và trang danh mục ở tsudev.com. Trường: xem mục "Danh mục game" |
 | `khung/` | Tệp chung chép sang mọi repo game: `web/shared/` (token tsudev, chân trang tsudev, style / hành vi chung, dấu hiệu), `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/pre-commit`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierignore`, `SECURITY.md` |
 | `tools/dong-bo-khung.mjs` | `--check` / `--apply` đồng bộ `khung/` -> các repo (`kieu: spa-vite` thêm `client/public/shared/`) |
 | `tools/tao-tep-repo.py` | Sinh tệp riêng của repo game: README, AGENTS.md, CLAUDE.md, NOTICE, LICENSE, package.json, CSP, CHANGELOG, `logs/` |
@@ -53,7 +53,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 cd ~/projects/tsugamelabs
 # 1. thêm mục vào tsudev-game-kit/danh-muc.json (thu_muc "tsudev-<id>", "khung_dong_bo": true)
 mkdir -p tsudev-<id>/web && (cd tsudev-<id> && git init -b main)          # đặt game vào web/ (index.html ở gốc)
-python3 -I tsudev-game-kit/tools/tao-tep-repo.py <id>                       # thêm --inline-script nếu buộc phải có
+python3 -I tsudev-game-kit/tools/tao-tep-repo.py <id>                       # CSP chặt: không mã / kiểu nội tuyến
 node tsudev-game-kit/tools/dong-bo-khung.mjs --apply
 python3 -I tsudev-game-kit/tools/chuan-hoa-tsudev.py <id>
 SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.mjs <id>
@@ -65,6 +65,33 @@ npm run prepare && npm run kiem-tra && npm run check-standards
 gh repo create TsuGameLabs/tsudev-<id> --private --source . --push \
   --description "<một câu tiếng Việt> | tsudev.com" --homepage https://tsudev.com
 gh repo edit TsuGameLabs/tsudev-<id> --add-topic tsudev,game
+```
+
+## Danh mục game (`danh-muc.json`)
+
+| Trường | Ý nghĩa |
+|---|---|
+| `id` | Định danh ngắn, dùng cho tên repo `tsudev-<id>`, Pages project `tsudev-<id>`, tên miền `<id>.tsudev.com` |
+| `ten`, `the_loai`, `mo_ta` | Tên hiển thị, thể loại, mô tả một đoạn (tiếng Việt) |
+| `repo`, `thu_muc` | Repo GitHub; thư mục tính từ `~/projects/tsugamelabs/` |
+| `kieu` | `tinh` (deploy thẳng `web/`), `spa-vite` (build `client/` rồi chép vào `web/`), `vite-three-workers` (repo tự quản) |
+| `khung_dong_bo` | `true` thì `dong-bo-khung` chép `khung/` sang repo |
+| `ten_mien` | Tên miền production |
+| `trien_khai` | Có khi game ĐÃ chạy ở `ten_mien`: `{ "nen_tang", "project", "ngay" }` - ngày lần đầu lên production (DD/MM/YYYY) |
+| `hang` | Hạng sản phẩm (`AUTH_AND_ACCOUNT.md` mục 1) |
+| `ghi_chu` | Ghi chú riêng (tuỳ chọn) |
+
+## Triển khai (Cloudflare Pages, tài khoản tsudev)
+
+Game công khai, không Access, không Web Analytics / script bên thứ ba. Mỗi game một Pages project `tsudev-<id>`
+(production branch `main`), tên miền `<id>.tsudev.com` (CNAME proxied -> `tsudev-<id>.pages.dev`).
+
+```bash
+set -a; . ~/.config/tsudev/cloudflare.env; set +a      # KHÔNG `wrangler login` (OAuth trên máy là tài khoản khác)
+cd ~/projects/tsugamelabs/tsudev-<id>
+node tools/kiem-tra.mjs --day-du                        # luyen-go-phim: build client + node tools/chep-ban-build.mjs trước
+npx wrangler@4 pages deploy web --project-name tsudev-<id> --branch xem-truoc   # xem trước: xem-truoc.tsudev-<id>.pages.dev
+npx wrangler@4 pages deploy web --project-name tsudev-<id> --branch main        # production
 ```
 
 Bảo mật: `SECURITY.md`. Ghi công: `NOTICE.md`.

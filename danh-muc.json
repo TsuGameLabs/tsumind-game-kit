@@ -1,5 +1,5 @@
 {
-  "$mo_ta": "Danh mục trò chơi tsudev (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu và trang danh mục ở tsudev.com. 'thu_muc' tính từ ~/projects/tsugamelabs/. 'ten_mien' là ĐỀ XUẤT, chưa trỏ DNS - chủ project chốt.",
+  "$mo_ta": "Danh mục trò chơi tsudev (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu và trang danh mục ở tsudev.com. 'thu_muc' tính từ ~/projects/tsugamelabs/. 'trien_khai' chỉ có khi game đã chạy ở 'ten_mien'. Mô tả trường: README.md mục 'Danh mục game'.",
   "org": "TsuGameLabs",
   "games": [
     {
@@ -12,6 +12,11 @@
       "kieu": "tinh",
       "khung_dong_bo": true,
       "ten_mien": "https://xin-chao-nui-cam.tsudev.com",
+      "trien_khai": {
+        "nen_tang": "cloudflare-pages",
+        "project": "tsudev-xin-chao-nui-cam",
+        "ngay": "12/11/2026"
+      },
       "hang": "C"
     },
     {
@@ -24,6 +29,11 @@
       "kieu": "tinh",
       "khung_dong_bo": true,
       "ten_mien": "https://chu-chim-vo-canh.tsudev.com",
+      "trien_khai": {
+        "nen_tang": "cloudflare-pages",
+        "project": "tsudev-chu-chim-vo-canh",
+        "ngay": "12/11/2026"
+      },
       "hang": "C"
     },
     {
@@ -36,6 +46,11 @@
       "kieu": "tinh",
       "khung_dong_bo": true,
       "ten_mien": "https://lat-manh-ghep.tsudev.com",
+      "trien_khai": {
+        "nen_tang": "cloudflare-pages",
+        "project": "tsudev-lat-manh-ghep",
+        "ngay": "12/11/2026"
+      },
       "hang": "C"
     },
     {
@@ -48,6 +63,11 @@
       "kieu": "tinh",
       "khung_dong_bo": true,
       "ten_mien": "https://noi-hinh-giong-nhau.tsudev.com",
+      "trien_khai": {
+        "nen_tang": "cloudflare-pages",
+        "project": "tsudev-noi-hinh-giong-nhau",
+        "ngay": "12/11/2026"
+      },
       "hang": "C"
     },
     {
@@ -60,6 +80,11 @@
       "kieu": "spa-vite",
       "khung_dong_bo": true,
       "ten_mien": "https://luyen-go-phim.tsudev.com",
+      "trien_khai": {
+        "nen_tang": "cloudflare-pages",
+        "project": "tsudev-luyen-go-phim",
+        "ngay": "12/11/2026"
+      },
       "hang": "C"
     },
     {
@@ -73,6 +98,11 @@
       "khung_dong_bo": false,
       "ghi_chu": "Repo có quy trình riêng (vite + three.js + workers, có studio studio-ban-do-3d.tsudev.com); không đồng bộ khung tự động. Tài sản thương hiệu nằm ở public/: sinh bằng `node tools/sinh-thuong-hieu.mjs ban-do-3d --dich public`.",
       "ten_mien": "https://ban-do-3d.tsudev.com",
+      "trien_khai": {
+        "nen_tang": "cloudflare-pages",
+        "project": "tsudev-ban-do-3d",
+        "ngay": "12/11/2026"
+      },
       "hang": "A"
     }
   ]

@@ -7,10 +7,10 @@
 
 > Chi tiết, cách làm và tiêu chí nghiệm thu: phiếu MỞ `logs/handover/20261112-01_ban-giao-hoan-thien-mang-tro-choi.md`.
 
-- [ ] GĐ2 - Deploy 5 game lên Cloudflare Pages tài khoản tsudev (`tsudev-<id>`, `https://<id>.tsudev.com`) bằng
-  `tools/cloudflare.py` + `wrangler pages deploy`; ghi trạng thái triển khai vào `danh-muc.json`.
 - [ ] GĐ3 - Trang danh mục game ở tsudev.com: phiếu cho phiên repo `tsudev` (sau GĐ2).
-- [ ] GĐ4 - Màu cứng trong CSS các game -> token tsudev.
+- [ ] GĐ4 - Màu cứng trong CSS các game -> token tsudev. ĐÃ KHẢO SÁT: xin-chao dùng biến của `theme.css` cũ đã mất
+  (`--surface-bg`, `--border-weak`, `--surface-opaque`, `--bg-muted`, `--text`, `--muted`, `--white`, `--black`,
+  `--surface-shadow`) -> nút header trắng trơn; `<html>` các game thiếu `data-theme` nên token màu tsudev rỗng. Chi tiết: phiếu mục 3.
 - [ ] GĐ5 - Hỏi chủ project: bản sắc riêng `chu-chim-vo-canh`; thời hạn giữ `~/backup-games-20260730/` và
   `~/backup-ban-do-3d-20261112/`; đề xuất dây chuyền thương hiệu ở `tsudev-standards`.
 
@@ -21,6 +21,8 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - Phiếu 20261112-01 GĐ2: 5 game lên `https://<id>.tsudev.com` (Pages `tsudev-<id>`, CNAME proxied);
+  `danh-muc.json` thêm `trien_khai`; README mục "Danh mục game" + "Triển khai".
 - 12/11/2026 - Phiếu 20261112-01 GĐ1: CSP 5 game bỏ `'unsafe-inline'` (script inline -> tệp `.js`, `style=""` -> lớp CSS,
   luyen-go-phim gỡ `react-hot-toast` không dùng); Chromium headless chơi thử 0 vi phạm CSP / 0 lỗi console, computed
   style khớp bản cũ; `kiem-tra` (khung) chặn tái phát.

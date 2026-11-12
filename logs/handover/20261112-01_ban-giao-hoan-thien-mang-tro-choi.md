@@ -126,3 +126,22 @@ Bên nhận: phiên `tsudev-game-kit-2a`, 12/11/2026.
 - Lỗi CÓ SẴN phát hiện khi kiểm (không do GĐ1, chưa sửa): xin-chao-nui-cam - tuỳ chọn "Hiển thị hình nền toàn cảnh" /
   "Độ mờ nền" không còn tác dụng (ảnh nền không được vẽ); noi-hinh-giong-nhau - `sdk/example.html` 404
   `sdk/levels.json`, `sdk/assets/tileset.svg` (trang ví dụ SDK hỏng, có thể bỏ khỏi bản deploy).
+
+### GĐ2 - xong 12/11/2026
+
+- 5 Pages project `tsudev-<id>` (không hậu tố), deploy xem trước nhánh `xem-truoc` rồi `main`; CNAME proxied +
+  tên miền tuỳ chỉnh `active`. Đo: 200, CSP / HSTS / nosniff / X-Frame-Options đúng, og-image / favicon / manifest /
+  apple-touch 200, canonical + og:url đúng, luyen `/test` `/books` `/dashboard` `/leaderboard` 200. Chơi thử Chromium:
+  0 lỗi console.
+- CẦN CHỦ PROJECT QUYẾT: vùng `tsudev.com` bật Cloudflare "JavaScript Detections" (Bot Fight Mode), chèn một
+  `<script>` nội tuyến vào mọi trang HTML; CSP chặt chặn nó (1 báo cáo CSP / trang, game không ảnh hưởng). Cùng hiện
+  tượng ở `contact.tsudev.com`; `ban-do-3d` tránh nhờ nonce do Pages Function sinh. Lựa chọn: (a) tắt JS Detections
+  cả vùng, (b) thêm `functions/_middleware.js` sinh nonce cho từng game, (c) chấp nhận. Token hiện không có quyền bot.
+- `danh-muc.json`: trường `trien_khai` (cả `ban-do-3d`); README mô tả trường + quy trình deploy.
+
+### Chưa làm (dừng vì hết hạn mức phiên 12/11/2026)
+
+- GĐ3: phiếu cho phiên repo `tsudev` (danh mục game ở tsudev.com) - chưa viết.
+- GĐ4: đã khảo sát (xem STATE). Hướng đề xuất: đặt `data-theme` trên `<html>` (+ `data-platform="web"` trên `<body>`,
+  `DESIGN_SYSTEM.md` dòng 147), ánh xạ biến cũ của xin-chao sang token, `.controls button` thêm `color` chữ tối.
+- GĐ5: hỏi chủ project (kèm câu hỏi JS Detections ở trên). Lỗi có sẵn: xem GĐ1.
