@@ -10,6 +10,7 @@
 - `tao-tep-repo.py`: CSP sinh ra luôn không có `'unsafe-inline'`; bỏ tuỳ chọn `--inline-script` (12/11/2026).
 
 ### Thêm
+- `tools/chromium/`: kiểm CSP / lỗi console khi chơi và so computed style bằng Chromium headless (12/11/2026).
 - `tools/cloudflare.py`: gọi Cloudflare API tài khoản tsudev (deploy Pages, DNS) - token đọc từ
   `~/.config/tsudev/cloudflare.env`, không in ra (12/11/2026).
 - Danh mục game, khung dùng chung (`khung/`), công cụ đồng bộ khung, sinh tệp repo, chèn nhận diện tsudev, sinh tài

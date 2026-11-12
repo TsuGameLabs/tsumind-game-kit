@@ -1,6 +1,6 @@
 # Phiếu 20261112-01 - Bàn giao: hoàn thiện mảng trò chơi tsudev (TsuGameLabs)
 
-- Trạng thái: MỞ
+- Trạng thái: ĐÓNG (12/11/2026 - GĐ1, GĐ2 xong; GĐ3 - GĐ5 chuyển sang phiếu `20261112-02`)
 - Người gửi: phiên tsugamelabs (mở tại `~/projects`), đóng 12/11/2026 15:50
 - Người nhận: phiên kế tiếp giữ `~/projects/tsugamelabs/tsudev-game-kit` và 5 repo game
 - Phạm vi: `tsudev-game-kit`, `tsudev-xin-chao-nui-cam`, `tsudev-chu-chim-vo-canh`, `tsudev-lat-manh-ghep`,
@@ -139,7 +139,7 @@ Bên nhận: phiên `tsudev-game-kit-2a`, 12/11/2026.
   cả vùng, (b) thêm `functions/_middleware.js` sinh nonce cho từng game, (c) chấp nhận. Token hiện không có quyền bot.
 - `danh-muc.json`: trường `trien_khai` (cả `ban-do-3d`); README mô tả trường + quy trình deploy.
 
-### Chưa làm (dừng vì hết hạn mức phiên 12/11/2026)
+### Chưa làm - đã chuyển sang phiếu `20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`
 
 - GĐ3: phiếu cho phiên repo `tsudev` (danh mục game ở tsudev.com) - chưa viết.
 - GĐ4: đã khảo sát (xem STATE). Hướng đề xuất: đặt `data-theme` trên `<html>` (+ `data-platform="web"` trên `<body>`,

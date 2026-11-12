@@ -5,14 +5,15 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-> Chi tiết, cách làm và tiêu chí nghiệm thu: phiếu MỞ `logs/handover/20261112-01_ban-giao-hoan-thien-mang-tro-choi.md`.
+> Chi tiết, cách làm và tiêu chí nghiệm thu: phiếu MỞ `logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`
+> (bối cảnh + quy ước bắt buộc: phiếu đã đóng `20261112-01` mục 0).
 
 - [ ] GĐ3 - Trang danh mục game ở tsudev.com: phiếu cho phiên repo `tsudev` (sau GĐ2).
-- [ ] GĐ4 - Màu cứng trong CSS các game -> token tsudev. ĐÃ KHẢO SÁT: xin-chao dùng biến của `theme.css` cũ đã mất
-  (`--surface-bg`, `--border-weak`, `--surface-opaque`, `--bg-muted`, `--text`, `--muted`, `--white`, `--black`,
-  `--surface-shadow`) -> nút header trắng trơn; `<html>` các game thiếu `data-theme` nên token màu tsudev rỗng. Chi tiết: phiếu mục 3.
+- [ ] GĐ4 - Biến CSS hỏng / màu cứng -> token tsudev: TRƯỚC HẾT sửa nút header trắng trơn của xin-chao (biến `theme.css`
+  cũ đã mất) và đặt `data-theme` trên `<html>` các game (token màu đang rỗng). Chi tiết: phiếu 02 GĐ4.
 - [ ] GĐ5 - Hỏi chủ project: bản sắc riêng `chu-chim-vo-canh`; thời hạn giữ `~/backup-games-20260730/` và
-  `~/backup-ban-do-3d-20261112/`; đề xuất dây chuyền thương hiệu ở `tsudev-standards`.
+  `~/backup-ban-do-3d-20261112/`; đề xuất dây chuyền thương hiệu ở `tsudev-standards`; Cloudflare JS Detections
+  chèn script nội tuyến bị CSP chặn trên `*.tsudev.com`; 2 lỗi có sẵn (phiếu 02 GĐ5).
 
 ## Đang thực hiện
 
@@ -21,6 +22,7 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - Bàn giao: phiếu 01 ĐÓNG, phần còn lại ở phiếu 02; bộ kiểm Chromium đưa vào `tools/chromium/`.
 - 12/11/2026 - Phiếu 20261112-01 GĐ2: 5 game lên `https://<id>.tsudev.com` (Pages `tsudev-<id>`, CNAME proxied);
   `danh-muc.json` thêm `trien_khai`; README mục "Danh mục game" + "Triển khai".
 - 12/11/2026 - Phiếu 20261112-01 GĐ1: CSP 5 game bỏ `'unsafe-inline'` (script inline -> tệp `.js`, `style=""` -> lớp CSS,
