@@ -5,6 +5,8 @@
 ## [Chưa phát hành]
 
 ### Bảo mật
+- `kiem-tra` (khung): bắt buộc `<html data-theme="light|warm|dark">` và `<body data-platform="web">` - thiếu thì mọi
+  token màu tsudev rỗng (12/11/2026).
 - `kiem-tra` (khung): chặn `'unsafe-inline'` trong CSP của `web/_headers`, `<script>` / `<style>` / `style=""` /
   `on*=""` nội tuyến trong HTML và chuỗi `style=""` trong mã nguồn JS (bản build bỏ qua) (12/11/2026).
 - `tao-tep-repo.py`: CSP sinh ra luôn không có `'unsafe-inline'`; bỏ tuỳ chọn `--inline-script` (12/11/2026).
@@ -17,6 +19,7 @@
   sản thương hiệu (12/11/2026).
 
 ### Thay đổi
+- `danh-muc.json`: mô tả `chu-chim-vo-canh` theo bản sắc Núi Cấm mới (12/11/2026).
 - `sinh-thuong-hieu.mjs`: tuỳ chọn `--dich <thư-mục-con>` (mặc định `web`), chặn ghi ra ngoài repo game; ghi chú
   `ban-do-3d` trong `danh-muc.json` cập nhật sau khi phiếu 20261112-01 hoàn tất (12/11/2026).
 

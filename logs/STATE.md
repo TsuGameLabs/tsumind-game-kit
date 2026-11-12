@@ -5,15 +5,12 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-> Chi tiết, cách làm và tiêu chí nghiệm thu: phiếu MỞ `logs/handover/20261112-02_ban-giao-gd3-gd5-mang-tro-choi.md`
-> (bối cảnh + quy ước bắt buộc: phiếu đã đóng `20261112-01` mục 0).
+> Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
-- [ ] GĐ3 - Trang danh mục game ở tsudev.com: phiếu cho phiên repo `tsudev` (sau GĐ2).
-- [ ] GĐ4 - Biến CSS hỏng / màu cứng -> token tsudev: TRƯỚC HẾT sửa nút header trắng trơn của xin-chao (biến `theme.css`
-  cũ đã mất) và đặt `data-theme` trên `<html>` các game (token màu đang rỗng). Chi tiết: phiếu 02 GĐ4.
-- [ ] GĐ5 - Hỏi chủ project: bản sắc riêng `chu-chim-vo-canh`; thời hạn giữ `~/backup-games-20260730/` và
-  `~/backup-ban-do-3d-20261112/`; đề xuất dây chuyền thương hiệu ở `tsudev-standards`; Cloudflare JS Detections
-  chèn script nội tuyến bị CSP chặn trên `*.tsudev.com`; 2 lỗi có sẵn (phiếu 02 GĐ5).
+- [ ] Chờ phiên repo `tsudev` làm phiếu `~/projects/tsudev/logs/handover/20261112-02_yeu-cau-danh-muc-tro-choi.md`
+  (mục "Trò chơi" ở `/apps` + chân trang) - kiểm lại khi có kết quả.
+- [ ] Chờ `tsudev-standards` duyệt phiếu `20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung mục trò chơi):
+  khi phát hành thì đồng bộ quy ước, làm logo / og-image riêng cho từng game, bỏ `sinh-thuong-hieu.mjs`, gỡ B.4.
 
 ## Đang thực hiện
 
@@ -22,6 +19,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - Phiếu 20261112-02 ĐÓNG: GĐ3 phiếu danh mục gửi repo `tsudev`; GĐ4 `data-theme` / `data-platform` 5 game,
+  xin-chao nút header + lớp phủ, `kiem-tra` chặn tái phát; GĐ5 chu-chim bản sắc Núi Cấm, xin-chao hình nền, noi-hinh gỡ
+  `sdk/`, xoá 2 thư mục backup, bổ sung đề xuất thương hiệu ở `tsudev-standards`. 5 game đã deploy production.
 - 12/11/2026 - Bàn giao: phiếu 01 ĐÓNG, phần còn lại ở phiếu 02; bộ kiểm Chromium đưa vào `tools/chromium/`.
 - 12/11/2026 - Phiếu 20261112-01 GĐ2: 5 game lên `https://<id>.tsudev.com` (Pages `tsudev-<id>`, CNAME proxied);
   `danh-muc.json` thêm `trien_khai`; README mục "Danh mục game" + "Triển khai".
@@ -41,6 +41,8 @@
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
+- 12/11/2026 - Chủ project: mỗi dự án / game có đặc trưng, phong cách, giao diện riêng (chân thực, chuyên nghiệp).
+- 12/11/2026 - Chủ project: chấp nhận báo cáo CSP do Cloudflare JS Detections chèn script trên `*.tsudev.com`.
 - 12/11/2026 - Mảng game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs` (không ở `tsudev-org`), tên
   `tsudev-<id>`; mỗi game một repo; khung chung đồng bộ một chiều từ repo này.
 - 12/11/2026 - Lịch sử git của các repo game bắt đầu lại từ một commit sạch (không mang lịch sử, mã hay tài liệu của

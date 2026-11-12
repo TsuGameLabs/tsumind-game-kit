@@ -1,6 +1,6 @@
 # Phiếu 20261112-02 - Bàn giao: phần còn lại của kế hoạch mảng trò chơi (GĐ3 - GĐ5)
 
-- Trạng thái: MỞ
+- Trạng thái: ĐÓNG (12/11/2026, phiên `tsudev-game-kit-ce`)
 - Người gửi: phiên `tsudev-game-kit-2a`, đóng 12/11/2026 (chủ project đóng phiên để mở phiên mới)
 - Người nhận: phiên kế tiếp giữ `~/projects/tsugamelabs/tsudev-game-kit` và 5 repo game
 - Thay cho: phần CHƯA LÀM của phiếu `20261112-01` (phiếu đó đã ĐÓNG; đọc mục 0 và mục 3 của nó để biết bối cảnh, quy
@@ -109,4 +109,30 @@
 
 ## 4. Kết quả (bên nhận ghi)
 
-(chưa có)
+Phiên `tsudev-game-kit-ce`, 12/11/2026. Mọi repo đã commit + push; 5 game deploy `xem-truoc` rồi `main`, kiểm lại trên
+tên miền thật bằng `tools/chromium/csp-test.mjs` + kịch bản chơi: 0 lỗi console; đúng 1 báo cáo CSP / trang = script
+Cloudflare JS Detections (chủ project CHẤP NHẬN, xem GĐ5.1).
+
+- **GĐ3**: phiếu `~/projects/tsudev/logs/handover/20261112-02_yeu-cau-danh-muc-tro-choi.md` (để chưa commit như các
+  phiếu khác gửi repo đó). Đo 12/11: 6 trang chủ 200 + `<title>` đúng, 6 `og-image.png` 200. Không có phiên `tsudev`
+  đang chạy => chưa nhắn; phiên sau của repo `tsudev` đọc phiếu.
+- **GĐ4**: 4 game tĩnh có `<html data-theme>` (xin-chao `light`, còn lại `dark`) + `<body data-platform="web">`;
+  luyen-go-phim: `ThemeContext` đặt `data-theme` theo Sáng / Tối, build lại. Lưu ý: KHÁC dự đoán của phiếu - có thay
+  đổi hình ảnh nhỏ: chữ thân 16 -> 15 px (`--fs-body-web` của token, đúng quy ước) và ô nhập / checkbox dạng tối
+  (`color-scheme: dark`) ở 3 game nền tối. xin-chao: biến `theme.css` cũ trỏ về token, nút header đọc được, lớp phủ
+  bảng xếp hạng phủ kín màn hình (`.modal` bỏ `max-width` 720px của `game-polish.css`). Màu cứng: KHÔNG màu nào trùng
+  giá trị token (đều là màu đồ hoạ trò chơi) => giữ nguyên. `kiem-tra` (khung, `51cb532`) chặn thiếu `data-theme` /
+  `data-platform`; đã đồng bộ 5 repo.
+- **GĐ5** (chủ project trả lời qua AskUserQuestion):
+  1. JS Detections: chấp nhận, không đổi gì.
+  2. `chu-chim-vo-canh`: đổi bản sắc Núi Cấm - chim sáo, vách đá rêu / rễ treo, dãy Thất Sơn có tượng Phật trên đỉnh,
+     thốt nốt, ruộng lúa, cuộn thị sai, trái thốt nốt +2 điểm, 6 chặng Chân núi -> Vồ Bồ Hong; vẽ thủ tục
+     (`web/game/canh-nui-cam.js`), bỏ spritesheet; canvas theo devicePixelRatio; ảnh chụp manifest chụp lại.
+  3. Backup: chủ project chọn XOÁ NGAY; phiên ban-do-3d xác nhận không cần (đã sửa STATE của nó, PR #66) => đã xoá cả
+     `~/backup-games-20260730/` và `~/backup-ban-do-3d-20261112/`.
+  4. Dây chuyền thương hiệu: chủ project giao tự chọn, mục tiêu "mỗi dự án có đặc trưng / phong cách / giao diện riêng"
+     => bổ sung mục mảng trò chơi vào phiếu MỞ `tsudev-standards/logs/handover/20261112-01_de-xuat-logo-rieng-tung-san-pham.md`
+     (dây chuyền chính thức nhận `--nguon` / `--dich`; logo riêng + og-image theo sản phẩm cho game).
+  5. Lỗi có sẵn (chủ project giao tự chọn): xin-chao - khôi phục hình nền toàn cảnh + độ mờ nền (quy tắc vẽ viết lại
+     trong `game.css`, đã thử bật / 60% / tắt); noi-hinh - `app.js` tải tài nguyên theo `import.meta.url`, GỠ
+     `web/sdk/` + `docs/SDK.md` (trang nhúng trái quy ước "tích hợp bằng liên kết" và `frame-ancestors 'self'`).
