@@ -4,6 +4,11 @@
 
 ## [Chưa phát hành]
 
+### Bảo mật
+- `kiem-tra` (khung): chặn `'unsafe-inline'` trong CSP của `web/_headers`, `<script>` / `<style>` / `style=""` /
+  `on*=""` nội tuyến trong HTML và chuỗi `style=""` trong mã nguồn JS (bản build bỏ qua) (12/11/2026).
+- `tao-tep-repo.py`: CSP sinh ra luôn không có `'unsafe-inline'`; bỏ tuỳ chọn `--inline-script` (12/11/2026).
+
 ### Thêm
 - `tools/cloudflare.py`: gọi Cloudflare API tài khoản tsudev (deploy Pages, DNS) - token đọc từ
   `~/.config/tsudev/cloudflare.env`, không in ra (12/11/2026).

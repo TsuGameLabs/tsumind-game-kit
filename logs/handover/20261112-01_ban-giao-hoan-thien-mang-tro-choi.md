@@ -105,4 +105,24 @@ chỉ làm khi chủ project yêu cầu.
 
 ## 3. Kết quả (bên nhận ghi)
 
-(chưa có)
+Bên nhận: phiên `tsudev-game-kit-2a`, 12/11/2026.
+
+### GĐ1 - xong 12/11/2026
+
+- `tools/serve.mjs` CÓ áp CSP từ `_headers` (khối `/*`) nên kiểm CSP thật được ở máy dev. Kiểm bằng Chromium headless
+  (playwright-core) với `securitypolicyviolation` + console + `pageerror`, chơi thử từng game (bấm ô / thẻ / canvas, mở
+  mọi hộp thoại, lưu / khôi phục, đổi chủ đề, điều hướng SPA): 0 vi phạm, 0 lỗi console ở cả 5 game và
+  `noi-hinh-giong-nhau/sdk/example.html`. So computed style mọi phần tử bản cũ / bản mới (1280px và 400px): 0 khác biệt.
+- xin-chao-nui-cam: script splash -> `splash-fallback.js`; `style=""` -> lớp; khối `<style>` + `preload` ảnh nền bị
+  bỏ vì là mã chết (không CSS nào dùng `var(--wallpaper-*)` - `theme.css` cũ không còn).
+- chu-chim-vo-canh: không có mã / kiểu nội tuyến, chỉ bỏ ở `style-src`.
+- lat-manh-ghep: `<style>` -> `game.css` (vị trí cũ) + `game-sau.css` (sau `shared/*.css`, giữ thứ tự tầng);
+  `src/game.js` nạp thẳng bằng `<script type="module">`; `#btnNextLevel` hiện bằng `display = 'inline-block'`
+  (trước dùng `''` để gỡ `style="display:none"`).
+- noi-hinh-giong-nhau: `style=""` (HTML + chuỗi `innerHTML`) -> `game-sau.css`.
+- luyen-go-phim: nguồn duy nhất là `react-hot-toast` (goober chèn `<style>`), mà Toaster không được gọi ở đâu ->
+  gỡ hẳn, build lại; `npm audit` 0.
+- `kiem-tra.mjs` (khung) mục 4 chặn tái phát; `tao-tep-repo.py` bỏ `--inline-script`.
+- Lỗi CÓ SẴN phát hiện khi kiểm (không do GĐ1, chưa sửa): xin-chao-nui-cam - tuỳ chọn "Hiển thị hình nền toàn cảnh" /
+  "Độ mờ nền" không còn tác dụng (ảnh nền không được vẽ); noi-hinh-giong-nhau - `sdk/example.html` 404
+  `sdk/levels.json`, `sdk/assets/tileset.svg` (trang ví dụ SDK hỏng, có thể bỏ khỏi bản deploy).

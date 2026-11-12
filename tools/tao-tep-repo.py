@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Sinh tệp riêng của một repo game tsudev theo bộ quy ước tsudev (v3.5.0).
 
-python3 -I tools/tao-tep-repo.py <id-game> [--inline-script] [--ghi-de]
+python3 -I tools/tao-tep-repo.py <id-game> [--ghi-de]
   Mặc định chỉ tạo tệp CHƯA có. --ghi-de ghi lại README, AGENTS.md, CLAUDE.md, NOTICE.md, LICENSE, package.json,
   web/_headers (KHÔNG bao giờ ghi đè logs/STATE.md, CHANGELOG.md đã có).
 Sau đó: node tools/dong-bo-khung.mjs --apply, ./scripts/sync-standards.sh --ref <nhãn> ở repo game.
@@ -24,9 +24,9 @@ def ghi(p: Path, nd: str, de: bool):
     print(f'  ghi {p.relative_to(GOC)}')
 
 
-def csp(inline: bool) -> str:
-    script = "'self' 'unsafe-inline'" if inline else "'self'"
-    return ("default-src 'self'; script-src " + script + "; style-src 'self' 'unsafe-inline'; "
+def csp() -> str:
+    # Không 'unsafe-inline' (kiem-tra.mjs mục 4 chặn): mã / kiểu nội tuyến phải tách ra tệp .js / .css.
+    return ("default-src 'self'; script-src 'self'; style-src 'self'; "
             "img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; "
             "worker-src 'self' blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; "
             "frame-ancestors 'self'; upgrade-insecure-requests")
@@ -34,7 +34,6 @@ def csp(inline: bool) -> str:
 
 def main():
     gid = sys.argv[1]
-    inline = '--inline-script' in sys.argv
     de = '--ghi-de' in sys.argv
     g = next(x for x in json.loads((KIT / 'danh-muc.json').read_text(encoding='utf-8'))['games'] if x['id'] == gid)
     repo = GOC / g['thu_muc']
@@ -43,9 +42,9 @@ def main():
     mit = (repo / 'client').exists() and spa  # luyen-go-phim: fork MIT
 
     ghi(repo / 'web' / '_headers', f"""# Tiêu đề bảo mật (Cloudflare Pages); tools/serve.mjs áp cùng khối "/*" ở máy dev.
-# Không thêm unsafe-eval, không nạp tài nguyên ngoài. HSTS theo SECURITY_BASELINE.md mục 7.2.{chr(10) + "# NỢ: 'unsafe-inline' ở script-src vì game còn <script> nội tuyến - xem logs/STATE.md." if inline else ''}
+# Không thêm unsafe-eval, không nạp tài nguyên ngoài. HSTS theo SECURITY_BASELINE.md mục 7.2.
 /*
-  Content-Security-Policy: {csp(inline)}
+  Content-Security-Policy: {csp()}
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
@@ -206,7 +205,7 @@ npm run kiem-tra && npm run check-standards
 | Repo ở org `TsuGameLabs`, không ở `tsudev-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ; ghi nhận ở `tsudev-game-kit/README.md` |
 | Gốc phục vụ là `web/`, không phải `src/` (`PROJECT_STRUCTURE.md` mục 1) | Game tĩnh deploy thẳng thư mục, không bước build{'; mã nguồn SPA ở client/' if spa else ''} | Giữ cho tới khi game cần bước build |
 | Giao diện game còn màu riêng ngoài token (`DESIGN_SYSTEM.md`) | Mã kế thừa; token tsudev đã nạp, nút chung (`shared/ui-system.css`) đã nối token | Chuyển dần màu cứng sang token - việc trong `logs/STATE.md` |
-| Chưa có bộ chọn giao diện Sáng / Ấm / Tối (`ECOSYSTEM_IDENTITY.md` mục 4.1, SHOULD) | Game có nền riêng; chân trang dùng chế độ Tối cố định | Đánh giá khi làm lại giao diện |{chr(10) + "| CSP còn `'unsafe-inline'` ở `script-src` | Game còn `<script>` nội tuyến trong `index.html` | Tách ra tệp `.js` rồi bỏ - việc trong `logs/STATE.md` |" if inline else ''}
+| Chưa có bộ chọn giao diện Sáng / Ấm / Tối (`ECOSYSTEM_IDENTITY.md` mục 4.1, SHOULD) | Game có nền riêng; chân trang dùng chế độ Tối cố định | Đánh giá khi làm lại giao diện |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 
@@ -240,8 +239,6 @@ phiếu MỞ mới nhất trong `logs/handover/`. Khoá file vào `logs/LOCKS.md
     no = [f'- [ ] Chốt tên miền (đề xuất `{g["ten_mien"]}`), tạo Pages project, deploy `web/`; cập nhật canonical / og:url nếu khác.',
           '- [ ] Đưa game vào trang danh mục sản phẩm ở tsudev.com (cần phiên repo `tsudev`).',
           '- [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).']
-    if inline:
-        no.append("- [ ] Tách `<script>` nội tuyến khỏi `web/index.html` rồi bỏ `'unsafe-inline'` khỏi `script-src` trong `web/_headers`.")
     if spa:
         no.append('- [ ] Nâng `react-router-dom` 6 -> 7 để vá 2 lỗi mức trung bình (`npm audit --omit=dev`), kiểm lại điều hướng.')
     if gid == 'chu-chim-vo-canh':

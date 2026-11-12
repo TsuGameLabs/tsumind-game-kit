@@ -7,7 +7,6 @@
 
 > Chi tiết, cách làm và tiêu chí nghiệm thu: phiếu MỞ `logs/handover/20261112-01_ban-giao-hoan-thien-mang-tro-choi.md`.
 
-- [ ] GĐ1 - Bỏ `'unsafe-inline'` khỏi CSP 5 game (script inline -> tệp `.js`, `style="` -> lớp CSS); kiểm Chromium.
 - [ ] GĐ2 - Deploy 5 game lên Cloudflare Pages tài khoản tsudev (`tsudev-<id>`, `https://<id>.tsudev.com`) bằng
   `tools/cloudflare.py` + `wrangler pages deploy`; ghi trạng thái triển khai vào `danh-muc.json`.
 - [ ] GĐ3 - Trang danh mục game ở tsudev.com: phiếu cho phiên repo `tsudev` (sau GĐ2).
@@ -22,6 +21,9 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - Phiếu 20261112-01 GĐ1: CSP 5 game bỏ `'unsafe-inline'` (script inline -> tệp `.js`, `style=""` -> lớp CSS,
+  luyen-go-phim gỡ `react-hot-toast` không dùng); Chromium headless chơi thử 0 vi phạm CSP / 0 lỗi console, computed
+  style khớp bản cũ; `kiem-tra` (khung) chặn tái phát.
 - 12/11/2026 - ban-do-3d hoàn tất phiếu 20261112-01/02 của repo đó: đổi tên, chuẩn tsudev, chuyển hạ tầng sang tài
   khoản Cloudflare tsudev (D1 + R2 đối chiếu khớp, Access studio đã kiểm). `danh-muc.json` cập nhật ghi chú.
 - 12/11/2026 - Lịch sử sạch đã force-push 6 repo, CI chạy được ở TsuGameLabs; luyen-go-phim nâng phụ thuộc (audit 0,
