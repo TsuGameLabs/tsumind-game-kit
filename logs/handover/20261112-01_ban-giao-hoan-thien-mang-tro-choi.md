@@ -25,6 +25,9 @@
    `python3 -I tools/cloudflare.py <METHOD> <path> [json]` hoặc `set -a; . ~/.config/tsudev/cloudflare.env; set +a`
    trước `npx wrangler ...`. KHÔNG `wrangler login` (OAuth trên máy là tài khoản Cloudflare khác, các phiên khác đang dùng).
    Không in token ra màn hình / log.
+   Token HẾT HẠN trước 19/11/2026 - kiểm `python3 -I tools/cloudflare.py GET /user/tokens/verify` đầu phiên; hết hạn thì
+   nhờ chủ project gia hạn / tạo lại (quyền: Pages, Workers Scripts, D1, R2, Access Apps Edit, Account Settings Read;
+   Zone tsudev.com: DNS Edit, Workers Routes Edit, Zone Read; User Details Read).
 
 ## 1. Trạng thái khi bàn giao (đã kiểm)
 
@@ -38,7 +41,7 @@
 - `tools/cloudflare.py` (mới): gọi Cloudflare API bằng token tsudev.
 - ban-do-3d: đã chuyển hẳn sang tài khoản Cloudflare tsudev (phiếu 20261112-02 trong repo đó, v0.51.0):
   `ban-do-3d.tsudev.com`, `studio-ban-do-3d.tsudev.com` (Access team `purple-cake-8f2a.cloudflareaccess.com`, đã kiểm chặn
-  đúng), `phong-ban-do-3d.tsudev.com`. Gỡ tài nguyên cũ + gia hạn token: phiên ban-do-3d được giao. Bản xuất D1 + R2 ở
+  đúng), `phong-ban-do-3d.tsudev.com`. Phiếu 02 của repo đó ĐÃ ĐÓNG (v0.52.0): Worker / D1 / R2 cũ đã xoá ở tài khoản cũ, chỉ giữ 2 project 301 + Access cũ. Bản xuất D1 + R2 ở
   `~/backup-ban-do-3d-20261112/` (có email / IP - KHÔNG đưa vào repo).
 - 5 game CHƯA deploy ở đâu. `canonical` / `og:url` đang trỏ tên miền đề xuất `https://<id>.tsudev.com` (chưa tồn tại).
 
