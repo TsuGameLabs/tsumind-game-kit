@@ -43,6 +43,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 | `tools/dong-bo-khung.mjs` | `--check` / `--apply` đồng bộ `khung/` -> các repo (`kieu: spa-vite` thêm `client/public/shared/`) |
 | `tools/tao-tep-repo.py` | Sinh tệp riêng của repo game: README, AGENTS.md, CLAUDE.md, NOTICE, LICENSE, package.json, CSP, CHANGELOG, `logs/` |
 | `tools/chuan-hoa-tsudev.py` | Chèn `<head>` tsudev (`ECOSYSTEM_IDENTITY.md` mục 2.2) + chân trang vào `web/index.html`, thay em-dash / en-dash |
+| `tools/cloudflare.py` | Gọi Cloudflare API tài khoản tsudev bằng token ở `~/.config/tsudev/cloudflare.env` (không in token) |
 | `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`) |
 | `brand/nguon/` | Nguồn thương hiệu đã qua dây chuyền chính thức - xem `brand/NGUON.md` (kèm SHA-256) |
 

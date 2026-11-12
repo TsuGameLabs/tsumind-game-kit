@@ -5,12 +5,15 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] Theo dõi phiếu `20261112-01` ở `tsudev-ban-do-3d` (`logs/handover/`): khi xong, đặt `khung_dong_bo` cho
-  ban-do-3d theo kết quả và cập nhật `danh-muc.json`.
-- [ ] Chủ project chốt tên miền các game (đề xuất `<id>.tsudev.com` trong `danh-muc.json`); có thật thì cập nhật
-  canonical / og:url bằng `tools/chuan-hoa-tsudev.py` + sinh lại og-image.
-- [ ] Trang danh mục game ở tsudev.com (`/apps`): gửi phiếu cho phiên repo `tsudev` kèm `danh-muc.json`.
-- [ ] Đề xuất ở `tsudev-standards`: dây chuyền thương hiệu nhận thư mục đích tuỳ ý (để bỏ `sinh-thuong-hieu.mjs`).
+> Chi tiết, cách làm và tiêu chí nghiệm thu: phiếu MỞ `logs/handover/20261112-01_ban-giao-hoan-thien-mang-tro-choi.md`.
+
+- [ ] GĐ1 - Bỏ `'unsafe-inline'` khỏi CSP 5 game (script inline -> tệp `.js`, `style="` -> lớp CSS); kiểm Chromium.
+- [ ] GĐ2 - Deploy 5 game lên Cloudflare Pages tài khoản tsudev (`tsudev-<id>`, `https://<id>.tsudev.com`) bằng
+  `tools/cloudflare.py` + `wrangler pages deploy`; ghi trạng thái triển khai vào `danh-muc.json`.
+- [ ] GĐ3 - Trang danh mục game ở tsudev.com: phiếu cho phiên repo `tsudev` (sau GĐ2).
+- [ ] GĐ4 - Màu cứng trong CSS các game -> token tsudev.
+- [ ] GĐ5 - Hỏi chủ project: bản sắc riêng `chu-chim-vo-canh`; thời hạn giữ `~/backup-games-20260730/` và
+  `~/backup-ban-do-3d-20261112/`; đề xuất dây chuyền thương hiệu ở `tsudev-standards`.
 
 ## Đang thực hiện
 
@@ -19,6 +22,10 @@
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
+- 12/11/2026 - ban-do-3d hoàn tất phiếu 20261112-01/02 của repo đó: đổi tên, chuẩn tsudev, chuyển hạ tầng sang tài
+  khoản Cloudflare tsudev (D1 + R2 đối chiếu khớp, Access studio đã kiểm). `danh-muc.json` cập nhật ghi chú.
+- 12/11/2026 - Lịch sử sạch đã force-push 6 repo, CI chạy được ở TsuGameLabs; luyen-go-phim nâng phụ thuộc (audit 0,
+  Dependabot 0); `kiem-tra` bỏ qua `http://localhost` trần trong bản build; `sinh-thuong-hieu --dich`; `tools/cloudflare.py`.
 - 12/11/2026 - Chuẩn hoá theo bộ quy ước tsudev v3.5.0: đổi tên repo `tsudev-*`, `.standards/`, nhận diện tsudev,
   khung `web/shared/`, CI + hook; gỡ toàn bộ mã / tài nguyên / tài liệu của hệ thống bên ngoài tsudev.
 - 12/11/2026 - Dựng 5 repo game độc lập + repo này trong org `TsuGameLabs`.

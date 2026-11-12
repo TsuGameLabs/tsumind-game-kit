@@ -5,6 +5,8 @@
 ## [Chưa phát hành]
 
 ### Thêm
+- `tools/cloudflare.py`: gọi Cloudflare API tài khoản tsudev (deploy Pages, DNS) - token đọc từ
+  `~/.config/tsudev/cloudflare.env`, không in ra (12/11/2026).
 - Danh mục game, khung dùng chung (`khung/`), công cụ đồng bộ khung, sinh tệp repo, chèn nhận diện tsudev, sinh tài
   sản thương hiệu (12/11/2026).
 
