@@ -67,8 +67,10 @@ cảnh báo (`PACKAGING.md` mục 4).
 - [x] Thí điểm Tauri 2 ở `tsudev-luyen-go-phim` (`src-tauri/`, bản build Linux deb / rpm 3,4 MiB). Bài học: Tauri
   tự chèn nonce vào CSP làm bundle module không chạy trên WebKitGTK - bật `dangerousDisableAssetCspModification`
   (app không IPC); `productName` phải ASCII vì là tên gói deb / rpm.
-- [ ] Chọn nơi công bố bản cài cho repo private (GitHub Releases của repo private không tải công khai được): đã gửi
-  phiếu `tsudev` 20261112-03 (đề xuất `pkg.tsudev.com`).
+- [x] Nơi công bố bản cài cho repo private: mỗi game một repo CÔNG KHAI `TsuGameLabs/tsudev-<id>-releases` chỉ chứa
+  Releases + `packaging/package.json` (phương án A, phiếu `linux-packages` 20261112-01). Kho `pkg.tsudev.com` dựng deb /
+  rpm từ `…-linux-x86-64.tar.gz`, không đổi pipeline. Bản Linux build trên ubuntu-22.04 (glibc thấp nhất kho hỗ trợ).
+- [ ] Công bố bản đầu tiên của luyen-go-phim (chờ tạo repo công khai).
 - [ ] Kiểm bản Windows (WebView2) và macOS (WKWebView) của thí điểm. Workflow `desktop.yml` của repo thí điểm chạy tay.
 - [ ] Sau thí điểm: nhân rộng vỏ Tauri thành mẫu trong game-kit (`tools/` sinh `src-tauri/` từ `danh-muc.json`).
 - [ ] Game mới dùng lõi ngay từ đầu. Game cũ chuyển dần khi sửa tới.
