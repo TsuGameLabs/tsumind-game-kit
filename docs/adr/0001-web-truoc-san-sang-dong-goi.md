@@ -70,7 +70,7 @@ cảnh báo (`PACKAGING.md` mục 4).
 - [x] Nơi công bố bản cài cho repo private: mỗi game một repo CÔNG KHAI `TsuGameLabs/tsudev-<id>-releases` chỉ chứa
   Releases + `packaging/package.json` (phương án A, phiếu `linux-packages` 20261112-01). Kho `pkg.tsudev.com` dựng deb /
   rpm từ `…-linux-x86-64.tar.gz`, không đổi pipeline. Bản Linux build trên ubuntu-22.04 (glibc thấp nhất kho hỗ trợ).
-- [ ] Công bố bản đầu tiên của luyen-go-phim (chờ tạo repo công khai).
+- [x] Công bố bản đầu tiên của luyen-go-phim: v26.11.1201 (13/11/2026).
 - [ ] Kiểm bản Windows (WebView2) và macOS (WKWebView) của thí điểm. Workflow `desktop.yml` của repo thí điểm chạy tay.
 - [ ] Sau thí điểm: nhân rộng vỏ Tauri thành mẫu trong game-kit (`tools/` sinh `src-tauri/` từ `danh-muc.json`).
 - [ ] Game mới dùng lõi ngay từ đầu. Game cũ chuyển dần khi sửa tới.
