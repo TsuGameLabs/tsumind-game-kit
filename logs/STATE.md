@@ -7,10 +7,9 @@
 
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
-- [ ] ADR-0001 kênh cài: chủ dự án chọn **phương án A** (mỗi game một repo CÔNG KHAI `TsuGameLabs/tsudev-<id>-releases`
-  chỉ chứa Releases). luyen-go-phim đã sẵn sàng (PR #7, chạy thử `phat-hanh.sh` đạt). CHỜ chủ dự án tạo repo công khai
-  (phiên agent bị chặn quyền tạo bề mặt công khai) rồi `packaging/tools/phat-hanh.sh 43260576774 --that` ở luyen-go-phim,
-  ghi một dòng vào mục 4 phiếu `~/projects/linux-packages/logs/handover/20261112-01_yeu-cau-goi-tro-choi-tsugamelabs.md`.
+- [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).
+  Chờ `linux-packages` thêm `products.json` + CI cài thử (phiếu `~/projects/linux-packages/logs/handover/20261112-01_*.md`
+  mục 4), rồi luyen-go-phim chuyển `apt` / `rpm` sang `channels`; repo `tsudev` thêm trường `pkg` cho thẻ game.
 - [ ] ADR-0001: sau khi thí điểm có kênh cài, làm công cụ sinh `src-tauri/` cho mọi game từ `danh-muc.json` (bài học
   bắt buộc: `productName` ASCII, `dangerousDisableAssetCspModification: true` - xem README luyen-go-phim).
 - [ ] Game mới dùng `web/shared/tsudev-game-core.js` ngay từ đầu; game cũ chuyển dần (lưu trữ, vòng lặp, đầu vào).
@@ -23,6 +22,9 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 13/11/2026 - Bản cài đầu tiên của mảng game: luyen-go-phim v26.11.1201 ở repo CÔNG KHAI chỉ chứa Releases (phương án A,
+  chủ dự án tạo repo); kiểm ẩn danh + `dung_kho.plan_product` đạt, kết quả ghi vào phiếu `linux-packages` 20261112-01.
 
 - 12/11/2026 - `tsudev.com/apps#tro-choi` lên production (phiên `tsudev` deploy theo phiếu 20261112-03 mục 4, đã curl
   kiểm). Workflow `desktop.yml` của luyen-go-phim chạy được: Linux deb / rpm / AppImage + Windows NSIS (2,6 MB).
