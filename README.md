@@ -45,7 +45,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 | `tools/chuan-hoa-tsudev.py` | Chèn `<head>` tsudev (`ECOSYSTEM_IDENTITY.md` mục 2.2) + chân trang vào `web/index.html`, thay em-dash / en-dash |
 | `tools/chromium/` | Kiểm bằng Chromium headless: `csp-test.mjs` (vi phạm CSP + lỗi console khi chơi theo `kich-ban/<id>.mjs`, máy dev hoặc tên miền thật), `so-style.mjs` (so computed style hai bản) - cần `playwright-core` |
 | `tools/cloudflare.py` | Gọi Cloudflare API tài khoản tsudev bằng token ở `~/.config/tsudev/cloudflare.env` (không in token) |
-| `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`) |
+| `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`). Game có `brand/nguon/logo-goc.png` + `mo-ta.json` ⇒ sinh từ logo RIÊNG (thêm `brand/mark-*`, og-image đủ chữ); `--tauri src-tauri/icons` sinh icon bản cài |
 | `tests/` | Kiểm thử lõi game: `node --test tests/*.test.mjs` |
 | `docs/adr/` | Quyết định kiến trúc của mảng game (ADR-0001: web trước, sẵn sàng đóng gói) |
 | `brand/nguon/` | Nguồn thương hiệu đã qua dây chuyền chính thức - xem `brand/NGUON.md` (kèm SHA-256) |
