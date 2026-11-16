@@ -16,3 +16,9 @@ Khi repo `tsudev` sinh lại bộ thương hiệu: chép lại đúng các tệp
 | `BeVietnamPro-Regular.ttf` | phông Be Vietnam Pro (SIL OFL 1.1, `BeVietnamPro-OFL.txt`), bản trong `tsudev-org/tsudev-trafficmonitor` `assets/brand/fonts/` | `cd1ef6e9d7db28ad5cdb88a65ccbe693870e60d340b791f349d248342b4fe4c3` |
 
 Bản sao `khung/web/shared/logo-mark-64.webp`, `logo-mark-128.webp`: `public/brand/` cùng commit.
+
+## Logo riêng từng game (từ 16/11/2026, phiếu 20261113-04)
+
+Bộ trên chỉ còn là nguồn DỰ PHÒNG cho game chưa có logo riêng. Game có `brand/nguon/logo-goc.png` (bản chủ dự án
+giao, không sửa) + `brand/nguon/mo-ta.json` (`vung` biểu tượng, `che_do: "giu-nen"`) thì `sinh-thuong-hieu.mjs` sinh
+mọi biểu tượng từ logo đó. Thay logo = thay `logo-goc.png` (+ chỉnh `vung` nếu bố cục khác) rồi chạy lại script.
