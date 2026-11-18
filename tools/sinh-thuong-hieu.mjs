@@ -185,7 +185,7 @@ async function ogImage () {
 }
 
 const manifest = () => Buffer.from(JSON.stringify({
-  name: `${g.ten} | tsudev`,
+  name: `${g.ten} | TsuDEV`,
   short_name: g.ten.length > 12 ? g.ten.split(' ').slice(0, 3).join(' ') : g.ten,
   description: g.mo_ta,
   lang: 'vi',
@@ -256,5 +256,5 @@ for (const [goc, nhan, ten, sinh] of viec) {
   writeFileSync(dich, await sinh())
   console.log(`ghi ${nhan}/${ten}`)
 }
-if (!kiem) console.log(rieng ? `nguồn: logo riêng ${g.thu_muc}/brand/nguon/logo-goc.png (nền ${nenRieng})` : 'nguồn: bộ chung tsudev (game chưa có brand/nguon/logo-goc.png)')
+if (!kiem) console.log(rieng ? `nguồn: logo riêng ${g.thu_muc}/brand/nguon/logo-goc.png (nền ${nenRieng})` : 'nguồn: bộ chung TsuDEV (game chưa có brand/nguon/logo-goc.png)')
 if (kiem && thieu) process.exit(1)

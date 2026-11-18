@@ -25,11 +25,11 @@ def head_tsudev(g, tien_to):
     ten, mo_ta, mien = g['ten'], g['mo_ta'], g['ten_mien']
     e = lambda s: escape(s, quote=True)
     return f'''    <!-- tsudev:dau - ECOSYSTEM_IDENTITY.md mục 2.2 (sinh bởi tsudev-game-kit/tools/chuan-hoa-tsudev.py) -->
-    <title>{e(ten)} | tsudev</title>
+    <title>{e(ten)} | TsuDEV</title>
     <meta name="description" content="{e(mo_ta)}" />
     <meta name="theme-color" content="#EEF4FB" />
     <link rel="canonical" href="{mien}/" />
-    <meta property="og:site_name" content="tsudev" />
+    <meta property="og:site_name" content="TsuDEV" />
     <meta property="og:type" content="website" />
     <meta property="og:title" content="{e(ten)}" />
     <meta property="og:description" content="{e(mo_ta)}" />
