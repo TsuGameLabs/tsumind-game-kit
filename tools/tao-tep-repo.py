@@ -67,7 +67,7 @@ def main():
                         'build': 'npm --prefix client ci && npm --prefix client run build && node tools/chep-ban-build.mjs'})
     ghi(repo / 'package.json', json.dumps({
         'name': f'@tsudev/{gid}', 'version': '0.1.0', 'private': True, 'type': 'module',
-        'description': g['mo_ta'], 'homepage': 'https://tsudev.com', 'author': 'tsudev',
+        'description': g['mo_ta'], 'homepage': 'https://tsudev.com', 'author': 'TsuDEV',
         'license': 'MIT' if mit else 'UNLICENSED', 'engines': {'node': '>=22'}, 'scripts': scripts,
     }, ensure_ascii=False, indent=2) + '\n', de)
 
@@ -99,7 +99,7 @@ mục đích thương mại khi chưa có văn bản cho phép của tsudev.
     chay_spa = """
 npm run client:dev    # mã nguồn React/Vite trong client/ (cổng 5173)
 npm run build         # npm ci + build client/ rồi chép bản build vào web/""" if spa else ''
-    ghi(repo / 'README.md', f"""<img src="web/shared/logo-mark-128.webp" alt="tsudev" width="48" height="59" />
+    ghi(repo / 'README.md', f"""<img src="web/shared/logo-mark-128.webp" alt="TsuDEV" width="48" height="59" />
 
 # {g['ten']}
 

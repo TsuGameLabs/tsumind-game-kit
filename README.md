@@ -1,11 +1,11 @@
-<img src="khung/web/shared/logo-mark-128.webp" alt="tsudev" width="48" height="59" />
+<img src="khung/web/shared/logo-mark-128.webp" alt="TsuDEV" width="48" height="59" />
 
 # tsudev-game-kit
 
-Nền tảng chung của mảng trò chơi tsudev: danh mục game, khung dùng chung đồng bộ sang mọi repo game, công cụ sinh tài
-sản thương hiệu và chèn nhận diện tsudev.
+Nền tảng chung của mảng trò chơi TsuDEV: danh mục game, khung dùng chung đồng bộ sang mọi repo game, công cụ sinh tài
+sản thương hiệu và chèn nhận diện TsuDEV.
 
-Một sản phẩm của [tsudev](https://tsudev.com).
+Một sản phẩm của [TsuDEV](https://tsudev.com).
 
 - **Hạng sản phẩm**: C - công cụ nội bộ, ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1). Không phát hành ra người dùng.
 - **Repo**: `TsuGameLabs/tsudev-game-kit` (private).
@@ -29,7 +29,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
    LIÊN KẾT. Cổng kiểm `kiem-tra` chặn dấu vết hệ thống cũ quay lại.
 3. **Webapp tĩnh, hạng C, dữ liệu D0** cho tới khi một game thật sự cần máy chủ (khi đó máy chủ thuộc repo game đó và
    game lên hạng A theo `AUTH_AND_ACCOUNT.md`).
-4. **Hai tầng quy ước, đều đồng bộ một chiều**: bộ quy ước tsudev (`.standards/`, từ `tsudev-org/tsudev-standards`,
+4. **Hai tầng quy ước, đều đồng bộ một chiều**: bộ quy ước TsuDEV (`.standards/`, từ `tsudev-org/tsudev-standards`,
    ghim nhãn) và khung game (`khung/` của repo này, qua `tools/dong-bo-khung.mjs`).
 5. **Bảo mật nhiều lớp**: org gói Free nên repo private KHÔNG có secret scanning, push protection, ruleset. Lớp chặn:
    hook pre-commit (gitleaks + `check-standards.sh` + `kiem-tra`) + CI (gitleaks binary ghim sha256) + CSP nghiêm.
@@ -39,10 +39,10 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 | Đường dẫn | Vai trò |
 |---|---|
 | `danh-muc.json` | Danh mục game - nguồn sự thật cho công cụ ở đây và trang danh mục ở tsudev.com. Trường: xem mục "Danh mục game" |
-| `khung/` | Tệp chung chép sang mọi repo game: `web/shared/` (token tsudev, chân trang tsudev, style / hành vi chung, dấu hiệu, lõi game `tsudev-game-core.js`), `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/pre-commit`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierignore`, `SECURITY.md` |
+| `khung/` | Tệp chung chép sang mọi repo game: `web/shared/` (token TsuDEV, chân trang TsuDEV, style / hành vi chung, dấu hiệu, lõi game `tsudev-game-core.js`), `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/pre-commit`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `.prettierignore`, `SECURITY.md` |
 | `tools/dong-bo-khung.mjs` | `--check` / `--apply` đồng bộ `khung/` -> các repo (`kieu: spa-vite` thêm `client/public/shared/`) |
 | `tools/tao-tep-repo.py` | Sinh tệp riêng của repo game: README, AGENTS.md, CLAUDE.md, NOTICE, LICENSE, package.json, CSP, CHANGELOG, `logs/` |
-| `tools/chuan-hoa-tsudev.py` | Chèn `<head>` tsudev (`ECOSYSTEM_IDENTITY.md` mục 2.2) + chân trang vào `web/index.html`, thay em-dash / en-dash |
+| `tools/chuan-hoa-tsudev.py` | Chèn `<head>` TsuDEV (`ECOSYSTEM_IDENTITY.md` mục 2.2) + chân trang vào `web/index.html`, thay em-dash / en-dash |
 | `tools/chromium/` | Kiểm bằng Chromium headless: `csp-test.mjs` (vi phạm CSP + lỗi console khi chơi theo `kich-ban/<id>.mjs`, máy dev hoặc tên miền thật), `so-style.mjs` (so computed style hai bản) - cần `playwright-core` |
 | `tools/cloudflare.py` | Gọi Cloudflare API tài khoản tsudev bằng token ở `~/.config/tsudev/cloudflare.env` (không in token) |
 | `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`). Game có `brand/nguon/logo-goc.png` + `mo-ta.json` ⇒ sinh từ logo RIÊNG (thêm `brand/mark-*`, og-image đủ chữ); `--tauri src-tauri/icons` sinh icon bản cài |
