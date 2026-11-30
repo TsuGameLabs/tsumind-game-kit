@@ -9,6 +9,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
+  repo, mục 9); sau đó thêm `check-naming` nghiêm vào `khung/` CI; token thiết kế v4 (việc riêng); TM-L; TM11.
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
 - [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).
@@ -26,6 +28,11 @@
 | --- | --- | --- |
 
 ## Đã hoàn thành (mới nhất trên cùng)
+
+- 01/12/2026 - Phase TM7 (phiếu 20261130-TM7) xong ở repo này: TsuDEV → TsuMIND (chữ, mã, tệp khung `tsumind-*`,
+  biểu tượng cú TsuMIND, `chuan-hoa-tsumind.py`), tên miền gom về `danh-muc.json` `mien`, CI `check-naming` nghiêm.
+  213 → 0 dòng ngoài `logs/` + CHANGELOG (33 dòng còn lại có chủ đích: allowlist / TMNC-EXCEPTION). B11 do phiên
+  điều phối làm (PR #10). Khung mới chạy thử trên bản sao 2 game: Chromium 0 CSP / 0 lỗi console.
 
 - 13/11/2026 - Bản cài đầu tiên của mảng game: luyen-go-phim v26.11.1201 ở repo CÔNG KHAI chỉ chứa Releases (phương án A,
   chủ dự án tạo repo); kiểm ẩn danh + `dung_kho.plan_product` đạt, kết quả ghi vào phiếu `linux-packages` 20261112-01.

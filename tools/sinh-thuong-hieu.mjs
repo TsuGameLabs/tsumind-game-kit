@@ -8,10 +8,10 @@
 // NGUỒN RIÊNG theo game (phiếu 20261113-04): nếu repo game có `brand/nguon/logo-goc.png` + `brand/nguon/mo-ta.json`
 // thì mọi biểu tượng sinh từ logo đó (ô nền đặc bo góc 22% như biểu tượng ứng dụng, đệm 14%); thiếu thì rơi về con
 // cú chung ở trên. mo-ta.json: { "vung": [x0, y0, x1, y1] (tỉ lệ - vùng chứa BIỂU TƯỢNG, loại dòng chữ tên game),
-// "che_do": "giu-nen" }. Cách cắt giống `tsudev/packages/brand/build-eco-icons.js` hàm markTile (nền = trung vị 4 góc,
+// "che_do": "giu-nen" }. Cách cắt giống `tsumind/packages/brand/build-eco-icons.js` hàm markTile (nền = trung vị 4 góc,
 // điểm biểu tượng = lệch nền > 60). "xoa-nen" CHƯA hỗ trợ: logo game vẽ nét trắng/đen trên nền đặc, xoá nền làm mất
 // biểu tượng ở một trong hai chế độ Sáng/Tối. Logo riêng còn sinh `brand/mark-512.png`, `brand/mark-128.webp`,
-// `brand/mark-128.avif` (để tsudev.com và trang game dùng chung một nguồn) và og-image ĐỦ CHỮ (logo gốc + tên).
+// `brand/mark-128.avif` (để trang chủ hệ sinh thái và trang game dùng chung một nguồn) và og-image ĐỦ CHỮ (logo gốc + tên).
 //
 // Dùng: node tools/sinh-thuong-hieu.mjs <id-game> [--check] [--dich <thư-mục-con>] [--tauri <thư-mục-icons>]
 //   --dich: thư mục con trong repo game nhận tài sản (mặc định `web`; vd `public` cho repo vite tự quản).
@@ -38,11 +38,12 @@ let sharp
 for (const thu of [() => req('sharp'), () => createRequire(join(process.env.SHARP_DIR || '', 'x'))('sharp')]) {
   try { sharp = thu(); break } catch {}
 }
-if (!sharp) { console.error('Thiếu sharp: chạy `npm i --no-save sharp` trong tsudev-game-kit hoặc đặt SHARP_DIR.'); process.exit(2) }
+if (!sharp) { console.error('Thiếu sharp: chạy `npm i --no-save sharp` trong tsumind-game-kit hoặc đặt SHARP_DIR.'); process.exit(2) }
 
 const danhMuc = JSON.parse(readFileSync(join(KIT, 'danh-muc.json'), 'utf8'))
 const g = danhMuc.games.find(x => x.id === gid)
 if (!g) { console.error(`Không có ${gid} trong danh-muc.json`); process.exit(2) }
+const MIEN = danhMuc.mien.hien_hanh // một chỗ cấu hình tên miền (danh-muc.json "mien", phiếu TM7 B9)
 const REPO = resolve(KIT, '..', g.thu_muc)
 const WEB = resolve(REPO, thuMucCon)
 // Chặn ghi ra ngoài repo game (đường dẫn tuyệt đối, `..`).
@@ -52,7 +53,7 @@ const NHAN = relative(join(REPO, '..'), WEB).split(sep).join('/')
 const TAURI = thuMucTauri ? resolve(REPO, thuMucTauri) : null
 if (TAURI && (!TAURI.startsWith(REPO + sep) || !existsSync(TAURI))) { console.error(`--tauri phải là thư mục có sẵn trong ${g.thu_muc}`); process.exit(2) }
 
-// Token tsudev v3.5.0 (tokens/tokens.css) - không tự đặt màu.
+// Token TsuMIND (bản khung/web/shared/tokens.css) (tokens/tokens.css) - không tự đặt màu.
 const TOKEN = { sang: { nen: '#EEF4FB', chu: '#1C2B3A', phu: '#44607C', link: '#1D4ED8' }, toi: { nen: '#0F1B2D' } }
 const toi = readFileSync(join(KIT, 'khung', 'web', 'shared', 'tokens.css'), 'utf8').match(/\[data-theme="dark"\]\s*\{[^}]*--bg-base:\s*(#[0-9A-Fa-f]{6})/)
 if (toi) TOKEN.toi.nen = toi[1]
@@ -66,7 +67,7 @@ let maskable512 = join(NGUON, 'android-chrome-maskable-512x512.png')
 let nenRieng = null
 let vuongDac = null
 
-// Biểu tượng cắt sát từ vùng khai báo + màu nền gốc (xem markTile ở tsudev/packages/brand/build-eco-icons.js).
+// Biểu tượng cắt sát từ vùng khai báo + màu nền gốc (xem markTile ở tsumind/packages/brand/build-eco-icons.js).
 async function catBieuTuong (buf, vung) {
   const { data, info } = await sharp(buf).removeAlpha().raw().toBuffer({ resolveWithObject: true })
   const { width: W, height: H } = info
@@ -160,7 +161,7 @@ async function ogImage () {
     const tenCao = (await sharp(ten).metadata()).height
     const mt = g.mo_ta.length > 130 ? g.mo_ta.slice(0, 127).replace(/\s+\S*$/, '') + '...' : g.mo_ta
     const moTa = await sharp({ text: { text: `<span foreground="${mauPhu}">${mt.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</span>`, font: 'Be Vietnam Pro Regular 28', fontfile: join(NGUON, 'BeVietnamPro-Regular.ttf'), rgba: true, dpi: 72, width: W - trai - 56, wrap: 'word' } }).png().toBuffer()
-    const hieu = await sharp({ text: { text: `<span foreground="${mauPhu}">tsudev.com</span>`, font: 'Be Vietnam Pro Bold 28', fontfile: join(NGUON, 'BeVietnamPro-Bold.ttf'), rgba: true, dpi: 72 } }).png().toBuffer()
+    const hieu = await sharp({ text: { text: `<span foreground="${mauPhu}">${MIEN}</span>`, font: 'Be Vietnam Pro Bold 28', fontfile: join(NGUON, 'BeVietnamPro-Bold.ttf'), rgba: true, dpi: 72 } }).png().toBuffer()
     return sharp({ create: { width: W, height: H, channels: 4, background: nenRieng } })
       .composite([
         { input: logo, left: 24, top: Math.round((H - lm.height) / 2) },
@@ -169,11 +170,11 @@ async function ogImage () {
         { input: hieu, left: trai, top: H - 90 }
       ]).png({ compressionLevel: 9 }).toBuffer()
   }
-  const dau = await sharp(join(NGUON, 'logo-mark.png')).resize({ height: 150, kernel: 'lanczos3' }).png().toBuffer()
+  const dau = await sharp(join(NGUON, 'tsumind-symbol-512.png')).resize({ height: 150, kernel: 'lanczos3' }).png().toBuffer()
   const ten = await chu(g.ten, 76, TOKEN.sang.chu)
   const tenCao = (await sharp(ten).metadata()).height
   const moTa = await chu(g.mo_ta.length > 150 ? g.mo_ta.slice(0, 147).replace(/\s+\S*$/, '') + '...' : g.mo_ta, 30, TOKEN.sang.phu, false)
-  const hieu = await chu('tsudev.com', 30, TOKEN.sang.link)
+  const hieu = await chu(MIEN, 30, TOKEN.sang.link)
   const tren = 96
   return sharp({ create: { width: W, height: H, channels: 4, background: TOKEN.sang.nen } })
     .composite([
@@ -185,7 +186,7 @@ async function ogImage () {
 }
 
 const manifest = () => Buffer.from(JSON.stringify({
-  name: `${g.ten} | TsuDEV`,
+  name: `${g.ten} | TsuMIND`,
   short_name: g.ten.length > 12 ? g.ten.split(' ').slice(0, 3).join(' ') : g.ten,
   description: g.mo_ta,
   lang: 'vi',
@@ -256,5 +257,5 @@ for (const [goc, nhan, ten, sinh] of viec) {
   writeFileSync(dich, await sinh())
   console.log(`ghi ${nhan}/${ten}`)
 }
-if (!kiem) console.log(rieng ? `nguồn: logo riêng ${g.thu_muc}/brand/nguon/logo-goc.png (nền ${nenRieng})` : 'nguồn: bộ chung TsuDEV (game chưa có brand/nguon/logo-goc.png)')
+if (!kiem) console.log(rieng ? `nguồn: logo riêng ${g.thu_muc}/brand/nguon/logo-goc.png (nền ${nenRieng})` : 'nguồn: bộ chung TsuMIND (game chưa có brand/nguon/logo-goc.png)')
 if (kiem && thieu) process.exit(1)

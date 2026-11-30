@@ -1,9 +1,9 @@
-# ADR-0001: Game tsudev làm trên web trước, thiết kế sẵn để đóng gói thành app
+# ADR-0001: Game TsuMIND làm trên web trước, thiết kế sẵn để đóng gói thành app
 
 - **Trạng thái**: ĐÃ CHẤP NHẬN
 - **Ngày**: 12/11/2026
-- **Người quyết định**: chủ project tsudev (giao phiên `tsudev-game-kit` chọn phương án, chat 12/11/2026)
-- **Liên quan**: `khung/web/shared/tsudev-game-core.js`, thí điểm `tsudev-luyen-go-phim/src-tauri/`,
+- **Người quyết định**: chủ project TsuMIND (giao phiên `tsumind-game-kit` chọn phương án, chat 12/11/2026)
+- **Liên quan**: `khung/web/shared/tsumind-game-core.js` (tên cũ `tsudev-game-core.js` tới TM7; TMNC-EXCEPTION), thí điểm `tsumind-luyen-go-phim/src-tauri/`,
   `.standards/docs/PACKAGING.md`, `.standards/docs/FREE_TIER_STACK.md`
 
 ## 1. Bối cảnh
@@ -12,7 +12,7 @@ Chủ project hỏi: làm game trên trình duyệt rồi build thành app có t
 tsugamelabs nên đi hướng nào.
 
 - Danh mục hiện tại (`danh-muc.json`): 5 game 2D casual / luyện tập (hạng C, D0, phần lớn cho trẻ em), 1 game thế
-  giới mở 3D (`nuicam3d`, three.js + Rapier, hạng A). Cả 6 đang chạy ở `<id>.tsudev.com` (Cloudflare Pages).
+  giới mở 3D (`nuicam3d`, three.js + Rapier, hạng A). Cả 6 đang chạy ở `<nhan_mien>.<mien.hien_hanh>` (Cloudflare Pages; `danh-muc.json`).
 - Ràng buộc kỹ thuật: một người làm, nhiều phiên agent song song. Khung đồng bộ một chiều, không phụ thuộc npm. CSP
   nghiêm (không mã nội tuyến, không tài nguyên ngoài).
 - Ràng buộc 0 đồng: không trả phí engine, store hay máy build. Repo private ở org Free nên phút Actions có hạn.
@@ -43,9 +43,9 @@ nhóm 3D.
 
 **Điều kiện bắt buộc của "sẵn sàng đóng gói"** (game mới `MUST`, game cũ `SHOULD` khi sửa tới):
 
-1. Không giả định đang chạy trên trình duyệt có địa chỉ `https://<id>.tsudev.com`: không dùng URL tuyệt đối tới chính
+1. Không giả định đang chạy trên trình duyệt có địa chỉ `https://<nhan_mien>.<mien.hien_hanh>`: không dùng URL tuyệt đối tới chính
    mình cho tài nguyên, đường dẫn tương đối.
-2. Lưu trữ qua kho có phiên bản và di trú (`taoKhoLuu` trong `shared/tsudev-game-core.js`), không đọc / ghi
+2. Lưu trữ qua kho có phiên bản và di trú (`taoKhoLuu` trong `shared/tsumind-game-core.js`), không đọc / ghi
    `localStorage` rải rác.
 3. Vòng lặp bước cố định (`taoVongLap`), không gắn logic vào tần số màn hình. Tự tạm dừng khi ẩn / mất focus
    (`tuTamDung`).
@@ -63,12 +63,12 @@ hệ điều hành (macOS runner tốn gấp 10 lần phút Actions ở repo pri
 cảnh báo (`PACKAGING.md` mục 4).
 
 **Việc phát sinh cần làm:**
-- [x] Lõi `khung/web/shared/tsudev-game-core.js` + kiểm thử, đồng bộ xuống các repo game.
-- [x] Thí điểm Tauri 2 ở `tsudev-luyen-go-phim` (`src-tauri/`, bản build Linux deb / rpm 3,4 MiB). Bài học: Tauri
+- [x] Lõi `khung/web/shared/tsumind-game-core.js` + kiểm thử, đồng bộ xuống các repo game.
+- [x] Thí điểm Tauri 2 ở `tsumind-luyen-go-phim` (`src-tauri/`, bản build Linux deb / rpm 3,4 MiB). Bài học: Tauri
   tự chèn nonce vào CSP làm bundle module không chạy trên WebKitGTK - bật `dangerousDisableAssetCspModification`
   (app không IPC); `productName` phải ASCII vì là tên gói deb / rpm.
-- [x] Nơi công bố bản cài cho repo private: mỗi game một repo CÔNG KHAI `TsuGameLabs/tsudev-<id>-releases` chỉ chứa
-  Releases + `packaging/package.json` (phương án A, phiếu `linux-packages` 20261112-01). Kho `pkg.tsudev.com` dựng deb /
+- [x] Nơi công bố bản cài cho repo private: mỗi game một repo CÔNG KHAI `TsuGameLabs/tsumind-<id>-releases` (đổi tên 30/11/2026 theo D-18) chỉ chứa
+  Releases + `packaging/package.json` (phương án A, phiếu `linux-packages` 20261112-01). Kho gói `pkg.<mien>` (TMNC-EXCEPTION: đang ở `pkg.tsudev.com` tới TM9) dựng deb /
   rpm từ `…-linux-x86-64.tar.gz`, không đổi pipeline. Bản Linux build trên ubuntu-22.04 (glibc thấp nhất kho hỗ trợ).
 - [x] Công bố bản đầu tiên của luyen-go-phim: v26.11.1201 (13/11/2026).
 - [ ] Kiểm bản Windows (WebView2) và macOS (WKWebView) của thí điểm. Workflow `desktop.yml` của repo thí điểm chạy tay.

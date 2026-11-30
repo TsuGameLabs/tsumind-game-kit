@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sinh tệp riêng của một repo game tsudev theo bộ quy ước tsudev (v3.5.0).
+"""Sinh tệp riêng của một repo game TsuMIND theo bộ quy ước TsuMIND.
 
 python3 -I tools/tao-tep-repo.py <id-game> [--ghi-de]
   Mặc định chỉ tạo tệp CHƯA có. --ghi-de ghi lại README, AGENTS.md, CLAUDE.md, NOTICE.md, LICENSE, package.json,
@@ -35,7 +35,10 @@ def csp() -> str:
 def main():
     gid = sys.argv[1]
     de = '--ghi-de' in sys.argv
-    g = next(x for x in json.loads((KIT / 'danh-muc.json').read_text(encoding='utf-8'))['games'] if x['id'] == gid)
+    dm = json.loads((KIT / 'danh-muc.json').read_text(encoding='utf-8'))
+    g = next(x for x in dm['games'] if x['id'] == gid)
+    MIEN = dm['mien']['hien_hanh']  # một chỗ cấu hình tên miền (danh-muc.json "mien", phiếu TM7 B9)
+    ten_mien = f"https://{g['nhan_mien']}.{MIEN}"
     repo = GOC / g['thu_muc']
     ten_repo = g['thu_muc']
     spa = g['kieu'] == 'spa-vite'
@@ -66,30 +69,31 @@ def main():
         scripts.update({'client:dev': 'npm --prefix client run dev',
                         'build': 'npm --prefix client ci && npm --prefix client run build && node tools/chep-ban-build.mjs'})
     ghi(repo / 'package.json', json.dumps({
-        'name': f'@tsudev/{gid}', 'version': '0.1.0', 'private': True, 'type': 'module',
-        'description': g['mo_ta'], 'homepage': 'https://tsudev.com', 'author': 'TsuDEV',
+        'name': f'@tsumind/{gid}', 'version': '0.1.0', 'private': True, 'type': 'module',
+        'description': g['mo_ta'], 'homepage': f'https://{MIEN}', 'author': 'TsuMIND',
         'license': 'MIT' if mit else 'UNLICENSED', 'engines': {'node': '>=22'}, 'scripts': scripts,
     }, ensure_ascii=False, indent=2) + '\n', de)
 
     if mit:
         lic = (repo / 'LICENSE').read_text(encoding='utf-8')
         lic = re.sub(r'\nCopyright \(c\) [^\n]*TsuGameLabs[^\n]*', '', lic)
-        if 'tsudev' not in lic:
-            lic = lic.replace('Copyright (c) 2025 Daniel-wambua', f'Copyright (c) 2025 Daniel-wambua\nCopyright (c) {NAM} tsudev (bản sửa đổi)')
+        lic = re.sub(r'(Copyright \(c\) \d+ )tsudev( \(bản sửa đổi\))', r'\1TsuMIND\2', lic)  # TMNC-EXCEPTION: đổi dòng bản quyền tên cũ
+        if 'TsuMIND' not in lic:
+            lic = lic.replace('Copyright (c) 2025 Daniel-wambua', f'Copyright (c) 2025 Daniel-wambua\nCopyright (c) {NAM} TsuMIND (bản sửa đổi)')
         (repo / 'LICENSE').write_text(lic, encoding='utf-8')
     else:
-        ghi(repo / 'LICENSE', f"""Copyright (c) {NAM} tsudev. Mọi quyền được bảo lưu.
+        ghi(repo / 'LICENSE', f"""Copyright (c) {NAM} TsuMIND. Mọi quyền được bảo lưu.
 
-Mã nguồn, hình ảnh, âm thanh và mọi tài nguyên trong kho này là tài sản riêng của tsudev
-(https://tsudev.com), chưa được cấp phép công khai. Không được sao chép, phân phối, sửa đổi hay sử dụng cho
-mục đích thương mại khi chưa có văn bản cho phép của tsudev.
+Mã nguồn, hình ảnh, âm thanh và mọi tài nguyên trong kho này là tài sản riêng của TsuMIND
+(https://{MIEN}), chưa được cấp phép công khai. Không được sao chép, phân phối, sửa đổi hay sử dụng cho
+mục đích thương mại khi chưa có văn bản cho phép của TsuMIND.
 """, de)
 
     ghi(repo / 'NOTICE.md', f"""# Ghi công và tài nguyên của bên thứ ba
 
-- `web/shared/tokens.css`: design token tsudev, bản sinh từ `tsumind-org/tsumind-standards` (`tokens/tokens.css`).
-- `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/shared/logo-mark-*.webp`:
-  tài sản thương hiệu tsudev, sinh bởi `TsuGameLabs/tsumind-game-kit` (`tools/sinh-thuong-hieu.mjs`) từ bản đã qua dây
+- `web/shared/tokens.css`: design token TsuMIND, bản sinh từ `tsumind-org/tsumind-standards` (`tokens/tokens.css`).
+- `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/shared/tsumind-symbol-*.webp`:
+  tài sản thương hiệu TsuMIND, sinh bởi `TsuGameLabs/tsumind-game-kit` (`tools/sinh-thuong-hieu.mjs`) từ bản đã qua dây
   chuyền chính thức `tsumind-org/tsumind` (`packages/brand/build-assets.js`). Chữ trên ảnh chia sẻ: phông Be Vietnam
   Pro (SIL Open Font License 1.1).
 """ + ("""- Mã nguồn ứng dụng phát triển từ dự án mã nguồn mở của Daniel-wambua, giấy phép MIT (xem `LICENSE`; giữ nguyên
@@ -99,17 +103,17 @@ mục đích thương mại khi chưa có văn bản cho phép của tsudev.
     chay_spa = """
 npm run client:dev    # mã nguồn React/Vite trong client/ (cổng 5173)
 npm run build         # npm ci + build client/ rồi chép bản build vào web/""" if spa else ''
-    ghi(repo / 'README.md', f"""<img src="web/shared/logo-mark-128.webp" alt="TsuDEV" width="48" height="59" />
+    ghi(repo / 'README.md', f"""<img src="web/shared/tsumind-symbol-128.webp" alt="TsuMIND" width="48" height="48" />
 
 # {g['ten']}
 
 {g['mo_ta']}
 
-Một sản phẩm của [tsudev](https://tsudev.com).
+Một sản phẩm của [TsuMIND](https://{MIEN}).
 
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: {g['the_loai']}
-- **Tên miền dự kiến**: `{g['ten_mien']}` (chưa trỏ DNS - xem `logs/STATE.md`)
+- **Tên miền dự kiến**: `{ten_mien}` (chưa trỏ DNS - xem `logs/STATE.md`)
 - **Repo**: `{g['repo']}` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
 ## Chạy trong 5 phút
@@ -119,8 +123,8 @@ Yêu cầu: Node >= 22, `gitleaks` (hook pre-commit bắt buộc), bash.
 ```bash
 npm run prepare       # bật hook .githooks/pre-commit (một lần sau khi clone)
 npm run dev           # http://127.0.0.1:4100/ - áp đúng CSP của web/_headers
-npm run kiem-tra      # cổng kiểm game: tham chiếu, CSP, nhận diện tsudev, tài sản bắt buộc, gitleaks
-npm run check-standards   # cổng kiểm quy ước tsudev{chay_spa}
+npm run kiem-tra      # cổng kiểm game: tham chiếu, CSP, nhận diện TsuMIND, tài sản bắt buộc, gitleaks
+npm run check-standards   # cổng kiểm quy ước TsuMIND{chay_spa}
 ```
 
 ## Cấu trúc
@@ -128,11 +132,11 @@ npm run check-standards   # cổng kiểm quy ước tsudev{chay_spa}
 ```
 web/                 gốc phục vụ - deploy thẳng thư mục này (Cloudflare Pages)
 web/_headers         CSP + tiêu đề bảo mật
-web/shared/          token tsudev, chân trang tsudev, style chung game (đồng bộ từ tsudev-game-kit - đừng sửa tại đây){chr(10) + 'client/              mã nguồn React + Vite + Tailwind' if spa else ''}
+web/shared/          token TsuMIND, chân trang TsuMIND, style chung game (đồng bộ từ tsumind-game-kit - đừng sửa tại đây){chr(10) + 'client/              mã nguồn React + Vite + Tailwind' if spa else ''}
 docs/                tài liệu riêng của repo
 logs/                STATE.md, LOCKS.md, handover/ - phối hợp giữa các phiên
-.standards/          bản sao CHỈ-ĐỌC bộ quy ước tsudev
-tools/, .githooks/   công cụ + hook (đồng bộ từ tsudev-game-kit)
+.standards/          bản sao CHỈ-ĐỌC bộ quy ước TsuMIND
+tools/, .githooks/   công cụ + hook (đồng bộ từ tsumind-game-kit)
 ```
 
 ## Phát hành
@@ -163,14 +167,14 @@ Bản quy ước repo này đang dùng: xem [`.standards-version`](.standards-ve
 | Nhánh, commit, PR, phát hành | `.standards/docs/GIT_WORKFLOW.md` |
 | Giao diện và token | `.standards/docs/DESIGN_SYSTEM.md` |
 | Logo, favicon, icon ứng dụng | `.standards/docs/BRAND_ASSETS.md` |
-| tsudev.com, siêu dữ liệu, chân trang | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
+| Trang chủ hệ sinh thái, siêu dữ liệu, chân trang | `.standards/docs/ECOSYSTEM_IDENTITY.md` |
 | Cấu trúc thư mục | `.standards/docs/PROJECT_STRUCTURE.md` |
 | Khả năng truy cập | `.standards/docs/ACCESSIBILITY.md` |
 | Kiểm thử và chất lượng mã | `.standards/docs/TESTING_QUALITY.md` |
 | Phiên bản và CHANGELOG | `.standards/docs/VERSIONING.md` |
 
 `MUST NOT` sửa bất kỳ file nào trong `.standards/`. Cần đổi quy ước thì mở đề
-xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
+xuất tại repo `tsumind-standards` theo `.standards/docs/SYNC.md` mục 1.
 
 ## Phần B - Riêng của repo này
 
@@ -180,7 +184,7 @@ xuất tại repo `tsudev-standards` theo `.standards/docs/SYNC.md` mục 1.
 - **Stack**: {'React 18 + Vite + Tailwind (client/), bản build tĩnh trong web/' if spa else 'HTML + CSS + JavaScript thuần (canvas / DOM), không bước build'}
 - **Hạng sản phẩm**: C - ngoại tuyến. **Mức phân loại dữ liệu cao nhất**: D0 (không dữ liệu cá nhân; điểm chỉ ở `localStorage`)
 - **Hình trạng thư mục**: A - ứng dụng đơn, với `web/` là gốc phục vụ (xem B.4)
-- **Người liên hệ khi có sự cố**: chủ project tsudev
+- **Người liên hệ khi có sự cố**: chủ project TsuMIND
 
 ### B.2. Chạy trong 5 phút
 
@@ -195,16 +199,16 @@ npm run kiem-tra && npm run check-standards
 | --- | --- |
 | `web/` (trừ `web/shared/`){', `client/`' if spa else ''}, `docs/`, `logs/` | phiên làm việc của repo này |
 | `web/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
-| `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/site.webmanifest` | sinh bởi `tsudev-game-kit/tools/sinh-thuong-hieu.mjs` - không sửa tay |
+| `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/site.webmanifest` | sinh bởi `tsumind-game-kit/tools/sinh-thuong-hieu.mjs` - không sửa tay |
 | `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsumind-org/tsumind-standards` - chỉ đồng bộ |
 
 ### B.4. Điểm lệch chuẩn đã biết
 
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
-| Repo ở org `TsuGameLabs`, không ở `tsumind-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ; ghi nhận ở `tsudev-game-kit/README.md` |
+| Repo ở org `TsuGameLabs`, không ở `tsumind-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ; ghi nhận ở `tsumind-game-kit/README.md` |
 | Gốc phục vụ là `web/`, không phải `src/` (`PROJECT_STRUCTURE.md` mục 1) | Game tĩnh deploy thẳng thư mục, không bước build{'; mã nguồn SPA ở client/' if spa else ''} | Giữ cho tới khi game cần bước build |
-| Giao diện game còn màu riêng ngoài token (`DESIGN_SYSTEM.md`) | Mã kế thừa; token tsudev đã nạp, nút chung (`shared/ui-system.css`) đã nối token | Chuyển dần màu cứng sang token - việc trong `logs/STATE.md` |
+| Giao diện game còn màu riêng ngoài token (`DESIGN_SYSTEM.md`) | Mã kế thừa; token TsuMIND đã nạp, nút chung (`shared/ui-system.css`) đã nối token | Chuyển dần màu cứng sang token - việc trong `logs/STATE.md` |
 | Chưa có bộ chọn giao diện Sáng / Ấm / Tối (`ECOSYSTEM_IDENTITY.md` mục 4.1, SHOULD) | Game có nền riêng; chân trang dùng chế độ Tối cố định | Đánh giá khi làm lại giao diện |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
@@ -229,16 +233,16 @@ phiếu MỞ mới nhất trong `logs/handover/`. Khoá file vào `logs/LOCKS.md
 ## [Chưa phát hành]
 
 ### Thêm
-- Repo độc lập trong hệ sinh thái tsudev ({HOM_NAY}): bộ quy ước tsudev v3.5.0, nhận diện tsudev (siêu dữ liệu,
+- Repo độc lập trong hệ sinh thái TsuMIND ({HOM_NAY}): bộ quy ước TsuMIND, nhận diện TsuMIND (siêu dữ liệu,
   chân trang, token, bộ favicon / og-image / manifest), CSP, cổng kiểm `kiem-tra` + CI + hook gitleaks.
 """, False)
 
     logs = repo / 'logs'
     (logs / 'handover').mkdir(parents=True, exist_ok=True)
     (logs / 'handover' / '.gitkeep').touch()
-    no = [f'- [ ] Chốt tên miền (đề xuất `{g["ten_mien"]}`), tạo Pages project, deploy `web/`; cập nhật canonical / og:url nếu khác.',
-          '- [ ] Đưa game vào trang danh mục sản phẩm ở tsudev.com (cần phiên repo `tsudev`).',
-          '- [ ] Chuyển màu cứng trong CSS của game sang token tsudev (`DESIGN_SYSTEM.md`).']
+    no = [f'- [ ] Chốt tên miền (đề xuất `{ten_mien}`), tạo Pages project, deploy `web/`; cập nhật canonical / og:url nếu khác.',
+          '- [ ] Đưa game vào trang danh mục sản phẩm ở trang chủ hệ sinh thái (cần phiên repo `tsumind`).',
+          '- [ ] Chuyển màu cứng trong CSS của game sang token TsuMIND (`DESIGN_SYSTEM.md`).']
     if spa:
         no.append('- [ ] Nâng `react-router-dom` 6 -> 7 để vá 2 lỗi mức trung bình (`npm audit --omit=dev`), kiểm lại điều hướng.')
     if gid == 'chu-chim-vo-canh':
@@ -259,14 +263,14 @@ phiếu MỞ mới nhất trong `logs/handover/`. Khoá file vào `logs/LOCKS.md
 
 ## Đã hoàn thành (mới nhất trên cùng)
 
-- {HOM_NAY} - Dựng repo độc lập trong hệ sinh thái tsudev, chuẩn hoá theo bộ quy ước tsudev v3.5.0 (xem `CHANGELOG.md`).
+- {HOM_NAY} - Dựng repo độc lập trong hệ sinh thái TsuMIND, chuẩn hoá theo bộ quy ước TsuMIND (xem `CHANGELOG.md`).
 
 ## Quyết định quan trọng
 
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
-- {HOM_NAY} - Game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
+- {HOM_NAY} - Game thuộc hệ sinh thái TsuMIND, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
   bằng liên kết. Khung dùng chung đồng bộ một chiều từ `TsuGameLabs/tsumind-game-kit`.
 
 ## Sự cố bảo mật

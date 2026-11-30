@@ -1,0 +1,36 @@
+# PLAN.md - tsumind-game-kit
+
+> Chu trình Phase: `.standards/docs/AGENT_PROTOCOL.md` mục 4.1-4.3. Mỗi ngữ cảnh làm MỘT Phase.
+
+## Phase TM7 - Đổi tên TsuDEV → TsuMIND (phiếu `logs/handover/20261130-TM7_doi-ten-tsudev-tsumind.md`)
+
+- [x] B0 / B11: bộ quy ước v10.7.0, URL GitHub `tsumind-org` / `TsuGameLabs/tsumind-*` (PR #10, phiên điều phối)
+- [x] B1 kiểm kê, B2 `allowlist-legacy.txt`
+- [x] B3 chữ hiển thị, B4 định danh mã + đổi tên tệp khung (`git mv`), B5 biểu tượng TsuMIND, B6 (không có đường dẫn máy cũ)
+- [x] B7 CI `check-naming.sh` nghiêm
+- [x] B8 / B10: không áp dụng (repo công cụ nội bộ, không có app ID / updater; Tauri của luyen-go-phim thuộc repo đó)
+- [x] B9 phần làm ngay: tên miền gom về `danh-muc.json` `mien` + hằng `MIEN_HE` của chân trang (test khớp)
+
+Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh` thoát 0, `check-standards.sh` +
+`sync-standards.sh --check` đạt, `node --test tests/*.test.mjs` đạt, chạy thử khung mới trên bản sao 2 game (Chromium:
+0 vi phạm CSP, 0 lỗi console, chân trang hiện cú TsuMIND).
+
+## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
+
+- [ ] **Bật tên miền mới** - mở khoá khi `curl -sI https://<nhan_mien>.tsumind.com` trả `200` (TM4 zone + TM6):
+      đổi `danh-muc.json` `mien.hien_hanh` → `tsumind.com` và `MIEN_HE` trong `khung/web/shared/tsumind-chan-trang.js`
+      (test bắt lệch), thêm custom domain mới vào CÙNG Pages project (giữ tên cũ 301 tới TM11), `dong-bo-khung --apply`
+      + `chuan-hoa-tsumind.py` + `sinh-thuong-hieu.mjs` (og-image in tên miền) cho từng game, deploy. Gỡ dòng
+      `hien_hanh` khỏi `allowlist-legacy.txt`.
+- [ ] **Áp khung mới xuống 5 repo game** - thuộc phiếu TM7 của TỪNG repo game (mục "Từ game-kit" đã bổ sung):
+      `dong-bo-khung --apply`, `chuan-hoa-tsumind.py <id>`, kiem-tra, deploy. Sau khi cả 5 xong: thêm bước
+      `check-naming.sh` nghiêm vào `khung/.github/workflows/standards.yml` (thêm sớm thì CI game đỏ thường trực).
+- [ ] **Token thiết kế v4** - `khung/web/shared/tokens.css` đang là `v2.0.0`, bộ quy ước có `v4.0.0` (bảng màu TsuMIND,
+      bỏ `data-theme="warm"`): nâng là thay đổi giao diện, cần soát từng game (`kiem-tra` đang cho `warm`). Việc riêng,
+      không trộn vào PR đổi tên.
+- [ ] **Thư mục máy + đường dẫn token** - đợt TM-L của phiên điều phối: thư mục `~/projects/tsugamelabs/tsudev-*` →
+      `tsumind-*` (sửa `thu_muc` trong `danh-muc.json`, gỡ dòng allowlist), `~/.config/tsudev` → `~/.config/tsumind`.
+- [ ] **TM11** - gỡ phần song song: `tools/chuan-hoa-tsudev.py`, `khung_tep_bo`, nhánh `tsudev` trong regex
+      `kiem-tra.mjs` / `chuan-hoa-tsumind.py`, đường dẫn token cũ trong `tools/cloudflare.py`.
+- [ ] **Pages project** `tsudev-<id>` giữ nguyên tên (hạ tầng đang chạy, D-07) - chỉ đổi nếu phiên điều phối có quy
+      trình chuyển hạ tầng.

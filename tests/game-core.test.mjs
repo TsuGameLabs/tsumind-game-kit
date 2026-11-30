@@ -1,9 +1,9 @@
-// Kiểm thử lõi game dùng chung (khung/web/shared/tsudev-game-core.js). Chạy: node --test tests/
+// Kiểm thử lõi game dùng chung (khung/web/shared/tsumind-game-core.js). Chạy: node --test tests/*.test.mjs
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   nhanBietNenTang, apNenTang, taoKhoLuu, taoVongLap, tuTamDung, moKhoaAmThanh, taoDauVao
-} from '../khung/web/shared/tsudev-game-core.js'
+} from '../khung/web/shared/tsumind-game-core.js'
 
 const media = (khop = []) => q => ({ matches: khop.includes(q) })
 
