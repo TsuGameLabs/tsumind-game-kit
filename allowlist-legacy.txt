@@ -4,6 +4,8 @@
 # Lịch sử bàn giao, nhật ký, mục phát hành cũ - giữ nguyên văn.
 ^logs/
 ^CHANGELOG.md:
+# Kế hoạch chuyển đổi (Phase TM7/TM7b) phải gọi đúng tên cũ của phần còn chờ đổi.
+^docs/PLAN.md:
 # Bản sao kịch bản của bộ quy ước trung tâm (đổi ở tsumind-standards, đồng bộ về).
 ^scripts/sync-standards.sh:
 ^scripts/check-standards.sh:
