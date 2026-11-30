@@ -8,19 +8,19 @@ sản thương hiệu và chèn nhận diện TsuDEV.
 Một sản phẩm của [TsuDEV](https://tsudev.com).
 
 - **Hạng sản phẩm**: C - công cụ nội bộ, ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1). Không phát hành ra người dùng.
-- **Repo**: `TsuGameLabs/tsudev-game-kit` (private).
+- **Repo**: `TsuGameLabs/tsumind-game-kit` (private).
 
 ## Kiến trúc
 
 ```
 ~/projects/tsugamelabs/                không gian làm việc (KHÔNG phải repo)
-├─ tsudev-game-kit/                    TsuGameLabs/tsudev-game-kit         (repo này)
-├─ tsudev-xin-chao-nui-cam/            TsuGameLabs/tsudev-xin-chao-nui-cam
-├─ tsudev-chu-chim-vo-canh/            TsuGameLabs/tsudev-chu-chim-vo-canh
-├─ tsudev-lat-manh-ghep/               TsuGameLabs/tsudev-lat-manh-ghep
-├─ tsudev-noi-hinh-giong-nhau/         TsuGameLabs/tsudev-noi-hinh-giong-nhau
-├─ tsudev-luyen-go-phim/               TsuGameLabs/tsudev-luyen-go-phim
-└─ tsudev-nuicam3d/                    TsuGameLabs/tsudev-nuicam3d         (repo tự quản, phiên riêng)
+├─ tsudev-game-kit/                    TsuGameLabs/tsumind-game-kit         (repo này)
+├─ tsudev-xin-chao-nui-cam/            TsuGameLabs/tsumind-xin-chao-nui-cam
+├─ tsudev-chu-chim-vo-canh/            TsuGameLabs/tsumind-chu-chim-vo-canh
+├─ tsudev-lat-manh-ghep/               TsuGameLabs/tsumind-lat-manh-ghep
+├─ tsudev-noi-hinh-giong-nhau/         TsuGameLabs/tsumind-noi-hinh-giong-nhau
+├─ tsudev-luyen-go-phim/               TsuGameLabs/tsumind-luyen-go-phim
+└─ tsudev-nuicam3d/                    TsuGameLabs/tsumind-nuicam3d         (repo tự quản, phiên riêng)
 ```
 
 1. **Mỗi game một repo private**, vòng đời riêng (phiên bản, phát hành, tên miền `<id>.tsudev.com`). Không monorepo:
@@ -29,7 +29,7 @@ Một sản phẩm của [TsuDEV](https://tsudev.com).
    LIÊN KẾT. Cổng kiểm `kiem-tra` chặn dấu vết hệ thống cũ quay lại.
 3. **Webapp tĩnh, hạng C, dữ liệu D0** cho tới khi một game thật sự cần máy chủ (khi đó máy chủ thuộc repo game đó và
    game lên hạng A theo `AUTH_AND_ACCOUNT.md`).
-4. **Hai tầng quy ước, đều đồng bộ một chiều**: bộ quy ước TsuDEV (`.standards/`, từ `tsudev-org/tsudev-standards`,
+4. **Hai tầng quy ước, đều đồng bộ một chiều**: bộ quy ước TsuDEV (`.standards/`, từ `tsumind-org/tsumind-standards`,
    ghim nhãn) và khung game (`khung/` của repo này, qua `tools/dong-bo-khung.mjs`).
 5. **Bảo mật nhiều lớp**: org gói Free nên repo private KHÔNG có secret scanning, push protection, ruleset. Lớp chặn:
    hook pre-commit (gitleaks + `check-standards.sh` + `kiem-tra`) + CI (gitleaks binary ghim sha256) + CSP nghiêm.
@@ -65,9 +65,9 @@ SHARP_DIR=<node_modules có sharp> node tsudev-game-kit/tools/sinh-thuong-hieu.m
 cd tsudev-<id> && mkdir -p scripts && cp ../../tsudev-standards/tsudev-standards/scripts/sync-standards.sh scripts/ \
   && ./scripts/sync-standards.sh --ref <nhãn mới nhất>
 npm run prepare && npm run kiem-tra && npm run check-standards
-gh repo create TsuGameLabs/tsudev-<id> --private --source . --push \
+gh repo create TsuGameLabs/tsumind-<id> --private --source . --push \
   --description "<một câu tiếng Việt> | tsudev.com" --homepage https://tsudev.com
-gh repo edit TsuGameLabs/tsudev-<id> --add-topic tsudev,game
+gh repo edit TsuGameLabs/tsumind-<id> --add-topic tsudev,game
 ```
 
 ## Hướng phát triển: web trước, sẵn sàng đóng gói (ADR-0001)

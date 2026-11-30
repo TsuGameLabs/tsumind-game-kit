@@ -52,7 +52,7 @@ node tools/dong-bo-khung.mjs --check        # khung đã đồng bộ tới mọ
 
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
-| Repo ở org `TsuGameLabs`, không ở `tsudev-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ |
+| Repo ở org `TsuGameLabs`, không ở `tsumind-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ |
 | Tài sản thương hiệu sinh bằng công cụ riêng (`tools/sinh-thuong-hieu.mjs`), không chạy thẳng `packages/brand/build-assets.js` | Dây chuyền chính thức chỉ ghi vào `apps/*/public/` của repo `tsudev`; ở đây chỉ THU NHỎ từ đầu ra của nó (`brand/NGUON.md`) | Đề xuất cho dây chuyền chính thức nhận thư mục đích tuỳ ý thì bỏ công cụ riêng |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa

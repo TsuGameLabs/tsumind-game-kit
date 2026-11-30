@@ -2,7 +2,7 @@
 // Sinh bộ tài sản thương hiệu BẮT BUỘC (BRAND_ASSETS.md mục 12, ECOSYSTEM_IDENTITY.md mục 2.2) cho một repo game:
 //   favicon.ico (16/24/32/48/64/128/256), favicon-16x16/32x32/96x96.png, apple-touch-icon.png (180, nền đặc),
 //   android-chrome-192/512 + maskable, og-image.png (1200x630), site.webmanifest
-// Nguồn: brand/nguon/ - bản 512 px ĐÃ QUA dây chuyền chính thức `tsudev-org/tsudev` packages/brand/build-assets.js
+// Nguồn: brand/nguon/ - bản 512 px ĐÃ QUA dây chuyền chính thức `tsumind-org/tsumind` packages/brand/build-assets.js
 // (xem brand/NGUON.md). Chỉ THU NHỎ (LANCZOS3), không phóng to, không cắt tay.
 //
 // NGUỒN RIÊNG theo game (phiếu 20261113-04): nếu repo game có `brand/nguon/logo-goc.png` + `brand/nguon/mo-ta.json`
