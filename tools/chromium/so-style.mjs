@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { globSync } from 'node:fs'
-const require = createRequire(process.env.PLAYWRIGHT_DIR || (process.env.HOME + '/projects/tsudev-contact/website/node_modules/'))
+const require = createRequire(process.env.PLAYWRIGHT_DIR || (process.env.HOME + '/projects/tsucontact/website/node_modules/'))
 const { chromium } = require('playwright-core')
 const [goc, moi, url = '/'] = process.argv.slice(2)
 const exe = globSync(process.env.CHROME || (process.env.HOME + '/.cache/ms-playwright/chromium-1254/chrome-linux*/chrome'))[0]

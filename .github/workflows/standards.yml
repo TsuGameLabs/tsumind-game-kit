@@ -11,7 +11,7 @@ permissions:
 
 jobs:
   quy-uoc:
-    name: Kiểm quy ước tsudev + khung
+    name: Kiểm quy ước TsuMIND + khung
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     env:
@@ -25,6 +25,8 @@ jobs:
           persist-credentials: false
       - name: Cổng kiểm quy ước cục bộ
         run: ./scripts/check-standards.sh
+      - name: Kiểm tên TsuMIND (TM7, chế độ nghiêm - ngoại lệ ở allowlist-legacy.txt / TMNC-EXCEPTION)
+        run: NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-naming.sh
       - name: Đối chiếu với bộ quy ước trung tâm
         run: ./scripts/sync-standards.sh --check
       - name: Tải gitleaks (ghim phiên bản, kiểm checksum)
@@ -41,5 +43,5 @@ jobs:
         run: |
           for f in tools/*.mjs khung/tools/*.mjs khung/web/shared/*.js; do node --check "$f"; done
           for f in tools/*.py; do python3 -I -m py_compile "$f"; done
-      - name: Kiểm thử lõi game
+      - name: Kiểm thử lõi game + cấu hình tên miền
         run: node --test tests/*.test.mjs

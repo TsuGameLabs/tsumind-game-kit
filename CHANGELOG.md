@@ -4,6 +4,19 @@
 
 ## [Chưa phát hành]
 
+### Thay đổi
+- TM7 - đổi tên TsuDEV → TsuMIND (01/12/2026): chữ hiển thị, định danh mã, tệp khung `tsumind-chan-trang.{js,css}`,
+  `tsumind-game-core.js`, công cụ `tools/chuan-hoa-tsumind.py` (tên cũ còn tệp chuyển tiếp tới TM11), chân trang dùng
+  biểu tượng cú TsuMIND (`tsumind-symbol-*.webp`), bộ thương hiệu dự phòng `brand/nguon/` lấy từ bộ quy ước v10.7.0.
+- `danh-muc.json`: tên miền gom về MỘT chỗ (`mien.hien_hanh` / `mien.dich`, mỗi game `nhan_mien` thay `ten_mien`);
+  `khung_tep_bo` liệt kê tệp khung đã đổi tên để `dong-bo-khung --apply` và `chuan-hoa-tsumind` gỡ khỏi repo game.
+- `tools/cloudflare.py` đọc token ở `~/.config/tsumind/` (đường dẫn cũ là dự phòng); `tools/chromium/` sửa đường dẫn
+  `playwright-core` gãy sau khi repo liên hệ đổi tên.
+
+### Bảo mật
+- CI chạy `check-naming.sh` chế độ nghiêm (`NAMING_LEGACY=full NAMING_STRICT=1`) + `tests/mien.test.mjs` (chân trang
+  khớp cấu hình tên miền, không rải URL) (01/12/2026).
+
 ### Bảo mật
 - `kiem-tra` (khung): bắt buộc `<html data-theme="light|warm|dark">` và `<body data-platform="web">` - thiếu thì mọi
   token màu tsudev rỗng (12/11/2026).

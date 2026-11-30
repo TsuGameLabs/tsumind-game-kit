@@ -1,24 +1,27 @@
 #!/usr/bin/env python3
-"""Gọi Cloudflare API cho tài khoản tsudev - không in, không ghi token.
+"""Gọi Cloudflare API cho tài khoản TsuMIND - không in, không ghi token.
 
-Token + account: ~/.config/tsudev/cloudflare.env (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; chmod 600, ngoài repo).
-KHÔNG `wrangler login`: phiên wrangler OAuth trên máy là tài khoản Cloudflare khác (của hệ thống ngoài tsudev).
+Token + account (CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID; chmod 600, ngoài repo), tệp đầu tiên có trong TEP:
+~/.config/tsumind/tsumind-game-kit-cloudflare.env (token riêng dự án) -> ~/.config/tsumind/cloudflare.env -> đường dẫn cũ.
+KHÔNG `wrangler login`: phiên wrangler OAuth trên máy là tài khoản Cloudflare khác (của hệ thống ngoài TsuMIND).
 `{acc}` trong đường dẫn được thay bằng account id.
 
   python3 -I tools/cloudflare.py GET  '/accounts/{acc}/pages/projects'
-  python3 -I tools/cloudflare.py POST '/accounts/{acc}/pages/projects' '{"name":"tsudev-x","production_branch":"main"}'
-  python3 -I tools/cloudflare.py GET  '/zones?name=tsudev.com'
+  python3 -I tools/cloudflare.py POST '/accounts/{acc}/pages/projects' '{"name":"tsumind-x","production_branch":"main"}'
+  python3 -I tools/cloudflare.py GET  '/zones?name=tsumind.com'
 
 Dùng như module: sys.path.insert(0, '<kit>/tools'); from cloudflare import call
 """
 import json, os, sys, urllib.error, urllib.request
 
-TEP = os.path.expanduser('~/.config/tsudev/cloudflare.env')
+TEP = [os.path.expanduser(p) for p in ('~/.config/tsumind/tsumind-game-kit-cloudflare.env', '~/.config/tsumind/cloudflare.env',
+                                       '~/.config/tsudev/cloudflare.env')]  # TMNC-EXCEPTION: đường dẫn cũ, đọc dự phòng
 
 
 def _env():
     d = {}
-    with open(TEP, encoding='utf-8') as f:
+    tep = next((p for p in TEP if os.path.isfile(p)), TEP[0])
+    with open(tep, encoding='utf-8') as f:
         for dong in f:
             if '=' in dong and not dong.lstrip().startswith('#'):
                 k, v = dong.strip().split('=', 1)
