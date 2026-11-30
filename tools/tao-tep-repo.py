@@ -87,10 +87,10 @@ mục đích thương mại khi chưa có văn bản cho phép của tsudev.
 
     ghi(repo / 'NOTICE.md', f"""# Ghi công và tài nguyên của bên thứ ba
 
-- `web/shared/tokens.css`: design token tsudev, bản sinh từ `tsudev-org/tsudev-standards` (`tokens/tokens.css`).
+- `web/shared/tokens.css`: design token tsudev, bản sinh từ `tsumind-org/tsumind-standards` (`tokens/tokens.css`).
 - `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/shared/logo-mark-*.webp`:
-  tài sản thương hiệu tsudev, sinh bởi `TsuGameLabs/tsudev-game-kit` (`tools/sinh-thuong-hieu.mjs`) từ bản đã qua dây
-  chuyền chính thức `tsudev-org/tsudev` (`packages/brand/build-assets.js`). Chữ trên ảnh chia sẻ: phông Be Vietnam
+  tài sản thương hiệu tsudev, sinh bởi `TsuGameLabs/tsumind-game-kit` (`tools/sinh-thuong-hieu.mjs`) từ bản đã qua dây
+  chuyền chính thức `tsumind-org/tsumind` (`packages/brand/build-assets.js`). Chữ trên ảnh chia sẻ: phông Be Vietnam
   Pro (SIL Open Font License 1.1).
 """ + ("""- Mã nguồn ứng dụng phát triển từ dự án mã nguồn mở của Daniel-wambua, giấy phép MIT (xem `LICENSE`; giữ nguyên
   dòng bản quyền gốc khi phân phối). Phụ thuộc npm: xem `client/package-lock.json`.
@@ -110,7 +110,7 @@ Một sản phẩm của [tsudev](https://tsudev.com).
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: {g['the_loai']}
 - **Tên miền dự kiến**: `{g['ten_mien']}` (chưa trỏ DNS - xem `logs/STATE.md`)
-- **Repo**: `{g['repo']}` (private) - danh mục chung ở `TsuGameLabs/tsudev-game-kit`.
+- **Repo**: `{g['repo']}` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
 ## Chạy trong 5 phút
 
@@ -194,15 +194,15 @@ npm run kiem-tra && npm run check-standards
 | Vùng | Chủ sở hữu |
 | --- | --- |
 | `web/` (trừ `web/shared/`){', `client/`' if spa else ''}, `docs/`, `logs/` | phiên làm việc của repo này |
-| `web/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsudev-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
+| `web/shared/`, `tools/serve.mjs`, `tools/kiem-tra.mjs`, `.githooks/`, `.github/workflows/standards.yml`, `.gitignore`, `.gitattributes`, `.editorconfig`, `SECURITY.md` | `TsuGameLabs/tsumind-game-kit` (khung/) - sửa ở đó rồi `dong-bo-khung --apply` |
 | `web/favicon*`, `web/apple-touch-icon.png`, `web/android-chrome-*`, `web/og-image.png`, `web/site.webmanifest` | sinh bởi `tsudev-game-kit/tools/sinh-thuong-hieu.mjs` - không sửa tay |
-| `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsudev-org/tsudev-standards` - chỉ đồng bộ |
+| `.standards/`, `scripts/*-standards.sh`, `.standards-version` | `tsumind-org/tsumind-standards` - chỉ đồng bộ |
 
 ### B.4. Điểm lệch chuẩn đã biết
 
 | Lệch ở đâu | Vì sao | Kế hoạch |
 | --- | --- | --- |
-| Repo ở org `TsuGameLabs`, không ở `tsudev-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ; ghi nhận ở `tsudev-game-kit/README.md` |
+| Repo ở org `TsuGameLabs`, không ở `tsumind-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ; ghi nhận ở `tsudev-game-kit/README.md` |
 | Gốc phục vụ là `web/`, không phải `src/` (`PROJECT_STRUCTURE.md` mục 1) | Game tĩnh deploy thẳng thư mục, không bước build{'; mã nguồn SPA ở client/' if spa else ''} | Giữ cho tới khi game cần bước build |
 | Giao diện game còn màu riêng ngoài token (`DESIGN_SYSTEM.md`) | Mã kế thừa; token tsudev đã nạp, nút chung (`shared/ui-system.css`) đã nối token | Chuyển dần màu cứng sang token - việc trong `logs/STATE.md` |
 | Chưa có bộ chọn giao diện Sáng / Ấm / Tối (`ECOSYSTEM_IDENTITY.md` mục 4.1, SHOULD) | Game có nền riêng; chân trang dùng chế độ Tối cố định | Đánh giá khi làm lại giao diện |
@@ -267,7 +267,7 @@ phiếu MỞ mới nhất trong `logs/handover/`. Khoá file vào `logs/LOCKS.md
 > ghi một dòng tham chiếu ở đây.
 
 - {HOM_NAY} - Game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
-  bằng liên kết. Khung dùng chung đồng bộ một chiều từ `TsuGameLabs/tsudev-game-kit`.
+  bằng liên kết. Khung dùng chung đồng bộ một chiều từ `TsuGameLabs/tsumind-game-kit`.
 
 ## Sự cố bảo mật
 
