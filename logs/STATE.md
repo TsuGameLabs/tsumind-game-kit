@@ -11,6 +11,8 @@
 
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
   repo, mục 9); sau đó thêm `check-naming` nghiêm vào `khung/` CI; token thiết kế v4 (việc riêng); TM-L; TM11.
+  Kiểm 01/12/2026: `tsumind.com` chưa có DNS; 0/5 repo game đã áp khung ⇒ cả hai điều kiện CHƯA đạt, không đổi mã.
+  Bước tiếp: phiên của từng repo game làm phiếu TM7 mục 9, rồi phiên này kiểm lại (`curl` + `dong-bo-khung --check`).
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
 - [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).
