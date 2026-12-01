@@ -23,6 +23,8 @@
   deploy + kiểm 5/5. Đóng TM7G/TMD1/TM7H. RUM zone đã tắt (TMD1-G2 xong; còn 1 vi phạm CSP JSD của Bot Fight Mode,
   chủ dự án chọn giữ). Còn: token v4; TM-L; TM11.
   01/12/2026: phiếu BG1 - phiên a7 dừng, 82 là chủ duy nhất game-kit + 5 repo game. Dọn sổ sách 5 game: B7 [x] + đóng TMD1.
+  01/12/2026: token thiết kế v4 xong + deploy 5 game (cache `/shared/*` <= 24 giờ). Còn TM7b: TM-L, TM11 (chờ điều phối), Pages giữ tên.
+  5 game còn: email TM10; luyen-go-phim B8/B10 (chờ TM9 `pkg.tsumind.com`).
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
 - [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).
