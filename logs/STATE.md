@@ -30,8 +30,8 @@
 - [ ] Token Cloudflare game-kit - CHỜ ADR-0003 (phiếu `tsudev-standards` `20261201-TK1`, chủ dự án chốt hướng 01/12/2026):
   token theo (tài khoản × nhóm quyền), KHÔNG tạo token riêng game-kit (quyền Pages chỉ cấp theo cả account, tách theo dự án
   không cô lập được gì). Đích: deploy production 5 game qua CI (GitHub Environment `production`), máy agent dùng
-  `~/.config/tsumind/cloudflare-tsumind-pages.env` (chủ dự án TẠO 01/12/2026: token người dùng, Pages Edit, `active`, hết hạn
-  31/12/2026 - xoay trước ngày đó; thấy cả Pages la-ban/tramon ⇒ xác nhận quyền Pages theo cả account). Khi ADR chấp nhận: sửa thứ tự đọc trong `tools/cloudflare.py` (đang
+  `~/.config/tsumind/cloudflare-tsumind-pages.env` (chủ dự án TẠO 01/12/2026: Account API token, chỉ Pages Edit, `active` qua
+  `accounts/<id>/tokens/verify`, hết hạn 31/12/2026 - xoay trước ngày đó; token người dùng tạo trước đó đã thay + xoá; thấy cả Pages la-ban/tramon ⇒ xác nhận quyền Pages theo cả account). Khi ADR chấp nhận: sửa thứ tự đọc trong `tools/cloudflare.py` (đang
   `tsumind-game-kit-cloudflare.env` → `cloudflare.env` → đường dẫn cũ) + ghim `CLOUDFLARE_ACCOUNT_ID` trong repo để kiểm khớp.
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
