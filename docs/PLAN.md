@@ -23,6 +23,8 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
       + `chuan-hoa-tsumind.py` + `sinh-thuong-hieu.mjs` (og-image in tên miền) cho từng game, deploy. Gỡ dòng
       `hien_hanh` khỏi `allowlist-legacy.txt`.
       - Kiểm 01/12/2026: `*.tsumind.com` (cả gốc `tsumind.com`) chưa phân giải DNS (curl `000`); `*.tsudev.com` 6/6 `200` ⇒ chưa bật.
+      - 01/12/2026 (phiên 82, chủ dự án duyệt gắn hộ): đã gắn `<id>.tsumind.com` vào 5 Pages `tsudev-<id>` (API, `initializing`,
+        giữ `*.tsudev.com`). API không tạo CNAME ⇒ phiếu `tsudev-standards` `20261201-TMD1-G1` (IaC zone). Chờ DNS → curl 200 → làm tiếp mục này.
 - [x] **Áp khung mới xuống 5 repo game** - thuộc phiếu TM7 của TỪNG repo game (mục "Từ game-kit" đã bổ sung):
       `dong-bo-khung --apply`, `chuan-hoa-tsumind.py <id>`, kiem-tra, deploy. Sau khi cả 5 xong: thêm bước
       `check-naming.sh` nghiêm vào `khung/.github/workflows/standards.yml` (thêm sớm thì CI game đỏ thường trực).
