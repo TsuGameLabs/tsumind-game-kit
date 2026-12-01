@@ -12,11 +12,9 @@
 # Token sinh tự động từ bộ quy ước (tiêu đề tệp do trung tâm đặt; nâng token là việc riêng - docs/PLAN.md TM7b).
 ^khung/web/shared/tokens.css:2:
 # danh-muc.json (JSON không có chú thích):
-#  - games[].mien: game có host *.tsumind.com chưa trả 200 giữ tên miền cũ (nuicam3d, repo riêng);
 #  - khung_tep_bo: tên tệp khung CŨ để công cụ gỡ khỏi repo game;
 #  - thu_muc: thư mục máy (đổi ở đợt TM-L của phiên điều phối);
 #  - trien_khai.project: tên Pages project đang chạy (hạ tầng giữ nguyên, D-07).
-^danh-muc.json:[0-9]*: *"mien": "tsudev\.com"
 ^danh-muc.json:[0-9]*: *"web/shared/tsudev-
 ^danh-muc.json:[0-9]*: *"thu_muc": "tsudev-
 ^danh-muc.json:[0-9]*: *"project": "tsudev-

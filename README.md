@@ -104,7 +104,7 @@ vl.batDau()
 | `kieu` | `tinh` (deploy thẳng `web/`), `spa-vite` (build `client/` rồi chép vào `web/`), `vite-three-workers` (repo tự quản) |
 | `khung_dong_bo` | `true` thì `dong-bo-khung` chép `khung/` sang repo |
 | `nhan_mien` | Nhãn subdomain: trang production là `https://<nhan_mien>.<mien.hien_hanh>` |
-| `mien` (tuỳ chọn) | Tên miền riêng của game, ghi đè `mien.hien_hanh` khi host `<nhan_mien>.<mien.hien_hanh>` chưa trả 200 (hiện: `nuicam3d` giữ tên miền cũ - xem `danh-muc.json`) |
+| `mien` (tuỳ chọn) | Tên miền riêng của game, ghi đè `mien.hien_hanh` khi host `<nhan_mien>.<mien.hien_hanh>` chưa trả 200 (hiện không game nào dùng; 6/6 host `*.tsumind.com` trả 200 từ 01/12/2026) |
 | `trien_khai` | Có khi game ĐÃ chạy: `{ "nen_tang", "project", "ngay" }` - `project` là tên Pages project đang chạy (hạ tầng, giữ nguyên - D-07), ngày lần đầu lên production (DD/MM/YYYY) |
 | `hang` | Hạng sản phẩm (`AUTH_AND_ACCOUNT.md` mục 1) |
 | `ghi_chu` | Ghi chú riêng (tuỳ chọn) |

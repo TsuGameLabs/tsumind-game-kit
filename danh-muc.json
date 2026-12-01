@@ -4,7 +4,7 @@
   "mien": {
     "hien_hanh": "tsumind.com",
     "dich": "tsumind.com",
-    "bat_dich_khi": "đã bật 01/12/2026 (5 game trả 200); game có trường 'mien' riêng giữ miền đó tới khi host mới trả 200"
+    "bat_dich_khi": "đã bật 01/12/2026 (6/6 game trả 200); game có trường 'mien' riêng giữ miền đó tới khi host mới trả 200"
   },
   "khung_tep_bo": [
     "web/shared/tsudev-chan-trang.js",
@@ -110,7 +110,6 @@
       "khung_dong_bo": false,
       "ghi_chu": "Repo có quy trình riêng (vite + three.js + workers, có studio studio-nuicam3d.<mien.hien_hanh> sau Cloudflare Access); không đồng bộ khung tự động. Đổi id từ `ban-do-3d` ngày 12/11/2026 (tên miền, Pages project cũ trả 301; tên nội bộ Worker / D1 / R2 giữ `ban-do-3d`). Tài sản thương hiệu nằm ở public/: sinh bằng `node tools/sinh-thuong-hieu.mjs nuicam3d --dich public`.",
       "nhan_mien": "nuicam3d",
-      "mien": "tsudev.com",
       "trien_khai": {
         "nen_tang": "cloudflare-pages",
         "project": "tsudev-nuicam3d",

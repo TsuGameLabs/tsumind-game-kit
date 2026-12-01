@@ -27,7 +27,7 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
         giữ `*.tsudev.com`). API không tạo CNAME ⇒ phiếu `tsudev-standards` `20261201-TMD1-G1` (IaC zone). Chờ DNS → curl 200 → làm tiếp mục này.
       - 01/12/2026 (phiên 82): CNAME xong (TMD1-G1, phiên điều phối) ⇒ 5/5 `<id>.tsumind.com` + `tsumind.com/{apps,terms,privacy}` 200.
         Đã đổi ở game-kit: `mien.hien_hanh` = `tsumind.com`, `MIEN_HE`, link README/SECURITY, gỡ dòng allowlist `hien_hanh`;
-        thêm trường `mien` riêng từng game (nuicam3d giữ `tsudev.com` - host mới `000`, repo riêng). CÒN: `dong-bo-khung --apply`
+        thêm trường `mien` riêng từng game (tuỳ chọn; nuicam3d đã bỏ ghi đè khi host mới trả 200 cùng ngày). CÒN: `dong-bo-khung --apply`
         + `chuan-hoa-tsumind.py <id>` + gỡ dòng allowlist canonical/og cũ + deploy 5 game - CHỜ phiên a7 báo xong 5 PR ảnh chụp
         (a7 nhờ không sửa khung/web/danh-muc ở 5 repo trong lúc đó). `--check` hiện lệch đúng 11 tệp (chân trang + SECURITY).
 - [x] **Áp khung mới xuống 5 repo game** - thuộc phiếu TM7 của TỪNG repo game (mục "Từ game-kit" đã bổ sung):
