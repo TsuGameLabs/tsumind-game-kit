@@ -29,8 +29,8 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
       - Kiểm 01/12/2026: 0/5 repo game đã áp (`main` cả 5 dừng ở B11, `dong-bo-khung --check` báo 108 tệp lệch); phiếu
         TM7 của 5 repo còn MỞ, chưa có phiên repo game nào chạy ⇒ chưa thêm `check-naming` nghiêm.
       - Xong 01/12/2026: phiên game-kit-a7 làm mục 9 ở 5 repo (xin-chao #8, chu-chim #8, lat-manh-ghep #8, noi-hinh #8,
-        luyen-go-phim #26); `NAMING_STRICT=1` 5/5 thoát 0 ⇒ thêm bước nghiêm vào `khung/` CI + đồng bộ 5 repo. Deploy Pages
-        CHƯA làm: token `~/.config/tsumind/cloudflare.env` thiếu quyền Pages (👤 chủ dự án cấp quyền).
+        luyen-go-phim #26); `NAMING_STRICT=1` 5/5 thoát 0 ⇒ thêm bước nghiêm vào `khung/` CI + đồng bộ 5 repo. Deploy production
+        5 game xong (phiên a7, sau khi chủ dự án cấp quyền Pages cho token): tiêu đề `| TsuMIND`, `shared/tsumind-*` 200.
         Khi bật miền mới: gỡ thêm dòng allowlist canonical/og `*.tsudev.com` trong `allowlist-legacy.txt` của từng game.
 - [ ] **Token thiết kế v4** - `khung/web/shared/tokens.css` đang là `v2.0.0`, bộ quy ước có `v4.0.0` (bảng màu TsuMIND,
       bỏ `data-theme="warm"`): nâng là thay đổi giao diện, cần soát từng game (`kiem-tra` đang cho `warm`). Việc riêng,
