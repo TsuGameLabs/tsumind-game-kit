@@ -2,9 +2,9 @@
   "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/tsugamelabs/ (thư mục máy, giữ tên cũ). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'.",
   "org": "TsuGameLabs",
   "mien": {
-    "hien_hanh": "tsudev.com",
+    "hien_hanh": "tsumind.com",
     "dich": "tsumind.com",
-    "bat_dich_khi": "curl -sI https://<nhan_mien>.tsumind.com trả 200 (TM4 + TM6)"
+    "bat_dich_khi": "đã bật 01/12/2026 (6/6 game trả 200); game có trường 'mien' riêng giữ miền đó tới khi host mới trả 200"
   },
   "khung_tep_bo": [
     "web/shared/tsudev-chan-trang.js",

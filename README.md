@@ -5,7 +5,7 @@
 Nền tảng chung của mảng trò chơi TsuMIND: danh mục game, khung dùng chung đồng bộ sang mọi repo game, công cụ sinh tài
 sản thương hiệu và chèn nhận diện TsuMIND.
 
-Một sản phẩm của [TsuMIND](https://tsudev.com) (thương hiệu trò chơi: TsuGameLabs). <!-- TMNC-EXCEPTION: tên miền cũ còn phục vụ tới khi tsumind.com trả 200 (TM4/TM6) -->
+Một sản phẩm của [TsuMIND](https://tsumind.com) (thương hiệu trò chơi: TsuGameLabs).
 
 - **Hạng sản phẩm**: C - công cụ nội bộ, ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1). Không phát hành ra người dùng.
 - **Repo**: `TsuGameLabs/tsumind-game-kit` (private).
@@ -104,6 +104,7 @@ vl.batDau()
 | `kieu` | `tinh` (deploy thẳng `web/`), `spa-vite` (build `client/` rồi chép vào `web/`), `vite-three-workers` (repo tự quản) |
 | `khung_dong_bo` | `true` thì `dong-bo-khung` chép `khung/` sang repo |
 | `nhan_mien` | Nhãn subdomain: trang production là `https://<nhan_mien>.<mien.hien_hanh>` |
+| `mien` (tuỳ chọn) | Tên miền riêng của game, ghi đè `mien.hien_hanh` khi host `<nhan_mien>.<mien.hien_hanh>` chưa trả 200 (hiện không game nào dùng; 6/6 host `*.tsumind.com` trả 200 từ 01/12/2026) |
 | `trien_khai` | Có khi game ĐÃ chạy: `{ "nen_tang", "project", "ngay" }` - `project` là tên Pages project đang chạy (hạ tầng, giữ nguyên - D-07), ngày lần đầu lên production (DD/MM/YYYY) |
 | `hang` | Hạng sản phẩm (`AUTH_AND_ACCOUNT.md` mục 1) |
 | `ghi_chu` | Ghi chú riêng (tuỳ chọn) |
