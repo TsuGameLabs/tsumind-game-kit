@@ -60,3 +60,15 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
       `kiem-tra.mjs` / `chuan-hoa-tsumind.py`, đường dẫn token cũ trong `tools/cloudflare.py`.
 - [ ] **Pages project** `tsudev-<id>` giữ nguyên tên (hạ tầng đang chạy, D-07) - chỉ đổi nếu phiên điều phối có quy
       trình chuyển hạ tầng.
+
+## Phase TK1 - Token tầng 1 + deploy production 5 game qua CI (CHỜ ADR-0003 bộ quy ước)
+
+Phiếu: `tsudev-standards` + `~/projects/logs/handover/20261201-TK1_*`. Chỉ bắt đầu khi ADR-0003 ĐÃ CHẤP NHẬN.
+
+- [ ] `tools/cloudflare.py`: thứ tự đọc `~/.config/tsumind/cloudflare-tsumind-pages.env` (tầng 1) → đường dẫn cũ; bỏ
+      `tsumind-game-kit-cloudflare.env`; kiểm `CLOUDFLARE_ACCOUNT_ID` khớp giá trị ghim trong `danh-muc.json`.
+- [ ] Workflow deploy production trong `khung/.github/workflows/` (Pages, `environment: production`, Environment secret,
+      action ghim SHA), đồng bộ xuống 5 repo game bằng `dong-bo-khung`.
+- [ ] Kiểm chứng deploy 5/5 qua CI ⇒ báo phiên điều phối.
+
+Tiêu chí nghiệm thu: 5 game deploy qua CI xanh, `curl` 200 5/5, máy agent không còn cần token ghi để deploy thường lệ.
