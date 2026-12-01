@@ -63,7 +63,7 @@ def sua_head(html: str, g, tien_to, mien) -> str:
 def main(gid):
     dm = json.loads((KIT / 'danh-muc.json').read_text(encoding='utf-8'))
     g = next(x for x in dm['games'] if x['id'] == gid)
-    mien = f"https://{g['nhan_mien']}.{dm['mien']['hien_hanh']}"  # một chỗ cấu hình (danh-muc.json "mien")
+    mien = f"https://{g['nhan_mien']}.{g.get('mien', dm['mien']['hien_hanh'])}"  # một chỗ cấu hình (danh-muc.json "mien")
     repo = KIT.parent / g['thu_muc']
     spa = g['kieu'] == 'spa-vite'
     nk = []

@@ -13,6 +13,10 @@ test('danh-muc.json có cấu hình tên miền hợp lệ', () => {
   for (const g of dm.games) {
     assert.match(g.nhan_mien, /^[a-z0-9-]+$/, `${g.id}: nhan_mien`)
     assert.equal(g.ten_mien, undefined, `${g.id}: bỏ ten_mien, dùng nhan_mien + mien.hien_hanh`)
+    if (g.mien !== undefined) {
+      assert.match(g.mien, /^[a-z0-9-]+(\.[a-z0-9-]+)+$/, `${g.id}: mien`)
+      assert.equal(g.khung_dong_bo, false, `${g.id}: game đồng bộ khung phải dùng mien.hien_hanh (chân trang MIEN_HE)`)
+    }
   }
 })
 

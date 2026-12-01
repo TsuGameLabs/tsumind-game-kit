@@ -44,3 +44,5 @@ hoặc tự đo `curl -sI https://<host>.tsumind.com`.
 - Chủ dự án duyệt gắn hộ: đã gắn `<id>.tsumind.com` vào 5 Pages `tsudev-<id>` (giữ tên cũ). Thiếu CNAME ⇒ phiếu
   `tsudev-standards/logs/handover/20261201-TMD1-G1_cname-5-game-tsumind-com.md`. `nuicam3d` thuộc repo riêng, không gắn hộ.
 - Còn mở: đổi liên kết (Phase TM7b) khi host trả 200.
+- 01/12/2026 (phiên 82, sau TMD1-G1): 5/5 host `200`. Game-kit đã chuyển cấu hình sang `tsumind.com` (nuicam3d giữ cũ - host `000`).
+  Còn: áp xuống 5 repo game + deploy (chờ phiên a7 xong PR ảnh chụp).

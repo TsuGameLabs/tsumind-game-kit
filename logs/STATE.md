@@ -17,6 +17,8 @@
   DNS có (gỡ dòng allowlist canonical/og `*.tsudev.com` của từng game); token v4 (PR riêng). 5 game đã deploy.
   01/12/2026 (phiên 82): 5 Pages đã gắn `<id>.tsumind.com` (chờ CNAME - phiếu `tsudev-standards` 20261201-TMD1-G1).
   Bước tiếp: khi `curl -sI https://<id>.tsumind.com` = 200 ⇒ đổi `mien.hien_hanh`, `MIEN_HE`, đồng bộ + deploy 5 game.
+  01/12/2026 (phiên 82): 5 host 200 ⇒ game-kit đã đổi `hien_hanh`/`MIEN_HE` (nuicam3d giữ miền cũ qua `mien` riêng).
+  Bước tiếp: khi a7 nhắn xong 5 PR ảnh chụp ⇒ áp khung + chuẩn hoá + gỡ allowlist canonical/og + deploy 5 game.
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
 - [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).

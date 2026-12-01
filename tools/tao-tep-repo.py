@@ -37,7 +37,7 @@ def main():
     de = '--ghi-de' in sys.argv
     dm = json.loads((KIT / 'danh-muc.json').read_text(encoding='utf-8'))
     g = next(x for x in dm['games'] if x['id'] == gid)
-    MIEN = dm['mien']['hien_hanh']  # một chỗ cấu hình tên miền (danh-muc.json "mien", phiếu TM7 B9)
+    MIEN = g.get('mien', dm['mien']['hien_hanh'])  # một chỗ cấu hình tên miền (danh-muc.json "mien", phiếu TM7 B9)
     ten_mien = f"https://{g['nhan_mien']}.{MIEN}"
     repo = GOC / g['thu_muc']
     ten_repo = g['thu_muc']
