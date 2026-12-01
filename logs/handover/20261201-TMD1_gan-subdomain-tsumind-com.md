@@ -2,7 +2,7 @@
 
 - **Từ:** phiên `tsuswico` (01/12/2026, theo yêu cầu trực tiếp của chủ dự án)
 - **Tới:** phiên agent của repo `tsugamelabs/tsudev-game-kit`
-- **Trạng thái:** MỞ
+- **Trạng thái:** ĐÓNG (01/12/2026)
 - **Phiếu chủ (điều phối):** `~/projects/tsudev-standards/tsudev-standards/logs/handover/20261201-TMD1_hoan-thien-ten-mien-tsumind-com-va-subdomain-toan-he.md` - phiên `tsudev-standards` theo dõi, gắn chuyển hướng 301 và Access.
 - **Liên quan:** phiếu `20261130-TM7_doi-ten-tsudev-tsumind.md` của repo này (mục B9), `.standards/docs/TSUMIND_MIGRATION.md`
   mục 3.1 + 4 (Giai đoạn A8: P1-T39, P1-T40) + 5 (Phase 5, 9).
@@ -46,3 +46,6 @@ hoặc tự đo `curl -sI https://<host>.tsumind.com`.
 - Còn mở: đổi liên kết (Phase TM7b) khi host trả 200.
 - 01/12/2026 (phiên 82, sau TMD1-G1): 5/5 host `200`. Game-kit đã chuyển cấu hình sang `tsumind.com` (nuicam3d giữ cũ - host `000`).
   Còn: áp xuống 5 repo game + deploy (chờ phiên a7 xong PR ảnh chụp).
+- 01/12/2026 (phiên 82, nghiệm thu TM7H): 5 repo game đã đổi canonical/og sang `<id>.tsumind.com` + deploy (5/5 kiểm curl);
+  không còn link `*.tsudev.com` có host mới 200 ngoài ngoại lệ có chủ đích (LICENSE/homepage/bản phát hành kế tiếp). ĐÓNG.
+  Phát sinh: RUM tự chèn ở zone ⇒ phiếu `tsudev-standards` `20261201-TMD1-G2`.
