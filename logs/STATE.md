@@ -20,7 +20,8 @@
   01/12/2026 (phiên 82): 5 host 200 ⇒ game-kit đã đổi `hien_hanh`/`MIEN_HE` (nuicam3d host mới cũng 200 ⇒ bỏ ghi đè; studio-nuicam3d chờ Access).
   Bước tiếp: khi a7 nhắn xong 5 PR ảnh chụp ⇒ áp khung + chuẩn hoá + gỡ allowlist canonical/og + deploy 5 game.
   01/12/2026: PR #14 merge (squash `217011c`, repo tắt merge commit). TM7H xong: 5 game đã ở `*.tsumind.com` (canonical/og),
-  deploy + kiểm 5/5. Đóng TM7G/TMD1/TM7H. Còn: RUM zone `tsumind.com` (phiếu `tsudev-standards` TMD1-G2); token v4; TM-L; TM11.
+  deploy + kiểm 5/5. Đóng TM7G/TMD1/TM7H. RUM zone đã tắt (TMD1-G2 xong; còn 1 vi phạm CSP JSD của Bot Fight Mode,
+  chủ dự án chọn giữ). Còn: token v4; TM-L; TM11.
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
 - [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).

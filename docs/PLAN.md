@@ -33,7 +33,9 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
       - XONG 01/12/2026 (phiếu TM7H, a7 làm 5 repo game): xin-chao-nui-cam #11, chu-chim-vo-canh #11, lat-manh-ghep #11,
         noi-hinh-giong-nhau #11, luyen-go-phim #29; deploy 5 game. Phiên 82 kiểm lại: `--check` 0 lệch, canonical `<id>.tsumind.com`
         5/5, og-image 200 5/5, host cũ `*.tsudev.com` 200 5/5. Còn ngoài repo: zone `tsumind.com` tự chèn Cloudflare Web Analytics
-        (RUM) ⇒ CSP chặn (2 vi phạm + 1 beacon lỗi mỗi game) - phiếu `tsudev-standards` `20261201-TMD1-G2` (chờ phiên điều phối).
+        (RUM) ⇒ CSP chặn (2 vi phạm + 1 beacon lỗi mỗi game) - phiếu `tsudev-standards` `20261201-TMD1-G2`. Xong cùng ngày (projects-40: Config Rule `disable_rum` cả zone,
+        PR `tsumind-infra`); phiên 82 đo lại `cloudflareinsights` = 0. Còn 1 vi phạm CSP có chủ đích: script inline JS Detections của
+        Bot Fight Mode (chủ dự án chọn giữ Bot Fight Mode; CSP chặn, vô hại).
 - [x] **Áp khung mới xuống 5 repo game** - thuộc phiếu TM7 của TỪNG repo game (mục "Từ game-kit" đã bổ sung):
       `dong-bo-khung --apply`, `chuan-hoa-tsumind.py <id>`, kiem-tra, deploy. Sau khi cả 5 xong: thêm bước
       `check-naming.sh` nghiêm vào `khung/.github/workflows/standards.yml` (thêm sớm thì CI game đỏ thường trực).
