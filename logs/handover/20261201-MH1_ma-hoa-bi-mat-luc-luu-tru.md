@@ -38,7 +38,10 @@ Trạng thái: **HOÀN THÀNH - đạt, không phát sinh phiếu XK**.
   `~/.config/tsudev/cloudflare.env` (dự phòng cũ trong `tools/cloudflare.py`), `~/.config/tsudev/cloudflare-access.env`.
   `~/.config/tsumind/tsumind-game-kit-cloudflare.env` không tồn tại (đường dẫn cũ trong mã, Phase TK1 gỡ).
 - **Ổ Windows**: tìm có giới hạn (`/mnt/e/tsudev-sao-luu`, Desktop/Downloads, sâu 6) không thấy `.env`/khoá của nhóm game.
-- **Còn lại (không thuộc MH1)**: 2 tệp token Cloudflare dự phòng (`tsumind/cloudflare.env`, `tsudev/cloudflare.env`) trùng vai trò
-  với token tầng 1 ⇒ để kiểm kê TK1 quyết thu hồi/xoá; game-kit gỡ đường dẫn dự phòng ở Phase TK1.
-  `~/.config/tsudev/keys/*` (khoá ký versions/id/console/edge, đều `600`/`700`) chỉ được nhắc trong tài liệu bộ quy ước, không
-  thuộc nhóm game ⇒ thuộc phiếu MH1 của repo `tsudev`/điều phối.
+- **Còn lại (không thuộc MH1)** - đính chính theo phiên điều phối 01/12/2026:
+  - `~/.config/tsumind/cloudflare.env` là token HẠ TẦNG của `tsumind-infra` (zone, DNS, rulesets, Access, custom domain; hết hạn
+    01/03/2027), KHÔNG trùng vai trò tầng 1 ⇒ giữ, TK1 xếp tầng. Hệ quả cho game-kit: `tools/cloudflare.py` đang lấy token này làm
+    dự phòng thứ 2 ⇒ deploy game có thể chạy bằng token quyền rộng - Phase TK1 bỏ dự phòng, chỉ dùng token Pages tầng 1.
+  - `~/.config/tsudev/cloudflare.env` ĐÃ HẾT HẠN nhưng còn được tham chiếu (`tools/cloudflare.py` game-kit, `agents.sh` nuicam3d,
+    `scripts/cloudflare-access-console.sh` repo tsudev) ⇒ xoá tệp CHỈ sau khi cả 3 nơi chuyển token mới.
+  - `~/.config/tsudev/keys/*` thuộc phiếu MH1 repo `tsudev` (nhóm A, không xoay).

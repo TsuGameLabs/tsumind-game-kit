@@ -69,6 +69,9 @@ Phiếu: `tsudev-standards` + `~/projects/logs/handover/20261201-TK1_*`. Chỉ b
       `tsumind-game-kit-cloudflare.env`; kiểm `CLOUDFLARE_ACCOUNT_ID` khớp giá trị ghim trong `danh-muc.json`.
 - [ ] Workflow deploy production trong `khung/.github/workflows/` (Pages, `environment: production`, Environment secret,
       action ghim SHA), đồng bộ xuống 5 repo game bằng `dong-bo-khung`.
-- [ ] Kiểm chứng deploy 5/5 qua CI ⇒ báo phiên điều phối.
+- [ ] `tools/cloudflare.py` KHÔNG còn dự phòng `~/.config/tsumind/cloudflare.env` (token hạ tầng tsumind-infra, quyền rộng) và
+      `~/.config/tsudev/cloudflare.env` (đã hết hạn): thiếu token tầng 1 ⇒ báo lỗi rõ, không tự lùi sang token khác.
+- [ ] `tsudev-nuicam3d/agents.sh`: bỏ tham chiếu `~/.config/tsudev/cloudflare.env`, dùng token đúng nhóm quyền.
+- [ ] Kiểm chứng deploy 5/5 qua CI ⇒ báo phiên điều phối. Sau khi cả game-kit, nuicam3d và repo `tsudev` hết tham chiếu, phiên điều phối mới xoá `~/.config/tsudev/cloudflare.env`.
 
 Tiêu chí nghiệm thu: 5 game deploy qua CI xanh, `curl` 200 5/5, máy agent không còn cần token ghi để deploy thường lệ.
