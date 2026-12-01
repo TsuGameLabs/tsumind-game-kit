@@ -60,3 +60,20 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
       `kiem-tra.mjs` / `chuan-hoa-tsumind.py`, đường dẫn token cũ trong `tools/cloudflare.py`.
 - [ ] **Pages project** `tsudev-<id>` giữ nguyên tên (hạ tầng đang chạy, D-07) - chỉ đổi nếu phiên điều phối có quy
       trình chuyển hạ tầng.
+
+## Phase TK1 - Token tầng 1 + deploy production 5 game qua CI (CHỜ ADR-0003 bộ quy ước)
+
+Phiếu: `tsudev-standards` + `~/projects/logs/handover/20261201-TK1_*`. Chỉ bắt đầu khi ADR-0003 ĐÃ CHẤP NHẬN.
+
+- [x] `tools/cloudflare.py`: thứ tự đọc `~/.config/tsumind/cloudflare-tsumind-pages.env` (tầng 1) → đường dẫn cũ; bỏ
+      `tsumind-game-kit-cloudflare.env`; kiểm `CLOUDFLARE_ACCOUNT_ID` khớp giá trị ghim trong `danh-muc.json`.
+- [ ] Workflow deploy production trong `khung/.github/workflows/` (Pages, `environment: production`, Environment secret,
+      action ghim SHA), đồng bộ xuống 5 repo game bằng `dong-bo-khung`.
+- [x] `tools/cloudflare.py` KHÔNG còn dự phòng `~/.config/tsumind/cloudflare.env` (token hạ tầng tsumind-infra, quyền rộng) và
+      `~/.config/tsudev/cloudflare.env` (đã hết hạn): thiếu token tầng 1 ⇒ báo lỗi rõ, không tự lùi sang token khác.
+      - XONG 01/12/2026 (làm sớm vì chỉ THU HẸP quyền): chỉ đọc tệp tầng 1 (hoặc `TSUMIND_CF_ENV` chỉ rõ), ghim account, chặn tệp
+        mở quyền; kiểm: gọi thật 10 Pages + 4 ca lỗi thoát 2.
+- [ ] `tsudev-nuicam3d/agents.sh` (phiếu nuicam3d `20261201-TK1`): bỏ tham chiếu `~/.config/tsudev/cloudflare.env`, dùng token đúng nhóm quyền.
+- [ ] Kiểm chứng deploy 5/5 qua CI ⇒ báo phiên điều phối. Sau khi cả game-kit, nuicam3d và repo `tsudev` hết tham chiếu, phiên điều phối mới xoá `~/.config/tsudev/cloudflare.env`.
+
+Tiêu chí nghiệm thu: 5 game deploy qua CI xanh, `curl` 200 5/5, máy agent không còn cần token ghi để deploy thường lệ.

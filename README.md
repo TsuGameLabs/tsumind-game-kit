@@ -46,7 +46,7 @@ Thư mục máy còn tên cũ tới đợt đổi tên thư mục toàn hệ (TM
 | `tools/tao-tep-repo.py` | Sinh tệp riêng của repo game: README, AGENTS.md, CLAUDE.md, NOTICE, LICENSE, package.json, CSP, CHANGELOG, `logs/` |
 | `tools/chuan-hoa-tsumind.py` | Chèn `<head>` TsuMIND (`ECOSYSTEM_IDENTITY.md` mục 2.2) + chân trang vào `web/index.html` (gỡ khối `<head>` cũ), thay em-dash / en-dash. Tên cũ còn một tệp chuyển tiếp tới TM11 |
 | `tools/chromium/` | Kiểm bằng Chromium headless: `csp-test.mjs` (vi phạm CSP + lỗi console khi chơi theo `kich-ban/<id>.mjs`, máy dev hoặc tên miền thật), `so-style.mjs` (so computed style hai bản) - cần `playwright-core` |
-| `tools/cloudflare.py` | Gọi Cloudflare API bằng token ở `~/.config/tsumind/` (không in token) |
+| `tools/cloudflare.py` | Gọi Cloudflare API bằng token Pages tầng 1 `~/.config/tsumind/cloudflare-tsumind-pages.env` (ADR-0003; không in token, không tự lùi sang token khác, kiểm account ghim) |
 | `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`). Game có `brand/nguon/logo-goc.png` + `mo-ta.json` ⇒ sinh từ logo RIÊNG (thêm `brand/mark-*`, og-image đủ chữ); `--tauri src-tauri/icons` sinh icon bản cài |
 | `tests/` | Kiểm thử lõi game + cấu hình tên miền: `node --test tests/*.test.mjs` |
 | `docs/adr/` | Quyết định kiến trúc của mảng game (ADR-0001: web trước, sẵn sàng đóng gói) |

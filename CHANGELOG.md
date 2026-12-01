@@ -5,6 +5,9 @@
 ## [Chưa phát hành]
 
 ### Thay đổi
+
+- `tools/cloudflare.py`: chỉ dùng token Pages tầng 1 `cloudflare-tsumind-pages.env` (ADR-0003); bỏ dự phòng token hạ tầng
+  quyền rộng và token cũ đã hết hạn; ghim account; chặn tệp token mở quyền; thiếu/sai ⇒ báo lỗi, thoát 2.
 - TM7 - đổi tên TsuDEV → TsuMIND (01/12/2026): chữ hiển thị, định danh mã, tệp khung `tsumind-chan-trang.{js,css}`,
   `tsumind-game-core.js`, công cụ `tools/chuan-hoa-tsumind.py` (tên cũ còn tệp chuyển tiếp tới TM11), chân trang dùng
   biểu tượng cú TsuMIND (`tsumind-symbol-*.webp`), bộ thương hiệu dự phòng `brand/nguon/` lấy từ bộ quy ước v10.7.0.
