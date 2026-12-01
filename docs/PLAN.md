@@ -17,7 +17,7 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
 
 ## Phase TM7b - Phần chờ của TM7 (làm ngay khi điều kiện đạt, không chờ phiếu mới)
 
-- [ ] **Bật tên miền mới** - mở khoá khi `curl -sI https://<nhan_mien>.tsumind.com` trả `200` (TM4 zone + TM6):
+- [x] **Bật tên miền mới** - mở khoá khi `curl -sI https://<nhan_mien>.tsumind.com` trả `200` (TM4 zone + TM6):
       đổi `danh-muc.json` `mien.hien_hanh` → `tsumind.com` và `MIEN_HE` trong `khung/web/shared/tsumind-chan-trang.js`
       (test bắt lệch), thêm custom domain mới vào CÙNG Pages project (giữ tên cũ 301 tới TM11), `dong-bo-khung --apply`
       + `chuan-hoa-tsumind.py` + `sinh-thuong-hieu.mjs` (og-image in tên miền) cho từng game, deploy. Gỡ dòng
@@ -30,6 +30,12 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
         thêm trường `mien` riêng từng game (tuỳ chọn; nuicam3d đã bỏ ghi đè khi host mới trả 200 cùng ngày). CÒN: `dong-bo-khung --apply`
         + `chuan-hoa-tsumind.py <id>` + gỡ dòng allowlist canonical/og cũ + deploy 5 game - CHỜ phiên a7 báo xong 5 PR ảnh chụp
         (a7 nhờ không sửa khung/web/danh-muc ở 5 repo trong lúc đó). `--check` hiện lệch đúng 11 tệp (chân trang + SECURITY).
+      - XONG 01/12/2026 (phiếu TM7H, a7 làm 5 repo game): xin-chao-nui-cam #11, chu-chim-vo-canh #11, lat-manh-ghep #11,
+        noi-hinh-giong-nhau #11, luyen-go-phim #29; deploy 5 game. Phiên 82 kiểm lại: `--check` 0 lệch, canonical `<id>.tsumind.com`
+        5/5, og-image 200 5/5, host cũ `*.tsudev.com` 200 5/5. Còn ngoài repo: zone `tsumind.com` tự chèn Cloudflare Web Analytics
+        (RUM) ⇒ CSP chặn (2 vi phạm + 1 beacon lỗi mỗi game) - phiếu `tsudev-standards` `20261201-TMD1-G2`. Xong cùng ngày (projects-40: Config Rule `disable_rum` cả zone,
+        PR `tsumind-infra`); phiên 82 đo lại `cloudflareinsights` = 0. Còn 1 vi phạm CSP có chủ đích: script inline JS Detections của
+        Bot Fight Mode (chủ dự án chọn giữ Bot Fight Mode; CSP chặn, vô hại).
 - [x] **Áp khung mới xuống 5 repo game** - thuộc phiếu TM7 của TỪNG repo game (mục "Từ game-kit" đã bổ sung):
       `dong-bo-khung --apply`, `chuan-hoa-tsumind.py <id>`, kiem-tra, deploy. Sau khi cả 5 xong: thêm bước
       `check-naming.sh` nghiêm vào `khung/.github/workflows/standards.yml` (thêm sớm thì CI game đỏ thường trực).
