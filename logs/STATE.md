@@ -22,6 +22,7 @@
   01/12/2026: PR #14 merge (squash `217011c`, repo tắt merge commit). TM7H xong: 5 game đã ở `*.tsumind.com` (canonical/og),
   deploy + kiểm 5/5. Đóng TM7G/TMD1/TM7H. RUM zone đã tắt (TMD1-G2 xong; còn 1 vi phạm CSP JSD của Bot Fight Mode,
   chủ dự án chọn giữ). Còn: token v4; TM-L; TM11.
+  01/12/2026: phiếu BG1 - phiên a7 dừng, 82 là chủ duy nhất game-kit + 5 repo game. Dọn sổ sách 5 game: B7 [x] + đóng TMD1.
 > Phiếu 20261112-02 đã ĐÓNG (kết quả ở mục 4 của phiếu). Không còn phiếu MỞ của repo này.
 
 - [ ] ADR-0001 kênh cài: luyen-go-phim đã phát hành công khai v26.11.1201 (`TsuGameLabs/tsudev-luyen-go-phim-releases`).
@@ -29,7 +30,7 @@
   mục 4), rồi luyen-go-phim chuyển `apt` / `rpm` sang `channels`; repo `tsudev` thêm trường `pkg` cho thẻ game.
 - [ ] ADR-0001: sau khi thí điểm có kênh cài, làm công cụ sinh `src-tauri/` cho mọi game từ `danh-muc.json` (bài học
   bắt buộc: `productName` ASCII, `dangerousDisableAssetCspModification: true` - xem README luyen-go-phim).
-- [ ] Game mới dùng `web/shared/tsudev-game-core.js` ngay từ đầu; game cũ chuyển dần (lưu trữ, vòng lặp, đầu vào).
+- [ ] Game mới dùng `web/shared/tsumind-game-core.js` ngay từ đầu; game cũ chuyển dần (lưu trữ, vòng lặp, đầu vào).
 - [ ] Chờ `tsudev-standards` duyệt phiếu `20261112-01_de-xuat-logo-rieng-tung-san-pham.md` (đã bổ sung mục trò chơi):
   khi phát hành thì đồng bộ quy ước, làm logo / og-image riêng cho từng game, bỏ `sinh-thuong-hieu.mjs`, gỡ B.4.
 
@@ -52,7 +53,7 @@
   kiểm). Workflow `desktop.yml` của luyen-go-phim chạy được: Linux deb / rpm / AppImage + Windows NSIS (2,6 MB).
 
 - 12/11/2026 - ADR-0001 web trước, sẵn sàng đóng gói (chủ project giao phiên chọn phương án): lõi
-  `khung/web/shared/tsudev-game-core.js` + 9 kiểm thử (CI chạy), đồng bộ 5 game; thí điểm Tauri 2 ở luyen-go-phim
+  `khung/web/shared/tsumind-game-core.js` + 9 kiểm thử (CI chạy), đồng bộ 5 game; thí điểm Tauri 2 ở luyen-go-phim
   (`src-tauri/`, deb / rpm 3,4 MiB, chạy thử WebKitGTK hiển thị đủ; PR luyen-go-phim #5, workflow `desktop.yml`).
   Production 5 game đã deploy lại với lõi mới. Phiếu kênh phân phối gửi repo `tsudev` (20261112-03).
 
