@@ -48,6 +48,9 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
 - [ ] **Token thiết kế v4** - `khung/web/shared/tokens.css` đang là `v2.0.0`, bộ quy ước có `v4.0.0` (bảng màu TsuMIND,
       bỏ `data-theme="warm"`): nâng là thay đổi giao diện, cần soát từng game (`kiem-tra` đang cho `warm`). Việc riêng,
       không trộn vào PR đổi tên.
+      - 01/12/2026 (phiên 82): `tokens.css` = v4.0.0 nguyên bản bộ quy ước, `kiem-tra` chỉ nhận `light|dark`; không game nào dùng
+        `warm` ở `<html>`; luyen-go-phim đọc giá trị `theme` đã lưu khác `light|dark` thành `light`. Soát ảnh trước/sau 5 game:
+        chỉ khác nhẹ chân trang/ô trung tính (game chủ yếu tự định màu), Chromium 0 CSP / 0 lỗi. PR game-kit + 5 game, chờ merge + deploy.
 - [ ] **Thư mục máy + đường dẫn token** - đợt TM-L của phiên điều phối: thư mục `~/projects/tsugamelabs/tsudev-*` →
       `tsumind-*` (sửa `thu_muc` trong `danh-muc.json`, gỡ dòng allowlist), `~/.config/tsudev` → `~/.config/tsumind`.
 - [ ] **TM11** - gỡ phần song song: `tools/chuan-hoa-tsudev.py`, `khung_tep_bo`, nhánh `tsudev` trong regex

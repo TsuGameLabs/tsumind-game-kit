@@ -12,6 +12,9 @@
   `khung_tep_bo` liệt kê tệp khung đã đổi tên để `dong-bo-khung --apply` và `chuan-hoa-tsumind` gỡ khỏi repo game.
 - `tools/cloudflare.py` đọc token ở `~/.config/tsumind/` (đường dẫn cũ là dự phòng); `tools/chromium/` sửa đường dẫn
   `playwright-core` gãy sau khi repo liên hệ đổi tên.
+- Token thiết kế TsuMIND v4.0.0 (`khung/web/shared/tokens.css`, lấy nguyên từ bộ quy ước v10.7.0): bảng màu TsuMIND, bóng đổ
+  trung tính, thêm `--accent` / `--glow` / `--icon-*` / `--radius-control` / `--font-display`; bỏ chủ đề `warm` - `kiem-tra`
+  chỉ nhận `<html data-theme="light|dark">` (01/12/2026).
 
 ### Bảo mật
 - CI chạy `check-naming.sh` chế độ nghiêm (`NAMING_LEGACY=full NAMING_STRICT=1`) + `tests/mien.test.mjs` (chân trang
