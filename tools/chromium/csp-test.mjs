@@ -1,4 +1,4 @@
-// Dùng (từ ~/projects/tsugamelabs): [BASE=https://<nhan_mien>.<mien.hien_hanh>] [KICH_BAN=<abs>/kich-ban/<id>.mjs] [ANH=<png>] node <thư mục game-kit>/tools/chromium/csp-test.mjs <thư mục repo game> <cổng>
+// Dùng (từ ~/projects/TsuGameLabs): [BASE=https://<nhan_mien>.<mien.hien_hanh>] [KICH_BAN=<abs>/kich-ban/<id>.mjs] [ANH=<png>] node <thư mục game-kit>/tools/chromium/csp-test.mjs <thư mục repo game> <cổng>
 // Không BASE: chạy tools/serve.mjs của repo game (áp CSP từ web/_headers). In JSON {csp: vi phạm CSP, loi: lỗi console / pageerror / HTTP>=400}.
 // Cần playwright-core (PLAYWRIGHT_DIR = thư mục node_modules có nó) + Chromium (CHROME = glob tới chrome).
 // Chạy serve.mjs của repo (áp CSP từ _headers), mở Chromium headless, gom lỗi console / vi phạm CSP.
