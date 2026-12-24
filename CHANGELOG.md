@@ -4,6 +4,12 @@
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- Trang giới thiệu app (ADR-0002 Phase G2): `tools/sinh-gioi-thieu.mjs` sinh `web/index.html` (chỉ HTML + CSS, đạt luật
+  `kiem-tra`, có JSON-LD `SoftwareApplication`) từ `danh-muc.json`; `khung/web/shared/gioi-thieu.css`; `danh-muc.json` thêm
+  `nen_tang` cho mọi game và `app` cho 5 game có app Android; `tests/gioi-thieu.test.mjs`.
+
 ### Thay đổi
 
 - `danh-muc.json`: `thu_muc` trùng tên repo (`tsumind-<id>`), thư mục máy ở `~/projects/TsuGameLabs/` (ADR-0049, 24/12/2026);
