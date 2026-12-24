@@ -1,0 +1,43 @@
+name: Gói Flutter tsumind_game_kit
+
+# ADR-0002: khung dùng chung cho app trò chơi. Chạy khi gói đổi.
+on:
+  pull_request:
+    paths: ['goi/tsumind_game_kit/**', '.github/workflows/goi-flutter.yml']
+  push:
+    branches: [main]
+    paths: ['goi/tsumind_game_kit/**', '.github/workflows/goi-flutter.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goi-flutter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem:
+    name: Gói Flutter - phân tích và test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: goi/tsumind_game_kit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Flutter 3.50.3 (cùng TsuLich, ADR-0002 mục 3.2)
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
+        with:
+          channel: stable
+          flutter-version: 3.50.3
+          cache: true
+
+      - name: Cài phụ thuộc
+        run: flutter pub get
+
+      - name: Phân tích (cảnh báo và info đều chặn)
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        run: flutter test
