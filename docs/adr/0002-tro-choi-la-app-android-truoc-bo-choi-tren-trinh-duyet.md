@@ -48,7 +48,7 @@
 | Lớp | Chọn | Ghi chú |
 | --- | --- | --- |
 | Ngôn ngữ, khung | Dart 3 + Flutter **3.50.3** (ghim, cùng TsuLich) | `analysis_options.yaml` bật `strict-casts`, `strict-inference`, `strict-raw-types`; cảnh báo = lỗi |
-| Engine | Flame (2D) khi có vòng lặp thời gian thực; game theo lượt (lật thẻ, nối hình, ghép số) vẽ bằng widget Flutter + `CustomPainter` | Không thêm engine khi không cần: ít phụ thuộc, APK nhỏ |
+| Engine | Game theo lượt (lật thẻ, nối hình, ghép số) vẽ bằng widget Flutter + `CustomPainter`. Game thời gian thực ít thực thể (Chú Chim: một nhân vật, vài vách) dùng `Ticker` đồng bộ vsync + vật lý bước cố định 1/120 giây trong lõi Dart thuần + một `CustomPainter`; Flame (2D) chỉ khi game cần nhiều thực thể, va chạm phức tạp hoặc sprite sheet | Không thêm engine khi không cần: ít phụ thuộc, APK nhỏ, lõi test được không cần engine. Sửa 25/12/2026 khi làm G4: Flame không đem lại gì cho một màn vài thực thể |
 | Lõi luật chơi | Gói Dart thuần `lib/loi/` không import Flutter; kiểm bằng `flutter test` (đơn vị) | Logic tách khỏi engine (`LANGUAGE_SELECTION.md` mục 5.2) |
 | Khung dùng chung | Gói `tsumind_game_kit` ở `goi/tsumind_game_kit/` của repo này: chủ đề màu/chữ theo `DESIGN_SYSTEM.md`, màn mở đầu, thanh trên, hộp thoại tạm dừng/kết thúc, cài đặt (âm thanh, rung, giảm chuyển động), lưu tiến độ có phiên bản, âm thanh, phản hồi rung, nhận diện TsuMIND | Repo game riêng tư nên không dùng git dependency chéo repo trong CI: `tools/dong-bo-goi-flutter.mjs --apply` chép một chiều vào `app/goi/tsumind_game_kit/` (như khung web), `NGUON.txt` ghi commit |
 | Dữ liệu | `shared_preferences` cho tiến độ/điểm (D0); có phiên bản + di trú | Không tài khoản, không đồng bộ |
@@ -86,7 +86,7 @@ có ảnh chụp app thật + `app-integrity.json` khai `platforms: ["android"]`
 | G1 | Gói `tsumind_game_kit` + app Android **Lật Mảnh Ghép** hoàn chỉnh (game theo lượt đơn giản nhất, làm mẫu) |
 | G2 | Mẫu trang giới thiệu trong `khung/`, thay bản chơi web của cả 6 game; `danh-muc.json` thêm trường nền tảng; deploy chỉ qua CI |
 | G3 | App Android **Nối Hình Giống Nhau** |
-| G4 | App Android **Chú Chim Vỗ Cánh** (Flame, thời gian thực) |
+| G4 | App Android **Chú Chim Vỗ Cánh** (thời gian thực: `Ticker` + bước cố định + `CustomPainter`, xem mục 3) |
 | G5 | App Android **Xin Chào Núi Cấm** |
 | G6 | App Android **Luyện Gõ Phím** |
 | G7 | Phiếu cho phiên `nuicam3d` (mục 3.5) |
