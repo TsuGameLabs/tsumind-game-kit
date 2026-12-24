@@ -35,9 +35,9 @@ export function sinhTrang (g) {
   const ghiChu = daPhatHanh
     ? `Android ${thoat(a.android_toi_thieu)} trở lên · phiên bản ${thoat(a.phien_ban)}`
     : 'Trò chơi chuyển sang app cài đặt gọn nhẹ, mượt và chơi không cần mạng. Bản chơi trên trình duyệt đã ngừng.'
-  const anh = (a.anh || []).map(x => `        <li>
+  const anh = (a.anh || []).map((x, i) => `        <li>
           <figure>
-            <img src="./anh/${thoat(x.tep)}" alt="${thoat(x.mo_ta)}" width="540" height="1170" loading="lazy" decoding="async" />
+            <img src="./anh/${thoat(x.tep)}" alt="${thoat(x.mo_ta)}" width="540" height="1170" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
             <figcaption>${thoat(x.mo_ta)}</figcaption>
           </figure>
         </li>`).join('\n')
