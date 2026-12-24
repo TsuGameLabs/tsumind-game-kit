@@ -9,6 +9,7 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
   repo, mục 9); sau đó thêm `check-naming` nghiêm vào `khung/` CI; token thiết kế v4 (việc riêng); TM-L; TM11.
   Kiểm 01/12/2026: `tsumind.com` chưa có DNS; 0/5 repo game đã áp khung ⇒ cả hai điều kiện CHƯA đạt, không đổi mã.

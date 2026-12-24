@@ -54,8 +54,8 @@ Nghiệm thu: `NAMING_LEGACY=full NAMING_STRICT=1 .standards/scripts/check-namin
         Deploy production 5 game 01/12/2026 (bản deploy trả `tokens v4.0.0`). `/shared/*` có `max-age=86400` ⇒ cache mép mạng
         (`cf-cache-status: HIT`) còn v2 tới khi hết hạn (<= 24 giờ, HTML `DYNAMIC` không bị); không purge (zone thuộc phiên điều phối).
         Ý tưởng sau: gắn `?v=<phiên bản khung>` vào link `shared/*` để đổi khung là hết cache ngay.
-- [ ] **Thư mục máy + đường dẫn token** - đợt TM-L của phiên điều phối: thư mục `~/projects/tsugamelabs/tsudev-*` →
-      `tsumind-*` (sửa `thu_muc` trong `danh-muc.json`, gỡ dòng allowlist), `~/.config/tsudev` → `~/.config/tsumind`.
+- [x] **Thư mục máy** - 24/12/2026: `~/projects/TsuGameLabs/tsumind-*` (ADR-0049), `thu_muc` và allowlist đã sửa.
+- [ ] **Đường dẫn token** - đợt TM-L của phiên điều phối: `~/.config/tsudev` → `~/.config/tsumind`.
 - [ ] **TM11** - gỡ phần song song: `tools/chuan-hoa-tsudev.py`, `khung_tep_bo`, nhánh `tsudev` trong regex
       `kiem-tra.mjs` / `chuan-hoa-tsumind.py`, đường dẫn token cũ trong `tools/cloudflare.py`.
 - [ ] **Pages project** `tsudev-<id>` giữ nguyên tên (hạ tầng đang chạy, D-07) - chỉ đổi nếu phiên điều phối có quy

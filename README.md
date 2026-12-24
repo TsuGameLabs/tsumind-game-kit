@@ -13,7 +13,7 @@ Một sản phẩm của [TsuMIND](https://tsumind.com) (thương hiệu trò ch
 ## Kiến trúc
 
 ```
-~/projects/tsugamelabs/       không gian làm việc (KHÔNG phải repo); thư mục máy = "thu_muc" trong danh-muc.json
+~/projects/TsuGameLabs/       không gian làm việc (KHÔNG phải repo); thư mục máy = "thu_muc" trong danh-muc.json
 ├─ <thu_muc game-kit>/        TsuGameLabs/tsumind-game-kit         (repo này)
 ├─ <thu_muc>/                 TsuGameLabs/tsumind-xin-chao-nui-cam
 ├─ <thu_muc>/                 TsuGameLabs/tsumind-chu-chim-vo-canh
@@ -23,7 +23,7 @@ Một sản phẩm của [TsuMIND](https://tsumind.com) (thương hiệu trò ch
 └─ <thu_muc>/                 TsuGameLabs/tsumind-nuicam3d         (repo tự quản, phiên riêng)
 ```
 
-Thư mục máy còn tên cũ tới đợt đổi tên thư mục toàn hệ (TM-L, phiên điều phối làm) - công cụ luôn đọc `thu_muc`.
+Thư mục máy trùng tên repo trên GitHub (`~/projects/<owner>/<repo>`, ADR-0049) - công cụ luôn đọc `thu_muc`.
 
 1. **Mỗi game một repo private**, vòng đời riêng (phiên bản, phát hành, tên miền `<nhan_mien>.<mien.hien_hanh>`).
    Không monorepo: quyền truy cập, lịch sử, rủi ro rò rỉ cô lập theo từng game.
@@ -55,10 +55,10 @@ Thư mục máy còn tên cũ tới đợt đổi tên thư mục toàn hệ (TM
 ## Thêm một game mới
 
 ```bash
-cd ~/projects/tsugamelabs
+cd ~/projects/TsuGameLabs
 KIT=<thu_muc game-kit>; ID=<id>; DIR=<thu_muc game mới>
 # 1. thêm mục vào $KIT/danh-muc.json ("thu_muc", "nhan_mien", "khung_dong_bo": true)
-mkdir -p $DIR/web && (cd $DIR && git init -b main)          # đặt game vào web/ (index.html ở gốc)
+git clone --filter=blob:none https://github.com/TsuGameLabs/$DIR.git && mkdir -p $DIR/web   # repo Private tạo trên GitHub trước; đặt game vào web/
 python3 -I $KIT/tools/tao-tep-repo.py $ID                     # CSP chặt: không mã / kiểu nội tuyến
 node $KIT/tools/dong-bo-khung.mjs --apply
 python3 -I $KIT/tools/chuan-hoa-tsumind.py $ID
@@ -100,7 +100,7 @@ vl.batDau()
 | `khung_tep_bo` (gốc) | Tệp khung đã đổi tên / bỏ: `dong-bo-khung --apply` và `chuan-hoa-tsumind` gỡ khỏi repo game |
 | `id` | Định danh ngắn, dùng cho tên repo `tsumind-<id>` |
 | `ten`, `the_loai`, `mo_ta` | Tên hiển thị, thể loại, mô tả một đoạn (tiếng Việt) |
-| `repo`, `thu_muc` | Repo GitHub; thư mục máy tính từ `~/projects/tsugamelabs/` |
+| `repo`, `thu_muc` | Repo GitHub; thư mục máy tính từ `~/projects/TsuGameLabs/` |
 | `kieu` | `tinh` (deploy thẳng `web/`), `spa-vite` (build `client/` rồi chép vào `web/`), `vite-three-workers` (repo tự quản) |
 | `khung_dong_bo` | `true` thì `dong-bo-khung` chép `khung/` sang repo |
 | `nhan_mien` | Nhãn subdomain: trang production là `https://<nhan_mien>.<mien.hien_hanh>` |
@@ -117,7 +117,7 @@ Game công khai, không Access, không Web Analytics / script bên thứ ba. M�
 
 ```bash
 set -a; . ~/.config/tsumind/cloudflare.env; set +a     # KHÔNG `wrangler login` (OAuth trên máy là tài khoản khác)
-cd ~/projects/tsugamelabs/<thu_muc>
+cd ~/projects/TsuGameLabs/<thu_muc>
 node tools/kiem-tra.mjs --day-du                        # luyen-go-phim: build client + node tools/chep-ban-build.mjs trước
 npx wrangler@4 pages deploy web --project-name <project> --branch xem-truoc   # xem trước: xem-truoc.<project>.pages.dev
 npx wrangler@4 pages deploy web --project-name <project> --branch main        # production

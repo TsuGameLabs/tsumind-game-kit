@@ -6,6 +6,8 @@
 
 ### Thay đổi
 
+- `danh-muc.json`: `thu_muc` trùng tên repo (`tsumind-<id>`), thư mục máy ở `~/projects/TsuGameLabs/` (ADR-0049, 24/12/2026);
+  thêm game mới thì tạo repo Private trên GitHub rồi clone, không `git init`.
 - `tools/cloudflare.py`: chỉ dùng token Pages tầng 1 `cloudflare-tsumind-pages.env` (ADR-0003); bỏ dự phòng token hạ tầng
   quyền rộng và token cũ đã hết hạn; ghim account; chặn tệp token mở quyền; thiếu/sai ⇒ báo lỗi, thoát 2.
 - TM7 - đổi tên TsuDEV → TsuMIND (01/12/2026): chữ hiển thị, định danh mã, tệp khung `tsumind-chan-trang.{js,css}`,
