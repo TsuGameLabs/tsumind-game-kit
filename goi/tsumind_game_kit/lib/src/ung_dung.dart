@@ -108,10 +108,9 @@ class _UngDungGameState extends State<UngDungGame> {
           },
           locale: const Locale('vi'),
           supportedLocales: const [Locale('vi')],
-          localizationsDelegates: const [
-            DefaultMaterialLocalizations.delegate,
-            DefaultWidgetsLocalizations.delegate,
-          ],
+          // Một locale duy nhất, không dò ngôn ngữ máy (ADR-0021). `GlobalMaterialLocalizations.delegates` của material_ui
+          // đã gồm chuỗi Material, Cupertino, Widgets.
+          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           home: Builder(builder: widget.manDau),
         ),
       ),
