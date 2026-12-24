@@ -26,7 +26,7 @@
 | --- | --- | --- | --- |
 | A. Bọc web hiện có bằng WebView (Capacitor / Tauri mobile) | Không viết lại | Mang nguyên lỗi bố cục sang app; WebView trên máy Android tầm thấp giật khi GC JavaScript; bố cục DOM không hợp màn hình dọc | Loại |
 | B. Kotlin + Jetpack Compose / Canvas gốc | APK nhỏ nhất (3-5 MB), nhanh nhất | Mỗi game viết hai lần nếu sau này có Windows; bộ quy ước chọn Flutter làm mặc định cho app điện thoại | Loại |
-| C. **Flutter + Flame**, lõi luật chơi Dart thuần tách khỏi engine | Vẽ gốc bằng Impeller (không WebView), 60-120 khung hình/giây ổn định; APK 7-12 MB mỗi ABI; một mã cho Android rồi Windows (Flutter desktop, ADR-0009 cho phép); cùng Flutter 3.50.3 với TsuLich nên CI và bài học dùng chung (`LANGUAGE_SELECTION.md` 5.2, 5.4) | Phải viết lại phần giao diện từng game (luật chơi chuyển gần như 1-1) | **Chọn** |
+| C. **Flutter + Flame**, lõi luật chơi Dart thuần tách khỏi engine | Vẽ gốc bằng Impeller (không WebView), 60-120 khung hình/giây ổn định; tải về khoảng 8 MB mỗi ABI; một mã cho Android rồi Windows (Flutter desktop, ADR-0009 cho phép); cùng Flutter 3.50.3 với TsuLich nên CI và bài học dùng chung (`LANGUAGE_SELECTION.md` 5.2, 5.4) | Phải viết lại phần giao diện từng game (luật chơi chuyển gần như 1-1) | **Chọn** |
 | D. Godot 4 | Có editor, mạnh cho 3D | APK từ 25 MB; GDScript ngoài danh sách ngôn ngữ của bộ quy ước; quá nặng cho game 2D nhỏ | Giữ cho 3D (mục 3.5) |
 | E. Unity / Unreal | Mạnh | Có phí/điều khoản doanh thu, nặng, đóng | Loại |
 
@@ -58,7 +58,7 @@
 
 | Tiêu chí | Ngưỡng |
 | --- | --- |
-| Kích thước | APK tách ABI (`arm64-v8a`, `armeabi-v7a`) ≤ 15 MB mỗi tệp; AAB cho Play |
+| Kích thước | APK tách ABI (`arm64-v8a`, `armeabi-v7a`): dung lượng **tải** (nén gzip, gần với Play/trình duyệt) ≤ 10 MiB; APK thô ≤ 20 MiB. Số đo 25/12/2026 (Lật Mảnh Ghép): engine `libflutter.so` 11,3 MB lưu không nén (Android ≥ 6.0) nên thô 16,8 MB, tải 7,9 MB. Dựng `--obfuscate --split-debug-info`; AAB cho Play |
 | Khởi động lạnh | ≤ 2 giây tới màn chơi trên máy tầm trung (Android 10+, 4 GB RAM) |
 | Khung hình | 60 khung hình/giây ổn định, không khung > 32 ms trong 60 giây chơi (Flutter DevTools / `flutter run --profile`) |
 | Hỗ trợ | `minSdk` 24 (Android 7.0), `targetSdk` theo mức Play hiện hành (36); dọc là chính, xoay ngang không vỡ bố cục; màn 4,7-7 inch và máy tính bảng |
@@ -95,6 +95,7 @@ có ảnh chụp app thật + `app-integrity.json` khai `platforms: ["android"]`
 
 - (+) Một khung giao diện dùng chung cho mọi game: lỗi bố cục sửa một lần ở gói, không còn 6 bộ CSS riêng.
 - (+) Vẽ gốc, không WebView: hết giật do GC JavaScript, chạy được không mạng, không quyền mạng.
+- (-) Sàn kích thước của engine Flutter khoảng 11 MB không nén mỗi ABI; game nhỏ vẫn tải khoảng 8 MB.
 - (+) Cùng stack và CI với TsuLich: bài học Flutter/Android dùng chung.
 - (-) Mất "mở link là chơi". Người chơi phải cài app; bù lại bằng trang giới thiệu rõ ràng và APK nhỏ.
 - (-) Phải viết lại giao diện từng game; luật chơi chuyển gần như 1-1 từ `web/` (giữ bản web trong lịch sử git để đối chiếu).
