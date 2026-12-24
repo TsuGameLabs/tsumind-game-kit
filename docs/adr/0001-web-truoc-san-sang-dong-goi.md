@@ -1,6 +1,6 @@
 # ADR-0001: Game TsuMIND làm trên web trước, thiết kế sẵn để đóng gói thành app
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: ĐÃ THAY bởi [ADR-0002](0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-duyet.md) (25/12/2026: bỏ chơi trên trình duyệt, app Android trước bằng Flutter). Giữ làm lịch sử.
 - **Ngày**: 12/11/2026
 - **Người quyết định**: chủ project TsuMIND (giao phiên `tsumind-game-kit` chọn phương án, chat 12/11/2026)
 - **Liên quan**: `khung/web/shared/tsumind-game-core.js` (tên cũ `tsudev-game-core.js` tới TM7; TMNC-EXCEPTION), thí điểm `tsumind-luyen-go-phim/src-tauri/`,
