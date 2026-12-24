@@ -50,7 +50,7 @@
 | Ngôn ngữ, khung | Dart 3 + Flutter **3.50.3** (ghim, cùng TsuLich) | `analysis_options.yaml` bật `strict-casts`, `strict-inference`, `strict-raw-types`; cảnh báo = lỗi |
 | Engine | Flame (2D) khi có vòng lặp thời gian thực; game theo lượt (lật thẻ, nối hình, ghép số) vẽ bằng widget Flutter + `CustomPainter` | Không thêm engine khi không cần: ít phụ thuộc, APK nhỏ |
 | Lõi luật chơi | Gói Dart thuần `lib/loi/` không import Flutter; kiểm bằng `flutter test` (đơn vị) | Logic tách khỏi engine (`LANGUAGE_SELECTION.md` mục 5.2) |
-| Khung dùng chung | Gói `tsumind_game_kit` ở `goi/tsumind_game_kit/` của repo này: chủ đề màu/chữ theo `DESIGN_SYSTEM.md`, màn mở đầu, thanh trên, hộp thoại tạm dừng/kết thúc, cài đặt (âm thanh, rung, giảm chuyển động), lưu tiến độ có phiên bản, âm thanh, phản hồi rung, nhận diện TsuMIND | Game dùng bằng git dependency ghim `ref:` thẻ `kit-vX.Y.Z` - không chép tay |
+| Khung dùng chung | Gói `tsumind_game_kit` ở `goi/tsumind_game_kit/` của repo này: chủ đề màu/chữ theo `DESIGN_SYSTEM.md`, màn mở đầu, thanh trên, hộp thoại tạm dừng/kết thúc, cài đặt (âm thanh, rung, giảm chuyển động), lưu tiến độ có phiên bản, âm thanh, phản hồi rung, nhận diện TsuMIND | Repo game riêng tư nên không dùng git dependency chéo repo trong CI: `tools/dong-bo-goi-flutter.mjs --apply` chép một chiều vào `app/goi/tsumind_game_kit/` (như khung web), `NGUON.txt` ghi commit |
 | Dữ liệu | `shared_preferences` cho tiến độ/điểm (D0); có phiên bản + di trú | Không tài khoản, không đồng bộ |
 | Quyền Android | **Không** `INTERNET`, không quyền nào khác ngoài `VIBRATE` | Kiểm trong CI bằng `aapt2 dump permissions` |
 
