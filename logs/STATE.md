@@ -26,6 +26,12 @@
   `TSUMIND_CF_ENV=~/.config/tsumind/cloudflare-tsumind-game-redirect.env` (Account token: Filter Lists/Mass URL Redirects Edit, Pages
   Read, Zone Read, DNS Read, Single Redirect Edit; 2 zone). Project Pages `tsudev-lat-manh-ghep` GIỮ (gỡ sau 12 tháng, chủ dự án).
   Bước tiếp: gỡ `web/` khỏi repo `tsumind-lat-manh-ghep` (ADR-0003 mục 4.4); chờ thông tin máy cho lỗi "không hỗ trợ" khi tải APK.
+  26/12/2026 (LM, CUỐI PHIÊN): PR #33 khung chấp nhận repo chỉ còn app (đã gộp); `tsumind-lat-manh-ghep` PR #20 gỡ `web/` (CI đạt, chờ
+  gộp). CHỜ chủ dự án: gộp #32 (game-kit), #20 (lat-manh-ghep), infra #39 (LO-0073); `tsu-kv dat-khoa may-agent-ghi`; thông tin máy cho lỗi
+  "không hỗ trợ" khi tải APK (APK đã kiểm hợp lệ: minSdk 24, v2+v3, căn 16 KB, MIME đúng - nghi chọn nhầm armeabi-v7a trên máy
+  chỉ 64-bit hoặc mở link trong trình duyệt của app chat). CHƯA ÁP, chờ chủ dự án xác nhận ở phiên game-kit: quyết định chuyển lời từ phiên
+  luyen-go-phim 26/12/2026 "chưa có người chơi thật" - bỏ điều kiện "sau APK đầu tiên" của ADR-0003 mục 4.4 (301 + gỡ `web/` ngay cho
+  noi-hinh/chu-chim/xin-chao), bỏ giữ Pages 12 tháng, bỏ bản cầu nối; giữ cổng chất lượng + ký ngoại tuyến (luyen-go-phim PR #43).
   26/12/2026 (phiên luyen-go-phim, token riêng): 301 `luyen-go-phim.tsumind.com` + `.tsudev.com` -> `game.tsumind.com/luyen-go-phim/`: host
   thêm vào `0e73666b…` (tsumind.com) và `a3901ee5…` (tsudev.com); quy tắc mới đặt trước mỗi quy tắc đó cho 4 đường SPA cũ
   `/test` `/books` `/dashboard` `/leaderboard` về `/luyen-go-phim/`: `444f30fb…` (tsumind.com), `f0f12281…` (tsudev.com). Bulk Redirects tạm
