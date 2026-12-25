@@ -245,10 +245,21 @@ function layAnh (g) {
     if (!existsSync(png)) { console.log(`${g.id}: thiếu ${png} - chạy chup_anh_test.dart ở app/ của repo đó`); continue }
     execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((540,1170),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep)])
   }
-  // Logo hiển thị 128 px: thu về 256 px (đủ cho màn mật độ cao), nhẹ hơn ~5 lần bản 512.
-  const logo = join(repo, 'web/android-chrome-512x512.png')
-  if (existsSync(logo)) execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGBA").resize((256,256),Image.LANCZOS).save(sys.argv[2],optimize=True)', logo, join(dich, 'logo.png')])
-  if (existsSync(join(repo, 'web/og-image.png'))) cpSync(join(repo, 'web/og-image.png'), join(dich, 'og-image.png'))
+  // Logo + og-image: repo còn web/ ⇒ web/; spa-vite ⇒ client/public/. Repo đã gỡ web/ (ADR-0003 mục 4.4) mà không còn nguồn nào ⇒
+  // giữ bản đã có ở trang/<id>/ và BÁO (không lặng lẽ bỏ qua); chưa có bản nào ⇒ lỗi, thoát 1.
+  const tim = t => ['web', 'client/public'].map(d => join(repo, d, t)).find(f => existsSync(f))
+  const tai = [
+    ['android-chrome-512x512.png', 'logo.png', (nguon, dichTep) => execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGBA").resize((256,256),Image.LANCZOS).save(sys.argv[2],optimize=True)', nguon, dichTep])],
+    ['og-image.png', 'og-image.png', (nguon, dichTep) => cpSync(nguon, dichTep)]
+  ]
+  for (const [tenNguon, tenDich, chep] of tai) {
+    const nguon = tim(tenNguon)
+    const dichTep = join(dich, tenDich)
+    // Logo hiển thị 128 px: thu về 256 px (đủ cho màn mật độ cao), nhẹ hơn ~5 lần bản 512.
+    if (nguon) chep(nguon, dichTep)
+    else if (existsSync(dichTep)) console.warn(`${g.id}: không thấy ${tenNguon} ở web/ hay client/public/ của repo - GIỮ trang/${g.id}/${tenDich} đã có`)
+    else { console.error(`${g.id}: thiếu ${tenNguon} (web/ hoặc client/public/ của repo) và chưa có trang/${g.id}/${tenDich}`); process.exitCode = 1 }
+  }
   console.log(`${g.id}: đã lấy ảnh về trang/${g.id}/`)
 }
 
