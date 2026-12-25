@@ -80,6 +80,10 @@ khởi động chậm trên máy yếu - đúng thứ ADR-0002 muốn bỏ.
 3. Workflow triển khai `game.tsumind.com` theo mẫu `tsumind-org/app-lich` `trien-khai-web.yml` (Environment `production` chỉ nhánh
    `main`, secret riêng của repo, kiểm dạng secret, tự tạo project, gắn tên miền) - Phase sau, cần chủ dự án đặt secret, qua rà làn C.
 4. Chuyển hướng 301 (Single Redirect - xem ghi chú sửa ở mục 2.1) rồi gỡ `web/` khỏi repo game - sau khi có APK đầu tiên (không để người dùng mất chỗ chơi).
+   **Sửa 26/12/2026 (chủ dự án xác nhận ở phiên game-kit, quyết định gốc từ phiên luyen-go-phim PR #43)**: chưa có người chơi thật
+   nên BỎ điều kiện "sau khi có APK đầu tiên": mọi game (trừ ngoại lệ Núi Cấm 3D) chuyển 301 + gỡ `web/` ngay, trang hiện "sắp ra
+   mắt" tới khi có APK. Bỏ luôn mốc giữ Pages cũ 12 tháng (mục 2.1, mục 3): gỡ project Pages `tsudev-<id>` khi 301 đã kiểm `curl`
+   (vẫn là việc chủ dự án, ADR-0032). Giữ nguyên: cổng chất lượng ADR-0002 mục 3.3 + 3.4 và ký APK ngoại tuyến (`docs/PHAT_HANH.md`).
 5. Phiếu Núi Cấm 3D (mục 2.3) và phiếu bộ quy ước LM-129.
 
 ## 5. Lựa chọn còn mở
