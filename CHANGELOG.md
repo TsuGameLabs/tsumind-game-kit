@@ -12,6 +12,10 @@
 
 ### Thay đổi
 
+- Gói Flutter `goi/tsumind_game_kit` 0.1.0 (ADR-0002, Phase G1): chủ đề TsuMIND Sáng/Tối, kho lưu có phiên bản + di trú,
+  cài đặt (âm thanh, rung, giảm chuyển động), kỷ lục + mở khoá cấp, màn mở đầu/cài đặt/giới thiệu, hướng dẫn, hộp thoại tạm
+  dừng/kết quả, tự tạm dừng khi rời app; 13 test. `tools/dong-bo-goi-flutter.mjs` chép gói vào `app/goi/` của repo game;
+  workflow `goi-flutter.yml` (phân tích `--fatal-infos` + test).
 - `danh-muc.json`: `thu_muc` trùng tên repo (`tsumind-<id>`), thư mục máy ở `~/projects/TsuGameLabs/` (ADR-0049, 24/12/2026);
   thêm game mới thì tạo repo Private trên GitHub rồi clone, không `git init`.
 - `tools/cloudflare.py`: chỉ dùng token Pages tầng 1 `cloudflare-tsumind-pages.env` (ADR-0003); bỏ dự phòng token hạ tầng

@@ -77,3 +77,17 @@ Phiếu: `tsudev-standards` + `~/projects/logs/handover/20261201-TK1_*`. Chỉ b
 - [ ] Kiểm chứng deploy 5/5 qua CI ⇒ báo phiên điều phối. Sau khi cả game-kit, nuicam3d và repo `tsudev` hết tham chiếu, phiên điều phối mới xoá `~/.config/tsudev/cloudflare.env`.
 
 Tiêu chí nghiệm thu: 5 game deploy qua CI xanh, `curl` 200 5/5, máy agent không còn cần token ghi để deploy thường lệ.
+
+## Phase G - Trò chơi thành app Android, bỏ chơi trên trình duyệt (ADR-0002, chủ dự án 25/12/2026)
+
+Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-duyet.md). Mỗi Phase một PR nhánh `lm/` (hoặc `dell/`, `vp/` theo máy).
+
+- [ ] **G0** ADR-0002, ADR-0001 chuyển "ĐÃ THAY", kế hoạch G vào `docs/PLAN.md` của game-kit + 6 repo game; phiếu bộ quy ước (ADR-0009 mục 4).
+- [ ] **G1** Gói `goi/tsumind_game_kit` (Flutter 3.50.3, chủ đề TsuMIND, màn mở đầu, thanh trên, tạm dừng/kết thúc, cài đặt, lưu có phiên
+      bản, âm thanh, rung, giới thiệu + quyền riêng tư) + workflow CI cho gói; thẻ `kit-v0.1.0`. App mẫu: **Lật Mảnh Ghép** (repo đó).
+- [ ] **G2** Mẫu trang giới thiệu `khung/gioi-thieu/` (không mã chơi), áp cho 6 game, `danh-muc.json` thêm `nen_tang`; workflow deploy
+      Pages qua CI (gộp với việc còn của Phase TK1); phiếu `WEB` cho `tsumind.com/apps`.
+- [ ] **G3** Nối Hình Giống Nhau - **G4** Chú Chim Vỗ Cánh (Flame) - **G5** Xin Chào Núi Cấm - **G6** Luyện Gõ Phím (Android).
+- [ ] **G7** Phiếu cho phiên `tsumind-nuicam3d`: đánh giá Godot 4 Android so với vỏ gốc three.js bằng số đo (ADR-0002 mục 3.5).
+
+Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.

@@ -44,7 +44,8 @@ node tools/dong-bo-khung.mjs --check        # khung đã đồng bộ tới mọ
 
 | Vùng | Chủ sở hữu |
 | --- | --- |
-| `khung/`, `tools/`, `danh-muc.json`, `brand/` | phiên làm việc của repo này |
+| `khung/`, `goi/` (gói Flutter dùng chung, ADR-0002), `tools/`, `danh-muc.json`, `brand/` | phiên làm việc của repo này |
+| Bản sao gói Flutter `app/goi/tsumind_game_kit/` trong repo game | KHÔNG sửa ở repo game - sửa `goi/` rồi `node tools/dong-bo-goi-flutter.mjs --apply` |
 | Bản sao khung trong từng repo game | KHÔNG sửa ở repo game - sửa `khung/` rồi `--apply`, commit ở TỪNG repo game |
 | `TsuGameLabs/tsumind-nuicam3d` (trước là id `ban-do-3d`) | phiên riêng của repo đó: không đồng bộ khung, không sửa hộ - viết phiếu vào `logs/handover/` của nó |
 
