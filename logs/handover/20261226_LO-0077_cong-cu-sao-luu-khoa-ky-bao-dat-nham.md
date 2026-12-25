@@ -14,8 +14,9 @@ Bộ quy ước nhận `tools/sao-luu-khoa-ky.sh` theo KN-0079. Khi rà để đ
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Đồng bộ bộ quy ước lên `v13.164.0`.
-- [ ] Đổi mọi chỗ gọi `tools/sao-luu-khoa-ky.sh` sang `.standards/scripts/sao-luu/sao-luu-khoa-ky.sh`, rồi xoá bản cũ. Nếu bản đồng bộ chưa mang tệp này thì báo lại phiên điều phối.
+- [ ] Đổi mọi chỗ gọi `tools/sao-luu-khoa-ky.sh` (`tools/tao-khoa-ky-apk.sh`, `docs/PHAT_HANH.md`) sang bản cài trên máy `~/.local/bin/sao-luu-khoa-ky.sh`, rồi xoá bản cũ. Công cụ
+      dùng cho cả máy nên không nằm trong `.standards/`; cài từ `~/projects/tsumind-standards/scripts/sao-luu/sao-luu-khoa-ky.sh`.
+- [ ] `docs/PHAT_HANH.md` đang hướng dẫn cất khoá giải mã cùng chỗ với bản `.age`: sửa thành hai nơi khác nhau.
 - [ ] 👤 Trên `lm` và máy nào đã cài bản cũ: chủ dự án chạy lại `--cai-dat` bằng bản mới. Phải còn `sao-luu-ngoai-may.key` cũ trên máy lúc chạy. Bản mới đọc tiếp các bản `.age` đã có.
 - [ ] Sau khi cài: `--kiem` trả mã 0. Agent chỉ được chạy `--kiem`.
 
