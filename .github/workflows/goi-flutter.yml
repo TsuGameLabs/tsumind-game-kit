@@ -1,0 +1,52 @@
+name: Gói Flutter tsumind_game_kit
+
+# ADR-0002: khung dùng chung cho app trò chơi. Chạy khi gói đổi.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['goi/tsumind_game_kit/**', '.github/workflows/goi-flutter.yml']
+  push:
+    branches: [main]
+    paths: ['goi/tsumind_game_kit/**', '.github/workflows/goi-flutter.yml']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: goi-flutter-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  kiem:
+    name: Gói Flutter - phân tích và test
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: goi/tsumind_game_kit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Không bước nào đẩy git: không để token nằm trong .git/config suốt job (rà làn C 25/12/2026).
+          persist-credentials: false
+
+      # Cài Flutter bằng git, không qua subosito/flutter-action: action đó có bước con `actions/cache@v5` theo thẻ, mà org
+      # TsuGameLabs buộc MỌI action (kể cả action con) ghim SHA - job bị chặn ngay lúc dựng, dù đặt `cache: false`.
+      - name: Flutter 3.50.3 (ghim thẻ, cùng TsuLich - ADR-0002 mục 3.2)
+        working-directory: .
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          # Thẻ của flutter/flutter là thẻ nhẹ, dời được: chốt đúng commit của 3.50.3 (rà làn C 25/12/2026).
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+          "$RUNNER_TEMP/flutter/bin/flutter" --disable-analytics
+          "$RUNNER_TEMP/flutter/bin/flutter" --version
+
+      - name: Cài phụ thuộc
+        run: flutter pub get
+
+      - name: Phân tích (cảnh báo và info đều chặn)
+        run: flutter analyze --fatal-infos
+
+      - name: Test
+        run: flutter test
