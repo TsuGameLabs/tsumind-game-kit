@@ -50,6 +50,12 @@
   `"*://*.tsudev.com/*"` -> `"https://${2}.tsumind.com/${3}"`; 14 host http+https 301 một lần; lùi: đặt lại biểu thức cũ.
   CÒN (chủ dự án): ký + đăng APK 3 game (`docs/PHAT_HANH.md` mục 2) -> agent đổi `da-phat-hanh` + `apk_url`; gỡ Pages `tsudev-<id>` (5 game
   đã 301; ADR-0032). Ghi chú: `trangWeb` trong app vẫn hiện `<id>.tsumind.com` (301 đúng) - đổi sang `game.tsumind.com/<id>/` ở bản app sau.
+  26/12/2026 (LM): sao lưu khoá ký - phát hiện khoá APK tạo trên LM chỉ có 1 bản (sao lưu hệ chỉ DELL -> LM). PR #40: `tools/sao-luu-khoa-ky.sh`
+  (age khoá công khai, timer mỗi giờ + khi `ky-apk/` đổi, `--kiem`); `age` 1.1.1 cài ở `~/.local/bin` (gói Ubuntu, mã băm khớp). Phiếu
+  `tsumind-standards` KN-0079 (PR #585): quy tắc >= 2 nơi ngoài máy + việc DELL kéo bản `.age` qua SSH chỉ đọc. Bỏ `windows_url` luyen-go-phim
+  (ngừng Tauri, luyen-go-phim PR #51). Agent bị chặn đọc `~/.config/tsumind` (cả `find`/`du`) => tạo khoá, ký, sao lưu do chủ dự án chạy.
+  ! CHỦ DỰ ÁN (terminal riêng, `docs/PHAT_HANH.md` mục 2.0 + 2.0.1): `sao-luu-khoa-ky.sh --cai-dat` -> Bitwarden + giấy -> tạo khoá 3 game ->
+  ký + đăng 3 game. ! Xoá Pages `tsudev-<id>` (5 game) - lệnh xoá Pages bị cấm với agent.
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
