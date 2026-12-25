@@ -20,6 +20,7 @@ on:
       - 'khung/web/shared/**'
       - 'tools/trien-khai/**'
       - '.github/workflows/trien-khai-site.yml'
+      - '.nvmrc'
   workflow_dispatch: {}
 
 permissions:
@@ -35,27 +36,14 @@ jobs:
   # ==========================================================================
   # CỔNG 1: không triển khai mã chưa qua CI.
   #
-  # Vì sao cần, dù `main` đã được ruleset bảo vệ: ruleset chỉ chặn lúc GỘP. Ba
-  # ngã vào workflow này không đi qua lúc gộp:
+  # Ở repo này job này là cổng THẬT, không phải lớp phòng xa: org TsuGameLabs ở gói GitHub Free, repo riêng tư nên KHÔNG có ruleset
+  # hay branch protection (API trả 403 "Upgrade to GitHub Pro", đo 25/12/2026). Hai ngã vào workflow:
   #
-  # - `schedule` hằng ngày dựng lại đỉnh `main` ở một thời điểm bất kỳ. Nếu một
-  #   lượt CI trên `main` đỏ sau khi gộp (phụ thuộc thượng nguồn đổi, action bị
-  #   rút, hai lượt gộp chen nhau), lượt schedule vẫn đẩy nguyên cây đó lên
-  #   production mà không ai nhìn - và đỏ im lặng là đúng kiểu hỏng khó thấy
-  #   nhất của một lượt chạy định kỳ.
+  # - `push` vào `main`: CI và lượt deploy khởi động CÙNG LÚC, nên không chờ thì deploy gần như luôn về đích trước CI; và không có
+  #   ruleset nào bảo đảm cây mã vào `main` đã qua CI.
   # - `workflow_dispatch` chạy tay, không có lúc gộp nào cả.
-  # - `push` vào `main` thì CI và lượt deploy khởi động CÙNG LÚC, nên nếu không
-  #   chờ thì deploy gần như luôn về đích trước CI.
   #
-  # Rà độc lập PR #7 nêu đúng rằng với riêng ngã `push`, ruleset
-  # (`strict_required_status_checks_policy: true`, 8 check bắt buộc, chỉ
-  # `squash`, `bypass_actors` rỗng) đã bảo đảm cây mã vào `main` là cây đã qua
-  # CI. Job này vì thế là lớp PHÒNG XA cho ngã đó, nhưng là lớp chặn DUY NHẤT
-  # cho hai ngã `schedule` và `workflow_dispatch`.
-  #
-  # `MUST NOT` hạ `strict_required_status_checks_policy` hay thêm
-  # `bypass_actors` vào ruleset `protect-default-branch`: mất chúng là mất lớp
-  # bảo đảm mà job này chỉ nhân đôi chứ không thay thế.
+  # (Bản gốc ở app-lich còn ngã `schedule` và dựa thêm ruleset `protect-default-branch`; repo này không có cả hai.)
   # ==========================================================================
   cho-ci:
     name: Chờ CI xanh trên đúng commit sắp triển khai
@@ -78,10 +66,9 @@ jobs:
         run: |
           set -o pipefail
 
-          # Tám tên này `MUST` khớp NGUYÊN VĂN `required_status_checks` của
-          # ruleset `protect-default-branch` (xem `.github/ruleset-main.json`).
-          # Sai một ký tự là cổng chờ mãi một check không bao giờ tới rồi hết
-          # giờ và đỏ: hỏng theo hướng đóng, nhưng vẫn là hỏng.
+          # Tên này `MUST` khớp NGUYÊN VĂN `jobs.quy-uoc.name` trong `.github/workflows/standards.yml` - workflow duy nhất chạy trên
+          # MỌI push vào `main` (không lọc paths). `goi-flutter.yml` chỉ chạy khi đổi gói nên KHÔNG đưa vào: đưa vào là cổng đỏ sau
+          # 5 phút ở mọi lượt không đổi gói. Sai một ký tự là cổng chờ mãi rồi đỏ: hỏng theo hướng đóng, nhưng vẫn là hỏng.
           bat_buoc=(
             "Kiểm quy ước TsuMIND + khung"
           )
@@ -90,13 +77,10 @@ jobs:
           echo "Chờ ${#bat_buoc[@]} check bắt buộc."
 
           han=$(( $(date +%s) + 35 * 60 ))
-          # Nếu sau quãng này mà KHÔNG MỘT check nào trong tám cái xuất hiện,
+          # Nếu sau quãng này mà KHÔNG MỘT check bắt buộc nào xuất hiện,
           # đỏ luôn thay vì chờ hết 35 phút. Lý do: check nào định xuất hiện thì
           # đã xuất hiện trong vòng vài giây sau `push`. Ca suy biến có thật -
-          # nhiều commit trong lịch sử `main` (trước lúc áp ruleset) trả
-          # `total_count: 0` - và nếu rơi vào lượt `schedule` hằng ngày thì đó
-          # là một lượt đỏ 45 phút MỖI NGÀY mà không ai ngồi nhìn (nhịp dựng
-          # lại là hằng ngày từ 14/12/2026, đừng đọc con số này thành mỗi tháng).
+          # commit cũ có thể không có lượt CI nào (`total_count: 0`): khi đó đỏ sau 5 phút thay vì treo 35 phút.
           han_xuat_hien=$(( $(date +%s) + 5 * 60 ))
           nhip=20
 
@@ -112,7 +96,7 @@ jobs:
             # hướng hỏng MỞ duy nhất của cả job này - rà độc lập PR #8 đo được.
             #
             # Cổng này chỉ đọc **check run**, không đọc **commit status**. Hiện
-            # cả 8 context đều là check run nên không sao; nếu sau này một
+            # check bắt buộc là check run nên không sao; nếu sau này một
             # context đến từ commit status của một CI bên ngoài thì cổng sẽ
             # không bao giờ thấy nó và chờ tới hết giờ.
             ds=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100&filter=latest" \
