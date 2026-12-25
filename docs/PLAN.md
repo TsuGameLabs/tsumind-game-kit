@@ -85,10 +85,12 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [x] **G0** ADR-0002, ADR-0001 chuyển "ĐÃ THAY", kế hoạch G vào `docs/PLAN.md` của game-kit + 6 repo game; phiếu bộ quy ước LM-128 (25/12/2026).
 - [x] **G1** Gói `goi/tsumind_game_kit` + CI (#24) và app **Lật Mảnh Ghép** (25/12/2026). Còn chung mọi app: khoá ký phát hành (chủ dự án).
 - [ ] **G2** Site `game.tsumind.com` (ADR-0003): bộ dựng `--site` + tài sản `trang/` (PR này); workflow triển khai theo mẫu app-lich
-      `trien-khai-web.yml` (chủ dự án đặt secret ở Environment `production`, rà làn C); Bulk Redirects 301 từ `<id>.tsumind.com` /
+      `trien-khai-web.yml` (chủ dự án đặt secret ở Environment `production`, rà làn C); chuyển hướng 301 (Single Redirect, ADR-0003 sửa 26/12/2026) từ `<id>.tsumind.com` /
       `<id>.tsudev.com`; gỡ `web/` khỏi repo game sau APK đầu tiên; phiếu bộ quy ước LM-129 (tên miền, ngân sách hiệu năng).
 - [x] **G3** Nối Hình - **G4** Chú Chim Vỗ Cánh (Ticker + CustomPainter, không Flame) - **G5** Xin Chào Núi Cấm - **G6** Luyện Gõ Phím: app đã gộp 25/12/2026.
-- [ ] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): workflow ký ở Environment duyệt tay, khoá do chủ dự án tạo.
+      Đã chạy 26/12/2026: `lat-manh-ghep` (`*.tsumind.com` + `*.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/`, kiểm `curl` đạt).
+- [ ] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). Đã phát hành:
+      `lat-manh-ghep` 1.0.0 (26/12/2026), `luyen-go-phim` 1.0.0 (#30). Còn: `noi-hinh-giong-nhau`, `chu-chim-vo-canh`, `xin-chao-nui-cam`.
 - [ ] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
