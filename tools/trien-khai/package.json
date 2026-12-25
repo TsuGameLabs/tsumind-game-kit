@@ -1,0 +1,17 @@
+{
+  "name": "@tsumind/game-kit-trien-khai",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Công cụ triển khai game.tsumind.com lên Cloudflare Pages (chép từ tsumind-org/app-lich tools/trien-khai). Tách riêng để wrangler không nằm trong cây dựng site.",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "trien-khai": "wrangler pages deploy ../../dist/game --project-name=tsumind-game --branch=main"
+  },
+  "devDependencies": {
+    "wrangler": "4.173.1"
+  }
+}

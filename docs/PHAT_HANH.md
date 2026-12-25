@@ -41,7 +41,8 @@ gh secret set CLOUDFLARE_ACCOUNT_ID --env production -R TsuGameLabs/tsumind-game
 gh secret list --env production -R TsuGameLabs/tsumind-game-kit                         # chỉ thấy TÊN + ngày, không thấy giá trị
 ```
 
-Dán xong nhấn Enter một lần. Lỗi hay gặp nhất là dán kèm dấu xuống dòng hoặc khoảng trắng: workflow triển khai có bước kiểm dạng
+Dán xong nhấn Enter một lần. Có đủ 2 secret thì mọi lượt gộp vào `main` đổi danh mục/ảnh/bộ sinh tự triển khai qua
+`.github/workflows/trien-khai-site.yml` (chạy tay: Actions -> Triển khai game.tsumind.com -> Run workflow). Lỗi hay gặp nhất là dán kèm dấu xuống dòng hoặc khoảng trắng: workflow triển khai có bước kiểm dạng
 secret trước khi gọi Cloudflare (mẫu app-lich) và báo đúng lỗi này.
 
 ## 2. Khoá ký APK và phát hành (ký ngoại tuyến)
