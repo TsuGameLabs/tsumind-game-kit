@@ -26,6 +26,10 @@
   `TSUMIND_CF_ENV=~/.config/tsumind/cloudflare-tsumind-game-redirect.env` (Account token: Filter Lists/Mass URL Redirects Edit, Pages
   Read, Zone Read, DNS Read, Single Redirect Edit; 2 zone). Project Pages `tsudev-lat-manh-ghep` GIỮ (gỡ sau 12 tháng, chủ dự án).
   Bước tiếp: gỡ `web/` khỏi repo `tsumind-lat-manh-ghep` (ADR-0003 mục 4.4); chờ thông tin máy cho lỗi "không hỗ trợ" khi tải APK.
+  26/12/2026 (LM): token chuyển hướng hạn 25/01/2027, đã ghi sổ hạn (`so-han.py`). Quyền ruleset là nhóm hạ tầng nhạy: ngoại lệ chủ dự án
+  giao 26/12/2026. Cài `tsu-kv` + `bws` 2.1.0 (`cai-kv.sh`, mã băm khớp ghim); CHỜ chủ dự án `tsu-kv dat-khoa may-agent-ghi` (terminal
+  riêng) để dùng token gốc `cloudflare-tsumind-tao-token` trong kho. Phiếu `tsumind-org/tsumind-infra` LO-0073 (PR infra #39): quy tắc chung
+  `37444c77…` mẫu `https://*` làm `http://<sp>.tsudev.com` 301 về chính nó (14 host); kèm báo 2 quy tắc game-kit (giữ, không ref `tsumind_`).
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
