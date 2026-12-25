@@ -1,24 +1,30 @@
 #!/usr/bin/env node
-// Sinh trang giới thiệu app (web/index.html) cho mọi game có trường "app" trong danh-muc.json (ADR-0002 Phase G2).
-// Trang chỉ HTML + CSS (shared/gioi-thieu.css), không mã chơi, đạt cổng kiem-tra của khung (head TsuMIND, không nội tuyến).
+// Dựng site trang giới thiệu trò chơi https://game.tsumind.com (ADR-0003): danh mục ở "/" + trang mỗi game ở "/<id>/",
+// sinh từ danh-muc.json (game có trường "app"). Chỉ HTML + CSS, không mã chơi, không JS riêng (chân trang TsuMIND dùng chung).
 //
-// node tools/sinh-gioi-thieu.mjs --check            -> báo repo có web/index.html lệch bản sinh, thoát 1 nếu lệch
-// node tools/sinh-gioi-thieu.mjs --apply [--chi id] -> ghi web/index.html (rồi commit ở từng repo)
-// node tools/sinh-gioi-thieu.mjs --in id            -> in HTML ra stdout (xem thử)
+// node tools/sinh-gioi-thieu.mjs --site <thư mục>     -> dựng site (xoá sạch thư mục đích trước)
+// node tools/sinh-gioi-thieu.mjs --lay-anh [--chi id] -> chép ảnh app + logo + og-image từ repo game về trang/<id>/
+// node tools/sinh-gioi-thieu.mjs --check-anh          -> báo trang/<id>/ thiếu hoặc thừa ảnh so với danh-muc.json, thoát 1 nếu lệch
+// node tools/sinh-gioi-thieu.mjs --in id              -> in HTML trang một game ra stdout (xem thử)
 //
-// Ảnh chụp: <repo>/web/anh/<tep> (danh-muc app.anh), sinh từ app bằng `flutter test --update-goldens tool/chup_anh_test.dart`.
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+// Ảnh app: <repo>/app/tool/anh/<tep>.png (sinh bằng `cd app && flutter test --update-goldens tool/chup_anh_test.dart`),
+// --lay-anh thu về WebP 540x1170 bằng Python Pillow (`python3 -I`).
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DM = JSON.parse(readFileSync(join(GOC, 'danh-muc.json'), 'utf8'))
 const THU_MUC_ORG = resolve(GOC, '..')
+const SITE = DM.site
+const TRANG = join(GOC, 'trang')
 
 const thoat = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
 
+// URL gốc trang của một game trên site chung (không có '/' cuối).
 export function mienCua (g) {
-  return `https://${g.nhan_mien}.${g.mien || DM.mien.hien_hanh}`
+  return `https://${SITE.mien}/${g.id}`
 }
 
 export function sinhTrang (g) {
@@ -63,7 +69,7 @@ export function sinhTrang (g) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- TỆP SINH bởi TsuGameLabs/tsumind-game-kit tools/sinh-gioi-thieu.mjs từ danh-muc.json - sửa ở game-kit rồi sinh lại. -->
+  <!-- TỆP SINH bởi TsuGameLabs/tsumind-game-kit tools/sinh-gioi-thieu.mjs từ danh-muc.json (ADR-0003). -->
   <title>${ten} | TsuMIND</title>
   <meta name="description" content="${moTa}" />
   <meta name="theme-color" content="${thoat(a.mau)}" />
@@ -76,21 +82,22 @@ export function sinhTrang (g) {
   <meta property="og:url" content="${url}" />
   <meta property="og:locale" content="vi_VN" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="icon" href="./favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
-  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-  <link rel="manifest" href="./site.webmanifest" />
-  <link rel="stylesheet" href="./shared/tokens.css" />
-  <link rel="stylesheet" href="./shared/tsumind-chan-trang.css" />
-  <link rel="stylesheet" href="./shared/gioi-thieu.css" />
-  <script defer src="./shared/tsumind-chan-trang.js"></script>
+  <link rel="icon" href="../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../favicon-96x96.png" />
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+  <link rel="manifest" href="../site.webmanifest" />
+  <link rel="stylesheet" href="../shared/tokens.css" />
+  <link rel="stylesheet" href="../shared/tsumind-chan-trang.css" />
+  <link rel="stylesheet" href="../shared/gioi-thieu.css" />
+  <script defer src="../shared/tsumind-chan-trang.js"></script>
   <script type="application/ld+json">${ld}</script>
 </head>
 <body data-platform="web">
   <main class="gt">
     <header class="gt-dau">
-      <img class="gt-logo" src="./android-chrome-512x512.png" alt="" width="128" height="128" />
+      <img class="gt-logo" src="./logo.png" alt="" width="128" height="128" />
       <div>
+        <p class="gt-ve"><a href="../">← Mọi trò chơi TsuMIND</a></p>
         <p class="gt-the-loai">${thoat(g.the_loai)} · TsuGameLabs</p>
         <h1>${ten}</h1>
         <p class="gt-mo-ta">${moTa}</p>
@@ -138,34 +145,146 @@ ${tinhNang}
 `
 }
 
+// Trang danh mục "/": một thẻ cho mỗi game có app.
+export function sinhDanhMuc () {
+  const url = `https://${SITE.mien}/`
+  const the = DM.games.filter(g => g.app).map(g => `        <li>
+          <a class="gt-the" href="./${thoat(g.id)}/">
+            <img src="./${thoat(g.id)}/logo.png" alt="" width="96" height="96" />
+            <span class="gt-the-ten">${thoat(g.ten)}</span>
+            <span class="gt-the-loai">${thoat(g.the_loai)}</span>
+            <span class="gt-the-mo-ta">${thoat(g.mo_ta)}</span>
+            <span class="gt-the-nen-tang">${thoat((g.nen_tang || []).map(n => ({ android: 'Android', windows: 'Windows', web: 'Web' })[n] || n).join(' · '))}</span>
+          </a>
+        </li>`).join('\n')
+  const moTa = thoat(SITE.mo_ta)
+  return `<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- TỆP SINH bởi TsuGameLabs/tsumind-game-kit tools/sinh-gioi-thieu.mjs từ danh-muc.json (ADR-0003). -->
+  <title>${thoat(SITE.ten)} | TsuMIND</title>
+  <meta name="description" content="${moTa}" />
+  <meta name="theme-color" content="#1F4E8C" />
+  <link rel="canonical" href="${url}" />
+  <meta property="og:site_name" content="TsuMIND" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="${thoat(SITE.ten)}" />
+  <meta property="og:description" content="${moTa}" />
+  <meta property="og:image" content="${url}og-image.png" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="./favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="./favicon-96x96.png" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="manifest" href="./site.webmanifest" />
+  <link rel="stylesheet" href="./shared/tokens.css" />
+  <link rel="stylesheet" href="./shared/tsumind-chan-trang.css" />
+  <link rel="stylesheet" href="./shared/gioi-thieu.css" />
+  <script defer src="./shared/tsumind-chan-trang.js"></script>
+</head>
+<body data-platform="web">
+  <main class="gt">
+    <header class="gt-dau gt-dau--danh-muc">
+      <div>
+        <p class="gt-the-loai">TsuGameLabs · TsuMIND</p>
+        <h1>${thoat(SITE.ten)}</h1>
+        <p class="gt-mo-ta">${moTa}</p>
+      </div>
+    </header>
+    <section class="gt-danh-muc" aria-label="Danh sách trò chơi">
+      <ul>
+${the}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
+`
+}
+
+const TAI_SAN_GOC = ['favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'android-chrome-192x192.png', 'android-chrome-512x512.png',
+  'android-chrome-maskable-192x192.png', 'android-chrome-maskable-512x512.png']
+
+// Dựng toàn site vào `dich`. Trả về danh sách lỗi (thiếu tài sản).
+export function dungSite (dich) {
+  const loi = []
+  rmSync(dich, { recursive: true, force: true })
+  mkdirSync(join(dich, 'shared'), { recursive: true })
+  for (const t of ['tokens.css', 'tsumind-chan-trang.css', 'tsumind-chan-trang.js', 'gioi-thieu.css', 'tsumind-symbol-64.webp', 'tsumind-symbol-128.webp']) {
+    cpSync(join(GOC, 'khung/web/shared', t), join(dich, 'shared', t))
+  }
+  for (const t of [...TAI_SAN_GOC, 'og-image.png', '_headers', 'site.webmanifest']) {
+    const nguon = join(TRANG, '_chung', t)
+    if (existsSync(nguon)) cpSync(nguon, join(dich, t))
+    else loi.push(`trang/_chung/${t}: thiếu`)
+  }
+  writeFileSync(join(dich, 'index.html'), sinhDanhMuc())
+  for (const g of DM.games.filter(x => x.app)) {
+    const nguon = join(TRANG, g.id)
+    for (const t of ['logo.png', 'og-image.png', ...(g.app.anh || []).map(x => `anh/${x.tep}`)]) {
+      if (!existsSync(join(nguon, t))) loi.push(`trang/${g.id}/${t}: thiếu (node tools/sinh-gioi-thieu.mjs --lay-anh --chi ${g.id})`)
+    }
+    mkdirSync(join(dich, g.id), { recursive: true })
+    if (existsSync(nguon)) cpSync(nguon, join(dich, g.id), { recursive: true })
+    writeFileSync(join(dich, g.id, 'index.html'), sinhTrang(g))
+  }
+  return loi
+}
+
+// Chép ảnh app (PNG -> WebP 540x1170), logo 512 và og-image từ repo game về trang/<id>/.
+function layAnh (g) {
+  const repo = join(THU_MUC_ORG, g.thu_muc)
+  const dich = join(TRANG, g.id)
+  mkdirSync(join(dich, 'anh'), { recursive: true })
+  const nguonAnh = join(repo, 'app/tool/anh')
+  for (const x of g.app.anh || []) {
+    const png = join(nguonAnh, x.tep.replace(/\.webp$/, '.png'))
+    if (!existsSync(png)) { console.log(`${g.id}: thiếu ${png} - chạy chup_anh_test.dart ở app/ của repo đó`); continue }
+    execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((540,1170),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep)])
+  }
+  // Logo hiển thị 128 px: thu về 256 px (đủ cho màn mật độ cao), nhẹ hơn ~5 lần bản 512.
+  const logo = join(repo, 'web/android-chrome-512x512.png')
+  if (existsSync(logo)) execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGBA").resize((256,256),Image.LANCZOS).save(sys.argv[2],optimize=True)', logo, join(dich, 'logo.png')])
+  if (existsSync(join(repo, 'web/og-image.png'))) cpSync(join(repo, 'web/og-image.png'), join(dich, 'og-image.png'))
+  console.log(`${g.id}: đã lấy ảnh về trang/${g.id}/`)
+}
+
 function main () {
   const thamSo = process.argv.slice(2)
-  const iIn = thamSo.indexOf('--in')
-  if (iIn >= 0) {
-    const g = DM.games.find(x => x.id === thamSo[iIn + 1])
+  const lay = (ten) => { const i = thamSo.indexOf(ten); return i >= 0 ? thamSo[i + 1] : null }
+  if (lay('--in')) {
+    const g = DM.games.find(x => x.id === lay('--in'))
     if (!g?.app) { console.error('không có game hoặc thiếu trường app'); process.exit(2) }
     process.stdout.write(sinhTrang(g))
     return
   }
-  const ghi = thamSo.includes('--apply')
-  const iChi = thamSo.indexOf('--chi')
-  const chi = iChi >= 0 ? thamSo[iChi + 1] : null
-  let lech = 0
-  for (const g of DM.games) {
-    if (!g.app || (chi && g.id !== chi)) continue
-    const repo = join(THU_MUC_ORG, g.thu_muc)
-    if (!existsSync(join(repo, 'web'))) { console.log(`bỏ qua ${g.id}: chưa clone ${repo}`); continue }
-    for (const x of g.app.anh || []) {
-      if (!existsSync(join(repo, 'web', 'anh', x.tep))) { console.log(`${g.id}: THIẾU ảnh web/anh/${x.tep}`); lech++ }
-    }
-    const dich = join(repo, 'web', 'index.html')
-    const moi = sinhTrang(g)
-    const cu = existsSync(dich) ? readFileSync(dich, 'utf8') : ''
-    if (cu === moi) continue
-    if (ghi) { writeFileSync(dich, moi); console.log(`${g.id}: đã ghi web/index.html`) } else { console.log(`${g.id}: web/index.html lệch bản sinh`); lech++ }
+  if (lay('--site')) {
+    const loi = dungSite(resolve(lay('--site')))
+    for (const l of loi) console.error('THIẾU ' + l)
+    if (loi.length) process.exit(1)
+    console.log(`sinh-gioi-thieu: đã dựng site ${SITE.mien} vào ${lay('--site')}`)
+    return
   }
-  if (!ghi && lech) process.exit(1)
-  console.log(`sinh-gioi-thieu: ${ghi ? 'xong' : 'khớp'}`)
+  if (thamSo.includes('--lay-anh')) {
+    for (const g of DM.games.filter(x => x.app && (!lay('--chi') || x.id === lay('--chi')))) layAnh(g)
+    return
+  }
+  if (thamSo.includes('--check-anh')) {
+    let lech = 0
+    for (const g of DM.games.filter(x => x.app)) {
+      for (const x of g.app.anh || []) if (!existsSync(join(TRANG, g.id, 'anh', x.tep))) { console.log(`${g.id}: thiếu trang/${g.id}/anh/${x.tep}`); lech++ }
+      const thua = existsSync(join(TRANG, g.id, 'anh')) ? readdirSync(join(TRANG, g.id, 'anh')).filter(t => !(g.app.anh || []).some(x => x.tep === t)) : []
+      for (const t of thua) { console.log(`${g.id}: ảnh thừa trang/${g.id}/anh/${t} (không có trong danh-muc.json)`); lech++ }
+    }
+    if (lech) process.exit(1)
+    console.log('sinh-gioi-thieu: ảnh khớp danh-muc.json')
+    return
+  }
+  console.error('Dùng: --site <thư mục> | --lay-anh [--chi id] | --check-anh | --in id')
+  process.exit(2)
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()

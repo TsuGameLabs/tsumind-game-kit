@@ -6,9 +6,10 @@
 
 ### Thêm
 
-- Trang giới thiệu app (ADR-0002 Phase G2): `tools/sinh-gioi-thieu.mjs` sinh `web/index.html` (chỉ HTML + CSS, đạt luật
-  `kiem-tra`, có JSON-LD `SoftwareApplication`) từ `danh-muc.json`; `khung/web/shared/gioi-thieu.css`; `danh-muc.json` thêm
-  `nen_tang` cho mọi game và `app` cho 5 game có app Android; `tests/gioi-thieu.test.mjs`.
+- Site trò chơi `game.tsumind.com` (ADR-0003): `tools/sinh-gioi-thieu.mjs --site` dựng danh mục `/` + trang `/<id>/` (chỉ HTML + CSS,
+  JSON-LD `SoftwareApplication`) từ `danh-muc.json` (thêm `site`, `nen_tang` cho mọi game, `app` cho 5 game); `--lay-anh` / `--check-anh`
+  cho ảnh app ở `trang/<id>/`; `tools/sinh-tai-san-site.py` sinh tài sản chung (favicon 11 KB, og-image, manifest, `_headers` CSP
+  `default-src 'none'`); `khung/web/shared/gioi-thieu.css`; `khung/tools/kiem-tra.mjs` cho phép không gian tên `schema.org`; 19 test.
 
 ### Thay đổi
 

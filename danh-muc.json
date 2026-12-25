@@ -6,6 +6,12 @@
     "dich": "tsumind.com",
     "bat_dich_khi": "đã bật 01/12/2026 (6/6 game trả 200); game có trường 'mien' riêng giữ miền đó tới khi host mới trả 200"
   },
+  "site": {
+    "mien": "game.tsumind.com",
+    "ten": "Trò chơi TsuMIND",
+    "mo_ta": "Trò chơi Việt của TsuMIND (TsuGameLabs): app Android gọn nhẹ, mượt, chơi không cần mạng, không quảng cáo, không thu thập dữ liệu.",
+    "adr": "docs/adr/0003-mot-ten-mien-game-tsumind-com-va-phat-hanh-apk.md"
+  },
   "khung_tep_bo": [
     "web/shared/tsudev-chan-trang.js",
     "web/shared/tsudev-chan-trang.css",

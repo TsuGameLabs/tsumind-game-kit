@@ -1,0 +1,78 @@
+# ADR-0003: Một tên miền `game.tsumind.com/<id>/` cho mọi trang trò chơi; APK phát hành trên GitHub Releases trước, Google Play sau
+
+- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Ngày**: 25/12/2026
+- **Người quyết định**: chủ dự án TsuMIND (trả lời trực tiếp 4 câu hỏi ở phiên có người trên laptop LM, 25/12/2026; giao agent chọn
+  phương án cho Núi Cấm 3D)
+- **Bổ sung**: [ADR-0002](0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-duyet.md) (giữ nguyên quyết định app Android trước)
+- **Lệch bộ quy ước**: quy tắc tên miền sản phẩm của bộ quy ước (`ECOSYSTEM_IDENTITY.md`: mỗi sản phẩm một tên miền phụ). Đã gửi
+  phiên điều phối bằng phiếu kênh LK-0001 LM-129 (mục 6)
+
+## 1. Bối cảnh
+
+Sau ADR-0002, trang web của mỗi game chỉ còn là trang giới thiệu tĩnh sinh từ `danh-muc.json` (`tools/sinh-gioi-thieu.mjs`). Nhưng
+hạ tầng vẫn như thời còn chơi trên web: 6 tên miền phụ `<id>.tsumind.com`, 6 project Cloudflare Pages `tsudev-<id>`, 6 bản `_headers`,
+6 lượt triển khai. Một trang tĩnh vài chục KB không cần 6 bộ hạ tầng.
+
+## 2. Quyết định
+
+### 2.1. Tên miền
+
+- Mọi trang trò chơi ở **`https://game.tsumind.com/<id>/`**; `https://game.tsumind.com/` là danh mục mọi game. Một project Pages
+  `tsumind-game`, dựng **từ game-kit** (nơi đã có `danh-muc.json`, bộ sinh, CSS, ảnh): `node tools/sinh-gioi-thieu.mjs --site <thư mục>`.
+- Repo game không còn `web/` để triển khai: chỉ còn `app/` (mã app) và ảnh chụp app. Ảnh + logo + `og-image` của mỗi game nằm ở
+  `trang/<id>/` trong game-kit (chép một chiều bằng `--lay-anh`, nguồn là `app/tool/chup_anh_test.dart` của repo game).
+- Tên miền phụ cũ `<id>.tsumind.com` và `<id>.tsudev.com` chuyển hướng **301 vĩnh viễn** sang `game.tsumind.com/<id>/` (giữ đường
+  dẫn con) bằng Cloudflare Bulk Redirects, giữ tối thiểu 12 tháng. Project Pages cũ chỉ gỡ sau khi chuyển hướng đã chạy và kiểm
+  bằng `curl -I` (việc của chủ dự án, ADR-0032: không xoá tài nguyên khi chưa có lối lui).
+- **Ngoại lệ Núi Cấm 3D**: nếu bản 3D còn chạy trên web (mục 2.3), nó giữ tên miền riêng (Vite base, route Workers và studio quản trị
+  không đặt được dưới đường dẫn con); trang giới thiệu của nó vẫn ở `game.tsumind.com/nuicam3d/`.
+
+Phương án đã loại: `tsumind.com/game/<id>/` (gắn vào repo trang chủ của phiên khác, phụ thuộc chéo); giữ tên miền phụ riêng (6 bộ hạ
+tầng cho 6 trang tĩnh).
+
+### 2.2. Bỏ hẳn chơi trên trình duyệt (khẳng định ADR-0002)
+
+5 game hạng C không có bản chơi web nào, kể cả demo: một mã nguồn Flutter duy nhất. Flutter web bị loại vì nặng (2-5 MB engine) và
+khởi động chậm trên máy yếu - đúng thứ ADR-0002 muốn bỏ.
+
+### 2.3. Núi Cấm 3D: chỉ Android, đo trước rồi chọn (agent chọn theo uỷ quyền)
+
+- **Bỏ khỏi phạm vi**: Windows, macOS, Linux, Steam, App Store, Microsoft Store. Đóng băng `native/` (Tauri) - giữ trong lịch sử git,
+  không phát triển tiếp. Studio quản trị giữ là web (công cụ, không phải trò chơi).
+- **Không viết lại bằng Godot ngay**: repo có 626 commit, đường dựng địa hình thật (DEM, OpenStreetMap, ảnh vệ tinh), studio và
+  backend Workers; viết lại là rủi ro lớn khi chưa có số đo nào về bản hiện tại trên Android.
+- **Bước 1 - đo** bản build hiện tại trên Android tầm trung (Chrome, máy thật): khung hình p95, khung > 50 ms, khởi động tới cảnh
+  đầu, bộ nhớ. **Đạt** (≥ 30 khung hình/giây ổn định, khởi động ≤ 5 giây, bộ nhớ ≤ 600 MB) ⇒ đóng gói APK bằng TWA (Bubblewrap) qua
+  CI, dùng lại toàn bộ mã. **Không đạt** ⇒ **bước 2**: làm thử Godot 4 có hạn (2 tuần: địa hình + camera + một điểm tham quan, đo cùng
+  tiêu chí); chỉ khi bản thử đạt mới quyết định viết lại.
+- Repo có phiên riêng: game-kit chỉ gửi phiếu (`logs/handover/` của repo đó), không sửa mã hộ.
+
+### 2.4. Phát hành APK
+
+- **Giai đoạn A1**: APK ký khoá phát hành, đăng trên Release của repo công khai `TsuGameLabs/tsumind-<id>-releases` (tách ABI, kèm
+  SHA-256). Khoá ký chỉ chủ dự án nắm, ở Environment duyệt tay (ADR-0022 bộ quy ước). Trang giới thiệu đổi `app.trang_thai` sang
+  `da-phat-hanh` + `apk_url`.
+- **Giai đoạn A2**: Google Play khi qua cổng: có người chơi thật, 2 tuần không lỗi nghiêm trọng, chính sách quyền riêng tư ở
+  `game.tsumind.com/<id>/` (đã có mục Quyền riêng tư), AAB ký.
+- **Giai đoạn B** (nền tảng khác): chỉ khi có nhu cầu đo được, mỗi nền tảng một ADR.
+
+## 3. Hệ quả
+
+- (+) 1 project Pages, 1 CSP, 1 luồng triển khai CI, 1 bản ghi DNS thay cho 6; trang danh mục chung; đổi mẫu một lần cho mọi game.
+- (+) Repo game nhẹ hẳn (không còn `web/`, khung web, `tools/` web, cổng `kiem-tra` web).
+- (-) Liên kết cũ phụ thuộc chuyển hướng 301 trong 12 tháng; tên miền phụ cũ phải giữ trong DNS tới khi gỡ.
+- (-) Ảnh app phải chép về game-kit sau mỗi lần đổi giao diện (`--lay-anh`), có thể lệch nếu quên - `--check` báo lệch.
+
+## 4. Thực hiện (Phase G2, thay kế hoạch G2 cũ "trang ở từng repo")
+
+1. Bộ sinh `--site`: danh mục + trang từng game, tài sản dùng chung một lần, `canonical` `https://game.tsumind.com/<id>/`. (PR này)
+2. Đóng các PR "trang giới thiệu ở từng repo" (#18 của 4 repo): thay bằng site tập trung.
+3. Workflow triển khai `game.tsumind.com` theo mẫu `tsumind-org/app-lich` `trien-khai-web.yml` (Environment `production` chỉ nhánh
+   `main`, secret riêng của repo, kiểm dạng secret, tự tạo project, gắn tên miền) - Phase sau, cần chủ dự án đặt secret, qua rà làn C.
+4. Chuyển hướng 301 (Bulk Redirects) rồi gỡ `web/` khỏi repo game - sau khi có APK đầu tiên (không để người dùng mất chỗ chơi).
+5. Phiếu Núi Cấm 3D (mục 2.3) và phiếu bộ quy ước LM-129.
+
+## 5. Lựa chọn còn mở
+
+- Tên project Pages cuối cùng (`tsumind-game`) và việc có đặt `game.tsumind.com` dưới Cloudflare Access trước khi công bố hay không.
