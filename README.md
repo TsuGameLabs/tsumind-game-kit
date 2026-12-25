@@ -109,6 +109,27 @@ vl.batDau()
 | `hang` | Hạng sản phẩm (`AUTH_AND_ACCOUNT.md` mục 1) |
 | `ghi_chu` | Ghi chú riêng (tuỳ chọn) |
 
+### Site trò chơi `game.tsumind.com` (ADR-0003)
+
+Mọi trang trò chơi ở **`https://game.tsumind.com/<id>/`**, danh mục ở `/`; một project Pages, dựng **từ repo này**:
+
+```bash
+python3 -I tools/sinh-tai-san-site.py                     # tài sản chung trang/_chung/ (favicon, og-image, _headers, manifest)
+node tools/sinh-gioi-thieu.mjs --lay-anh [--chi <id>]     # ảnh app (app/tool/anh/*.png của repo game) -> trang/<id>/anh/*.webp
+node tools/sinh-gioi-thieu.mjs --check-anh                # ảnh khớp danh-muc.json
+node tools/sinh-gioi-thieu.mjs --site dist/game           # dựng site (chỉ HTML + CSS + ảnh)
+```
+
+| Trường `danh-muc.json` | Ý nghĩa |
+| --- | --- |
+| `site` | `mien` (`game.tsumind.com`), `ten`, `mo_ta` của trang danh mục |
+| `nen_tang` | nơi phát hành: `android`, `windows`, `web` |
+| `app.trang_thai` | `sap-ra-mat` (hiện "Bản Android sắp ra mắt") hoặc `da-phat-hanh` (cần `apk_url` và/hoặc `play_url`) |
+| `app.android_id`, `phien_ban`, `android_toi_thieu`, `dung_luong`, `mau` | thông tin app, màu nhận diện (trùng `mauNhan` trong `main.dart`) |
+| `app.anh[]` | `{tep, mo_ta}` - ảnh ở `trang/<id>/anh/` |
+| `app.tinh_nang[]` | `[tiêu đề, mô tả]` |
+| `app.windows_url` | link bản cài Windows (nếu có) |
+
 ## Triển khai (Cloudflare Pages)
 
 Game công khai, không Access, không Web Analytics / script bên thứ ba. Mỗi game một Pages project `trien_khai.project`

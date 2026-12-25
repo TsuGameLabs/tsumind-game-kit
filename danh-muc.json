@@ -1,10 +1,16 @@
 {
-  "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/TsuGameLabs/, trùng tên repo (ADR-0049). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'.",
+  "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/TsuGameLabs/, trùng tên repo (ADR-0049). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'. 'nen_tang' = nơi phát hành (android/windows/web); 'app' = trang giới thiệu app (tools/sinh-gioi-thieu.mjs, ADR-0002 G2): trang_thai 'sap-ra-mat' | 'da-phat-hanh' (kèm play_url/apk_url).",
   "org": "TsuGameLabs",
   "mien": {
     "hien_hanh": "tsumind.com",
     "dich": "tsumind.com",
     "bat_dich_khi": "đã bật 01/12/2026 (6/6 game trả 200); game có trường 'mien' riêng giữ miền đó tới khi host mới trả 200"
+  },
+  "site": {
+    "mien": "game.tsumind.com",
+    "ten": "Trò chơi TsuMIND",
+    "mo_ta": "Trò chơi Việt của TsuMIND (TsuGameLabs): app Android gọn nhẹ, mượt, chơi không cần mạng, không quảng cáo, không thu thập dữ liệu.",
+    "adr": "docs/adr/0003-mot-ten-mien-game-tsumind-com-va-phat-hanh-apk.md"
   },
   "khung_tep_bo": [
     "web/shared/tsudev-chan-trang.js",
@@ -29,7 +35,50 @@
         "project": "tsudev-xin-chao-nui-cam",
         "ngay": "12/11/2026"
       },
-      "hang": "C"
+      "hang": "C",
+      "nen_tang": [
+        "android"
+      ],
+      "app": {
+        "android_id": "com.tsumind.xinchaonuicam",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.0.0",
+        "android_toi_thieu": "7.0",
+        "dung_luong": "8 MB",
+        "mau": "#0B6E6E",
+        "anh": [
+          {
+            "tep": "1-man-chinh.webp",
+            "mo_ta": "Màn mở đầu"
+          },
+          {
+            "tep": "2-dang-ghep.webp",
+            "mo_ta": "Thả và ghép ô cùng loại"
+          },
+          {
+            "tep": "3-bo-suu-tap.webp",
+            "mo_ta": "Bộ sưu tập biểu tượng Núi Cấm"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "Dễ chơi cho cả nhà",
+            "Chạm cột để thả; hai ô giống nhau nằm sát nhau sẽ ghép thành biểu tượng cao hơn."
+          ],
+          [
+            "Bảy biểu tượng Núi Cấm",
+            "Từ Lúa Núi Cấm, Rượu Cà Na tới Chùa Phật Lớn và Tượng Di Lặc."
+          ],
+          [
+            "Bộ sưu tập khám phá",
+            "Mỗi biểu tượng mới được mở trong bộ sưu tập, lưu lại trên máy."
+          ],
+          [
+            "Giữ và Hoàn tác",
+            "Ô Giữ để đổi ô sắp thả, ba lần Hoàn tác mỗi ván khi lỡ tay."
+          ]
+        ]
+      }
     },
     {
       "id": "chu-chim-vo-canh",
@@ -46,7 +95,54 @@
         "project": "tsudev-chu-chim-vo-canh",
         "ngay": "12/11/2026"
       },
-      "hang": "C"
+      "hang": "C",
+      "nen_tang": [
+        "android"
+      ],
+      "app": {
+        "android_id": "com.tsumind.chuchimvocanh",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.0.0",
+        "android_toi_thieu": "7.0",
+        "dung_luong": "8 MB",
+        "mau": "#2E6E8E",
+        "anh": [
+          {
+            "tep": "1-man-chinh.webp",
+            "mo_ta": "Màn mở đầu"
+          },
+          {
+            "tep": "2-dang-bay.webp",
+            "mo_ta": "Bay qua vách đá Núi Cấm - ban ngày"
+          },
+          {
+            "tep": "3-hoang-hon.webp",
+            "mo_ta": "Cảnh sắc hoàng hôn"
+          },
+          {
+            "tep": "4-ban-dem.webp",
+            "mo_ta": "Cảnh sắc ban đêm"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "Sáu chặng Núi Cấm",
+            "Chân núi, Hồ Thủy Liêm, Rừng thốt nốt, Vách đá, Mây mù, Vồ Bồ Hong - càng xa càng nhanh."
+          ],
+          [
+            "Cảnh vẽ thủ tục",
+            "Dãy Thất Sơn, tượng Phật trên đỉnh, hàng thốt nốt, ruộng lúa - nhiều lớp cuộn thị sai."
+          ],
+          [
+            "Mượt ở mọi màn hình",
+            "Vật lý bước cố định: 60, 90 hay 120 Hz đều cùng một cảm giác bay."
+          ],
+          [
+            "Ba cảnh sắc",
+            "Ban ngày, hoàng hôn, ban đêm - hoặc tự đổi theo giờ trong ngày."
+          ]
+        ]
+      }
     },
     {
       "id": "lat-manh-ghep",
@@ -63,7 +159,50 @@
         "project": "tsudev-lat-manh-ghep",
         "ngay": "12/11/2026"
       },
-      "hang": "C"
+      "hang": "C",
+      "nen_tang": [
+        "android"
+      ],
+      "app": {
+        "android_id": "com.tsumind.latmanhghep",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.0.0",
+        "android_toi_thieu": "7.0",
+        "dung_luong": "8 MB",
+        "mau": "#1F4E8C",
+        "anh": [
+          {
+            "tep": "1-man-chinh.webp",
+            "mo_ta": "Màn mở đầu"
+          },
+          {
+            "tep": "2-dang-choi.webp",
+            "mo_ta": "Lật thẻ tìm cặp - chủ đề Con số"
+          },
+          {
+            "tep": "3-chon-cap.webp",
+            "mo_ta": "Bảy cấp, mở dần theo sao"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "7 cấp, 4 chủ đề",
+            "Từ 3x2 tới 6x6; động vật, trái cây, con số, hình khối - vẽ sắc nét ở mọi màn hình."
+          ],
+          [
+            "Thẻ lật 3D mượt",
+            "Hiệu ứng lật, lắc khi sai, chuỗi đúng liên tiếp được thưởng điểm."
+          ],
+          [
+            "Sao và kỷ lục",
+            "Càng ít lượt càng nhiều sao; 10 lượt tốt nhất mỗi cấp lưu ngay trên máy."
+          ],
+          [
+            "Chơi lúc nào cũng được",
+            "Tự tạm dừng khi rời app, không cần mạng, có chế độ Tối và giảm chuyển động."
+          ]
+        ]
+      }
     },
     {
       "id": "noi-hinh-giong-nhau",
@@ -80,7 +219,50 @@
         "project": "tsudev-noi-hinh-giong-nhau",
         "ngay": "12/11/2026"
       },
-      "hang": "C"
+      "hang": "C",
+      "nen_tang": [
+        "android"
+      ],
+      "app": {
+        "android_id": "com.tsumind.noihinhgiongnhau",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.0.0",
+        "android_toi_thieu": "7.0",
+        "dung_luong": "8 MB",
+        "mau": "#064A81",
+        "anh": [
+          {
+            "tep": "1-man-chinh.webp",
+            "mo_ta": "Màn mở đầu"
+          },
+          {
+            "tep": "2-dang-noi.webp",
+            "mo_ta": "Nối cặp - đường gấp khúc tối đa hai lần rẽ"
+          },
+          {
+            "tep": "3-chon-cap.webp",
+            "mo_ta": "Tám cấp, lưới lớn dần"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "Luật nối cổ điển",
+            "Hai hình giống nhau nối được bằng đường tối đa hai lần rẽ, đi vòng cả mép bàn."
+          ],
+          [
+            "8 cấp, dồn ô đổi dần",
+            "Giữ nguyên, rơi xuống, dồn trái, dồn phải - mỗi cấp một thử thách mới."
+          ],
+          [
+            "Chuỗi nhân điểm",
+            "Nối liên tiếp trong 4 giây để nhân điểm; dọn sạch bàn sớm để được 3 sao."
+          ],
+          [
+            "Gợi ý và Trộn",
+            "Ba gợi ý, hai lần trộn mỗi ván; bàn bế tắc sẽ tự xáo lại."
+          ]
+        ]
+      }
     },
     {
       "id": "luyen-go-phim",
@@ -97,7 +279,52 @@
         "project": "tsudev-luyen-go-phim",
         "ngay": "12/11/2026"
       },
-      "hang": "C"
+      "hang": "C",
+      "nen_tang": [
+        "android",
+        "windows"
+      ],
+      "app": {
+        "android_id": "com.tsumind.luyengophim",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.0.0",
+        "android_toi_thieu": "7.0",
+        "dung_luong": "8 MB",
+        "mau": "#1B4F8F",
+        "anh": [
+          {
+            "tep": "1-man-chinh.webp",
+            "mo_ta": "Màn mở đầu"
+          },
+          {
+            "tep": "2-dang-go.webp",
+            "mo_ta": "Gõ theo văn bản, tô đúng sai từng ký tự"
+          },
+          {
+            "tep": "3-tien-bo.webp",
+            "mo_ta": "Theo dõi tiến bộ qua từng phiên"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "Bàn phím ảo hay bàn phím rời",
+            "Chấm theo từ đã gõ xong nên bộ gõ Telex/VNI sửa dấu không bị tính lỗi oan."
+          ],
+          [
+            "Từ, câu, đoạn văn, code, sách",
+            "Bốn mức độ, 30 giây tới 2 phút; tuỳ chọn bắt buộc gõ đúng dấu tiếng Việt."
+          ],
+          [
+            "WPM, chính xác, ổn định",
+            "Tốc độ tính theo ký tự đúng, kèm độ chính xác và độ đều tay sau mỗi phiên."
+          ],
+          [
+            "Tiến bộ của bạn",
+            "Biểu đồ 50 phiên gần nhất và kỷ lục từng bài, lưu ngay trên máy."
+          ]
+        ],
+        "windows_url": "https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/latest"
+      }
     },
     {
       "id": "nuicam3d",
@@ -115,7 +342,10 @@
         "project": "tsudev-nuicam3d",
         "ngay": "12/11/2026"
       },
-      "hang": "A"
+      "hang": "A",
+      "nen_tang": [
+        "web"
+      ]
     }
   ]
 }

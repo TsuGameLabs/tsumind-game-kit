@@ -9,7 +9,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
-- [ ] **Phase G (ADR-0002, chủ dự án 25/12/2026)**: bỏ chơi trên trình duyệt, game thành app Android (Flutter 3.50.3) - xem `docs/PLAN.md` Phase G.
+- [ ] **Phase G (ADR-0002 + ADR-0003, chủ dự án 25/12/2026)**: app Android 5 game ĐÃ GỘP; còn G2 site `game.tsumind.com` (PR trang-gioi-thieu-app),
+  A1 APK ký thật (khoá do chủ dự án), G7 phiếu Núi Cấm 3D. Xem `docs/PLAN.md` Phase G.
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng

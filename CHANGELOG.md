@@ -4,6 +4,13 @@
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- Site trò chơi `game.tsumind.com` (ADR-0003): `tools/sinh-gioi-thieu.mjs --site` dựng danh mục `/` + trang `/<id>/` (chỉ HTML + CSS,
+  JSON-LD `SoftwareApplication`) từ `danh-muc.json` (thêm `site`, `nen_tang` cho mọi game, `app` cho 5 game); `--lay-anh` / `--check-anh`
+  cho ảnh app ở `trang/<id>/`; `tools/sinh-tai-san-site.py` sinh tài sản chung (favicon 11 KB, og-image, manifest, `_headers` CSP
+  `default-src 'none'`); `khung/web/shared/gioi-thieu.css`; `khung/tools/kiem-tra.mjs` cho phép không gian tên `schema.org`; 19 test.
+
 ### Thay đổi
 
 - Gói Flutter `goi/tsumind_game_kit` 0.1.0 (ADR-0002, Phase G1): chủ đề TsuMIND Sáng/Tối, kho lưu có phiên bản + di trú,
