@@ -6,6 +6,13 @@
 
 ### Thêm
 
+- Triển khai `game.tsumind.com` qua CI (ADR-0003): `.github/workflows/trien-khai-site.yml` chép từ `tsumind-org/app-lich`
+  `trien-khai-web.yml` (đã qua hai lượt rà độc lập): chờ CI xanh trên đúng commit, Environment `production` chỉ nhánh `main`, kiểm
+  dạng secret trước khi gọi Cloudflare, test + dựng site bằng bộ sinh, wrangler ghim chính xác ở gói riêng `tools/trien-khai`, tự tạo
+  project Pages `tsumind-game`, gắn tên miền + bản ghi DNS. `.nvmrc` 26.15.0.
+
+### Thêm
+
 - Phát hành APK ký ngoại tuyến (ADR-0003 mục 2.4): `tools/tao-khoa-ky-apk.sh` (khoá PKCS12 RSA 4096 mỗi game, mật khẩu ngẫu nhiên
   trong tệp 600, không ghi đè), `tools/ky-phat-hanh-apk.sh` (APK của đúng commit `main` -> ký lại v2/v3 -> kiểm vân tay -> SHA256SUMS ->
   Release ở repo `-releases`; `--thu`, `--nhap`); `docs/PHAT_HANH.md` (tạo token Cloudflare + đặt secret, tạo khoá, phát hành).

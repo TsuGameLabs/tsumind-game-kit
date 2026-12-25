@@ -1,0 +1,873 @@
+name: Triển khai game.tsumind.com
+
+# Triển khai site trò chơi `https://game.tsumind.com` (ADR-0003) lên Cloudflare Pages.
+#
+# CHÉP TỪ `tsumind-org/app-lich` `.github/workflows/trien-khai-web.yml` (25/12/2026) - bản đó đã qua hai lượt rà độc lập và
+# sửa nhiều lỗi thật; các chú thích "rà độc lập PR #..." bên dưới là của repo đó, giữ lại vì lý do vẫn đúng ở đây.
+# Chỉ đổi: trigger, danh sách check phải chờ, bước dựng (bộ sinh site của repo này thay Rust/Astro), tên project, tên miền.
+#
+# Kích hoạt:
+# - `push` vào `main` khi đổi thứ đi vào site: đường chuẩn ADR-0003 bộ quy ước mục 4.1 (production deploy chạy trong CI).
+# - `workflow_dispatch`: chạy tay khi cần, và là đường thoát lúc Actions có sự cố (`GIT_WORKFLOW.md` mục 4.6).
+# Không có `schedule`: site chỉ đổi khi danh mục, ảnh hoặc bộ sinh đổi.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'danh-muc.json'
+      - 'trang/**'
+      - 'tools/sinh-gioi-thieu.mjs'
+      - 'khung/web/shared/**'
+      - 'tools/trien-khai/**'
+      - '.github/workflows/trien-khai-site.yml'
+      - '.nvmrc'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+# Hai lượt deploy chồng nhau thì lượt sau thắng, nhưng không huỷ lượt đang chạy
+# dở: huỷ giữa chừng có thể để lại bản triển khai nửa vời.
+concurrency:
+  group: trien-khai-site
+  cancel-in-progress: false
+
+jobs:
+  # ==========================================================================
+  # CỔNG 1: không triển khai mã chưa qua CI.
+  #
+  # Ở repo này job này là cổng THẬT, không phải lớp phòng xa: org TsuGameLabs ở gói GitHub Free, repo riêng tư nên KHÔNG có ruleset
+  # hay branch protection (API trả 403 "Upgrade to GitHub Pro", đo 25/12/2026). Hai ngã vào workflow:
+  #
+  # - `push` vào `main`: CI và lượt deploy khởi động CÙNG LÚC, nên không chờ thì deploy gần như luôn về đích trước CI; và không có
+  #   ruleset nào bảo đảm cây mã vào `main` đã qua CI.
+  # - `workflow_dispatch` chạy tay, không có lúc gộp nào cả.
+  #
+  # (Bản gốc ở app-lich còn ngã `schedule` và dựa thêm ruleset `protect-default-branch`; repo này không có cả hai.)
+  # ==========================================================================
+  cho-ci:
+    name: Chờ CI xanh trên đúng commit sắp triển khai
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    if: github.ref == 'refs/heads/main'
+
+    # Chỉ đọc check-run. Job này KHÔNG chạm secret nào và KHÔNG khai
+    # `environment`, nên nó chạy trước khi có bất kỳ bí mật nào trong môi trường.
+    permissions:
+      contents: read
+      checks: read
+
+    steps:
+      - name: Chờ và đối chiếu check bắt buộc
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -o pipefail
+
+          # Tên này `MUST` khớp NGUYÊN VĂN `jobs.quy-uoc.name` trong `.github/workflows/standards.yml` - workflow duy nhất chạy trên
+          # MỌI push vào `main` (không lọc paths). `goi-flutter.yml` chỉ chạy khi đổi gói nên KHÔNG đưa vào: đưa vào là cổng đỏ sau
+          # 5 phút ở mọi lượt không đổi gói. Sai một ký tự là cổng chờ mãi rồi đỏ: hỏng theo hướng đóng, nhưng vẫn là hỏng.
+          bat_buoc=(
+            "Kiểm quy ước TsuMIND + khung"
+          )
+
+          echo "Commit sắp triển khai: $SHA"
+          echo "Chờ ${#bat_buoc[@]} check bắt buộc."
+
+          han=$(( $(date +%s) + 35 * 60 ))
+          # Nếu sau quãng này mà KHÔNG MỘT check bắt buộc nào xuất hiện,
+          # đỏ luôn thay vì chờ hết 35 phút. Lý do: check nào định xuất hiện thì
+          # đã xuất hiện trong vòng vài giây sau `push`. Ca suy biến có thật -
+          # commit cũ có thể không có lượt CI nào (`total_count: 0`): khi đó đỏ sau 5 phút thay vì treo 35 phút.
+          han_xuat_hien=$(( $(date +%s) + 5 * 60 ))
+          nhip=20
+
+          while :; do
+            rc=0
+            # `filter=latest` khai TƯỜNG MINH, đừng bỏ đi cho gọn. Đó đang là
+            # giá trị mặc định của endpoint, nhưng tài liệu REST KHÔNG hứa thứ
+            # tự của mảng trả về. Nếu mặc định đổi, hoặc ai đó sửa thành
+            # `filter=all` cho "đầy đủ", thì thứ tự mảng thành thứ gánh kết
+            # luận: với `filter=all` mà API trả mới-trước-cũ-sau, ca "xanh rồi
+            # chạy lại thành đỏ" cho mảng [đỏ(mới), xanh(cũ)], `tail -1` nhặt
+            # bản XANH CŨ, và cổng ĐẠT trong khi lượt mới nhất đang đỏ. Đó là
+            # hướng hỏng MỞ duy nhất của cả job này - rà độc lập PR #8 đo được.
+            #
+            # Cổng này chỉ đọc **check run**, không đọc **commit status**. Hiện
+            # check bắt buộc là check run nên không sao; nếu sau này một
+            # context đến từ commit status của một CI bên ngoài thì cổng sẽ
+            # không bao giờ thấy nó và chờ tới hết giờ.
+            ds=$(gh api "repos/${GITHUB_REPOSITORY}/commits/${SHA}/check-runs?per_page=100&filter=latest" \
+                   --jq '.check_runs | map(.name + "\t" + .status + "\t" + (.conclusion // "")) | join("\n")') || rc=$?
+
+            if [ "$rc" -ne 0 ]; then
+              # `MUST NOT` coi lỗi API là "chưa có check nào" rồi đi tiếp như thể
+              # đã xanh. Chỉ chờ lại; hết giờ thì đỏ.
+              echo "LƯU Ý: không đọc được bảng check-run (gh thoát $rc), thử lại sau ${nhip}s." >&2
+              if [ "$(date +%s)" -ge "$han" ]; then
+                echo "ĐỎ: hết giờ mà vẫn không đọc được bảng check-run." >&2
+                exit 1
+              fi
+              sleep "$nhip"
+              continue
+            fi
+
+            thieu=()
+            dang_chay=()
+            da_do=()
+
+            for ten in "${bat_buoc[@]}"; do
+              # Lấy dòng MỚI NHẤT theo tên, giống hệt cách ruleset xét: một check
+              # đỏ đã chạy lại xanh `MUST NOT` bị tính là đỏ.
+              dong=$(printf '%s\n' "$ds" | awk -F'\t' -v t="$ten" 'NF >= 2 && $1 == t' | tail -1)
+
+              if [ -z "$dong" ]; then
+                thieu+=("$ten")
+                continue
+              fi
+
+              trang_thai=$(printf '%s' "$dong" | cut -f2)
+              ket_luan=$(printf '%s' "$dong" | cut -f3)
+
+              if [ "$trang_thai" != "completed" ]; then
+                dang_chay+=("$ten")
+              elif [ "$ket_luan" != "success" ] && [ "$ket_luan" != "neutral" ] && [ "$ket_luan" != "skipped" ]; then
+                da_do+=("$ten ($ket_luan)")
+              fi
+            done
+
+            if [ "${#da_do[@]}" -gt 0 ]; then
+              echo "ĐỎ: CI không xanh trên commit này, KHÔNG triển khai." >&2
+              printf '    đỏ: %s\n' "${da_do[@]}" >&2
+              exit 1
+            fi
+
+            if [ "${#thieu[@]}" -eq 0 ] && [ "${#dang_chay[@]}" -eq 0 ]; then
+              echo "ĐẠT: cả ${#bat_buoc[@]} check bắt buộc đều xanh trên $SHA."
+              exit 0
+            fi
+
+            if [ "${#thieu[@]}" -eq "${#bat_buoc[@]}" ] && [ "$(date +%s)" -ge "$han_xuat_hien" ]; then
+              echo "ĐỎ: không một check bắt buộc nào xuất hiện trên $SHA sau 5 phút." >&2
+              echo "    Commit này gần như chắc chắn KHÔNG có lượt CI nào (ví dụ commit" >&2
+              echo "    có trước lúc áp ruleset). MUST NOT triển khai mã chưa qua CI." >&2
+              echo "    Sửa: chạy tay workflow CI trên đúng commit này, hoặc gộp một PR mới." >&2
+              exit 1
+            fi
+
+            if [ "$(date +%s)" -ge "$han" ]; then
+              echo "ĐỎ: hết giờ chờ CI." >&2
+              if [ "${#thieu[@]}" -gt 0 ]; then
+                printf '    chưa thấy: %s\n' "${thieu[@]}" >&2
+              fi
+              if [ "${#dang_chay[@]}" -gt 0 ]; then
+                printf '    đang chạy: %s\n' "${dang_chay[@]}" >&2
+              fi
+              exit 1
+            fi
+
+            echo "  còn ${#thieu[@]} chưa thấy, ${#dang_chay[@]} đang chạy; chờ ${nhip}s."
+            sleep "$nhip"
+          done
+
+  trien-khai:
+    name: Dựng và triển khai game.tsumind.com
+    needs: cho-ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    # Chốt nhánh. `workflow_dispatch` chạy được từ nhánh bất kỳ bởi người có
+    # quyền write; không có dòng này thì một lượt chạy tay từ nhánh tuỳ ý sẽ đọc
+    # được hai secret của Environment `production` và đẩy nội dung nhánh đó lên
+    # `game.tsumind.com`.
+    #
+    # ĐỌC KỸ THỨ TỰ MẠNH YẾU, đừng hiểu ngược: dòng `if` này là lớp **phòng xa**,
+    # KHÔNG phải lớp chặn chính. `workflow_dispatch` thi hành bản workflow của
+    # chính nhánh được chọn, nên người chỉ có quyền `write` đẩy một nhánh thường
+    # đã xoá dòng này (nhánh thường không được bảo vệ, không cần PR, không cần ai
+    # duyệt) rồi bấm chạy tay từ nhánh đó - dòng `if` biến mất cùng lúc.
+    #
+    # Lớp chặn THẬT nằm phía máy chủ: `deployment_branch_policy` của Environment
+    # `production` đặt `custom_branch_policies: true` với DUY NHẤT nhánh `main`
+    # (siết từ `protected_branches: true` ngày 18/12/2026, ADR-0034 mục 3.2 điểm 2:
+    # một ruleset sau này bảo vệ thêm nhánh khác, ví dụ `claude/*`, sẽ không mở
+    # được secret cho nhánh đó). GitHub không cấp secret cho lượt chạy từ nhánh
+    # khác `main`, bất kể workflow viết gì. Kiểm: `gh api
+    # repos/TsuGameLabs/tsumind-game-kit/environments/production/deployment-branch-policies`
+    # chỉ trả `main` (type `branch`).
+    # `MUST NOT` nới ô đó trên web; mất nó là mất lớp chặn duy nhất có hiệu lực.
+    if: github.ref == 'refs/heads/main'
+
+    # Secret nằm ở Environment `production` của CHÍNH repo này, không phải org
+    # secret dùng chung (ADR-0003 mục 4.1).
+    environment:
+      name: production
+      url: https://game.tsumind.com
+
+    steps:
+      # ĐẶT ĐẦU TIÊN CÓ CHỦ ĐÍCH. Lượt deploy đầu tiên (13/12/2026) đỏ với
+      # `Invalid format for Authorization header [code: 6111]` - lỗi nói GIÁ TRỊ
+      # token có ký tự lạ (thường là xuống dòng hoặc khoảng trắng dính theo lúc
+      # dán), không phải sai quyền. Thông báo đó đến từ máy chủ Cloudflare sau
+      # khi đã dựng xong cả trang, nên tốn một lượt chạy đầy đủ mới biết.
+      #
+      # Bước này chỉ cần `printf`, `wc`, `tr`, `grep`: không checkout, không
+      # Node, không Rust. Đặt nó sau bản dựng thì nó vẫn báo đúng nhưng người
+      # dán sai secret đã phải trả giá trọn bộ `npm ci` + dựng WebAssembly +
+      # `astro build` rồi mới được báo - mất hẳn lý do tồn tại của bước. Rà độc
+      # lập của PR #7 đo được điều đó (bước thứ 7 trên 9) nên nó dời lên đây.
+      #
+      # `MUST NOT` in giá trị secret ra log: chỉ đo độ dài và dò ký tự trắng.
+      # Giá trị chỉ đi qua builtin `printf` rồi qua ỐNG, không bao giờ vào argv
+      # của tiến trình nào, nên không lọt vào `/proc/*/cmdline` hay `ps`.
+      - name: Kiểm dạng secret trước khi gọi Cloudflare
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          loi=0
+
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "ĐỎ: CLOUDFLARE_API_TOKEN rỗng hoặc chưa đặt trong Environment production." >&2
+            loi=1
+          else
+            # So độ dài TRƯỚC và SAU khi xoá mọi ký tự trắng. `grep` không bắt
+            # được xuống dòng cuối chuỗi vì nó coi đó là dấu kết thúc dòng, mà
+            # xuống dòng dính theo lúc dán lại đúng là nguyên nhân hay gặp nhất
+            # (đo bằng thử âm 13/12/2026).
+            dai=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | wc -c)
+            dai_sach=$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]' | wc -c)
+            if [ "$dai" -ne "$dai_sach" ]; then
+              echo "ĐỎ: CLOUDFLARE_API_TOKEN có ký tự trắng (dấu cách, tab hoặc xuống dòng)." >&2
+              echo "    Độ dài $dai ký tự, bỏ ký tự trắng còn $dai_sach." >&2
+              echo "    Sửa: dán lại secret, bôi đen ĐÚNG chuỗi token, không kèm dòng mới." >&2
+              loi=1
+            # Tập ký tự của mọi dạng credential Cloudflare (`cfat_`/`cfut_`/`cfk_`
+            # kèm hậu tố, và dạng cũ 40 ký tự chữ số) đều nằm trong lớp dưới, nên
+            # lớp này KHÔNG từ chối nhầm token hợp lệ - rà độc lập PR #7 đo từng
+            # dạng. Dấu `-` để sát `]` nên là ký tự chữ, không mở khoảng.
+            elif printf '%s' "$CLOUDFLARE_API_TOKEN" | LC_ALL=C grep -q '[^A-Za-z0-9_.~-]'; then
+              echo "ĐỎ: CLOUDFLARE_API_TOKEN chứa ký tự không thể có trong một credential Cloudflare." >&2
+              echo "    Thường là dán kèm chữ 'Bearer', dấu nháy, hoặc dán nhầm một chuỗi khác hẳn." >&2
+              loi=1
+            elif [ "$dai" -lt 30 ]; then
+              echo "ĐỎ: CLOUDFLARE_API_TOKEN chỉ dài $dai ký tự, quá ngắn cho một API token." >&2
+              echo "    Có thể bạn dán nhầm TÊN token thay vì GIÁ TRỊ token." >&2
+              loi=1
+            fi
+            # `MUST NOT` hứa phép kiểm này phân biệt được Global API Key hay ID
+            # của token: rà độc lập PR #7 đo thấy cả hai (37 và 32 ký tự hex) đều
+            # ĐẠT, vì hex là tập con của lớp ký tự trên và cả hai đều dài hơn 30.
+            # Hai ca đó chỉ Cloudflare mới phân biệt được, và nó báo bằng 6111.
+          fi
+
+          if [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "ĐỎ: CLOUDFLARE_ACCOUNT_ID rỗng hoặc chưa đặt." >&2
+            loi=1
+          else
+            dai_id=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | wc -c)
+            dai_id_sach=$(printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | tr -d '[:space:]' | wc -c)
+            if [ "$dai_id" -ne "$dai_id_sach" ]; then
+              echo "ĐỎ: CLOUDFLARE_ACCOUNT_ID có ký tự trắng - dán lại, đừng kèm dòng mới." >&2
+              loi=1
+            elif ! printf '%s' "$CLOUDFLARE_ACCOUNT_ID" | LC_ALL=C grep -qE '^[0-9a-f]{32}$'; then
+              echo "ĐỎ: CLOUDFLARE_ACCOUNT_ID không đúng dạng 32 ký tự hex (đang $dai_id ký tự)." >&2
+              echo "    Lấy ở trang chủ Cloudflare Dashboard, cột phải, mục Account ID." >&2
+              loi=1
+            fi
+          fi
+
+          [ "$loi" -eq 0 ] || exit 1
+          echo "ĐẠT: hai secret đúng dạng (không in giá trị)."
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Không để `GITHUB_TOKEN` nằm lại trong `.git/config` suốt các bước
+          # dựng. Scorecard chấm điểm mục này, và job này không push gì cả.
+          persist-credentials: false
+
+      - name: Node theo .nvmrc
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: tools/trien-khai/package-lock.json
+
+      # Bộ sinh site không có phụ thuộc npm (chỉ node:fs). Bước này KHÔNG có secret nào trong môi trường.
+      # Test trước khi dựng: trang đạt luật nhận diện TsuMIND, không mã chơi, mọi tham chiếu cục bộ trỏ tới tệp có thật.
+      - name: Test bộ sinh và dựng site
+        run: |
+          node --test tests/gioi-thieu.test.mjs
+          node tools/sinh-gioi-thieu.mjs --check-anh
+          node tools/sinh-gioi-thieu.mjs --site dist/game
+          echo "Kích thước site: $(du -sh dist/game | cut -f1), $(find dist/game -type f | wc -l) tệp"
+
+      # Wrangler cài ở ĐÂY, từ gói RIÊNG `tools/trien-khai`, không phải từ
+      # `apps/web`. Lý do là số đo: wrangler kéo theo **133 gói**, và khi nó còn
+      # là devDependency của `apps/web` thì mọi lượt `npm ci` để DỰNG website đều
+      # cài cả 133 gói đó - trên máy lập trình viên, trong job CI chỉ kiểm kiểu
+      # và ngân sách, và trong mọi lượt dựng không hề triển khai gì. Đo
+      # 13/12/2026 trên cùng một lockfile: 474 gói trước khi tách, 341 sau khi
+      # tách, 133 nằm ở `tools/trien-khai`. Không một byte nào trong 133 gói đó
+      # đi vào trang web, nhưng script `postinstall` của chúng vẫn chạy trong mọi
+      # lượt dựng. Rà độc lập nêu điểm này; chi tiết ở `tools/trien-khai/README.md`.
+      #
+      # Bước này KHÔNG có secret nào trong môi trường, và điều bảo đảm chuyện đó
+      # là `env:` khai ở PHẠM VI BƯỚC, không phải thứ tự các bước - xem chú thích
+      # ở bước `npm ci` của website.
+      - name: Cài công cụ triển khai (wrangler, gói riêng)
+        working-directory: tools/trien-khai
+        run: npm ci
+
+      # Lần chạy đầu trên một tài khoản chưa có project sẽ đỏ với
+      # `The Pages project "tsumind-game" does not exist` (đo 13/12/2026). Bước
+      # này làm nó tự khỏi, và chạy được nhiều lần: có project rồi thì không
+      # làm gì.
+      #
+      # BA ĐIỂM ĐÃ SỬA SAU RÀ ĐỘC LẬP PR #7, đừng viết lại cho "gọn":
+      #
+      # 1. So khớp bằng `--json` + `jq` trên ĐÚNG khoá `"Project Name"`, không
+      #    `grep -qw` trên bảng kẻ khung. `grep -w` coi dấu gạch nối KHÔNG phải
+      #    ký tự cấu thành từ, nên `tsumind-game` khớp luôn `tsumind-game-staging`;
+      #    và `grep` quét cả cột `Project Domains`, nên một tên miền bất kỳ chứa
+      #    chuỗi đó cũng khớp. Khớp nhầm ⇒ bỏ qua bước tạo ⇒ bước deploy đỏ với
+      #    đúng lỗi mà bước này sinh ra để chữa.
+      # 2. `set -o pipefail`. Shell mặc định của `run:` là `bash -e {0}`, KHÔNG
+      #    có `pipefail`; trong `if A | jq ...` trạng thái thoát lấy của lệnh
+      #    cuối ống, nên `wrangler ... list` chết vì mạng hay vì thiếu quyền đọc
+      #    đều biến thành "không tìm thấy" rồi đi thẳng vào nhánh TẠO.
+      # 3. `--force` khi tạo, CỘNG kiểm lại sau khi tạo - hai tầng, giữ cả hai.
+      #    Wrangler 4.173.1 gọi `maybeDelegatePagesToWorkers(...)` ngay trong
+      #    handler này: khi `detectAgent().isAgent` đúng, nó tạo một **Workers**
+      #    project thay vì Pages project và vẫn thoát 0. Bảng nhận diện không có
+      #    mục nào cho `GITHUB_ACTIONS` nên trên runner nhánh đó không chạy,
+      #    NHƯNG hai dòng lệnh này hay được chép vào runbook rồi chạy tay từ
+      #    trong một phiên Claude Code - ở đó nó chạy.
+      #    `--force` KHÔNG hiện trong `--help` vì nó khai `hidden: true`, nhưng
+      #    cờ vẫn phân giải qua yargs và nhánh uỷ nhiệm có tôn trọng nó
+      #    (`if (options.force) ... forcedOptOut`) - rà độc lập lượt hai của
+      #    PR #7 đọc thẳng bundle gói đã ghim để xác nhận. Nó NGĂN, còn phép
+      #    kiểm lại chỉ PHÁT HIỆN sau khi một tài nguyên Workers đã sinh ra; giữ
+      #    cả hai vì phép kiểm lại còn bắt được cả những ca hỏng khác.
+      #
+      # `MUST NOT` hứa bước này dựng lại trọn hạ tầng: `pages project create`
+      # không có tuỳ chọn gắn tên miền, nên project tự tạo chỉ phát hành lên
+      # `tsumind-game.pages.dev`. Gắn `game.tsumind.com` vẫn là việc làm tay một lần.
+      - name: Bảo đảm project Pages tồn tại
+        working-directory: tools/trien-khai
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -o pipefail
+
+          # BA trạng thái, không phải hai. `if wrangler ... | jq -e ...` chỉ có
+          # "khớp" và "không khớp", nên `list` CHẾT cũng thành "không khớp" rồi đi
+          # thẳng vào nhánh tạo. `set -o pipefail` KHÔNG chữa được chuyện đó: nó
+          # đổi mã thoát chứ không đổi ngã rẽ (đã đo bằng thử âm 13/12/2026).
+          # Nên tách lệnh ra một biến rồi xét mã thoát của chính `list` trước.
+          #
+          # Khuôn `|| rc=$?` và `|| tt=$?` là BẮT BUỘC, không phải thói quen: shell
+          # của `run:` là `bash -e {0}`, nên một phép gán `ds=$(...)` thất bại sẽ
+          # giết cả bước TRƯỚC KHI dòng `rc=$?` kịp chạy. Chỉ khi lệnh nằm trong
+          # một danh sách `||` thì `set -e` mới nhường quyền xử lý lại cho mình.
+          co_project() {
+            local ds rc=0 jqrc=0
+            ds=$(npx --no-install wrangler pages project list --json) || rc=$?
+            if [ "$rc" -ne 0 ]; then
+              echo "ĐỎ: không liệt kê được project Pages (wrangler thoát $rc)." >&2
+              echo "    Có thể mạng trục trặc, API Cloudflare 5xx, token thiếu quyền" >&2
+              echo "    ĐỌC Pages, hoặc wrangler không có trong node_modules của bước" >&2
+              echo "    trước. MUST NOT coi đây là 'chưa có project' rồi đi tạo -" >&2
+              echo "    dừng lượt chạy để người thật nhìn." >&2
+              return 2
+            fi
+
+            # `jq -e` có BA nhóm mã thoát, không phải hai: 0 là tìm thấy, 1 là
+            # kết quả false/null (tức không có project), còn 4 (stdin rỗng), 5
+            # (không phải JSON, hoặc null, hoặc object thay vì mảng) và 127
+            # (thiếu jq) đều là "KHÔNG TRẢ LỜI ĐƯỢC". Gộp nhóm sau vào nhánh
+            # "không có" là lại đi tạo project dựa trên một phép kiểm không có
+            # câu trả lời - đúng loại lỗi bản vá này sinh ra để diệt, chỉ dời từ
+            # mã thoát của wrangler sang mã thoát của jq. Rà độc lập lượt hai của
+            # PR #7 đo được điều đó bằng cách gỡ jq khỏi PATH.
+            printf '%s' "$ds" \
+              | jq -e '[.[] | select(."Project Name" == "tsumind-game")] | length > 0' >/dev/null \
+              || jqrc=$?
+
+            case "$jqrc" in
+              0) return 0 ;;
+              1) return 1 ;;
+              *)
+                echo "ĐỎ: không đọc được danh sách project (jq thoát $jqrc)." >&2
+                echo "    127 là thiếu chính jq trên runner; 4 là wrangler in ra chuỗi" >&2
+                echo "    rỗng; 5 là thứ nhận được không phải mảng JSON." >&2
+                echo "    MUST NOT coi đây là 'chưa có project' rồi đi tạo." >&2
+                return 2
+                ;;
+            esac
+          }
+
+          tt=0
+          co_project || tt=$?
+          [ "$tt" -eq 2 ] && exit 1
+
+          if [ "$tt" -eq 0 ]; then
+            echo "Project 'tsumind-game' đã có, không tạo lại."
+          else
+            echo "Chưa có project 'tsumind-game', tạo mới."
+            npx --no-install wrangler pages project create tsumind-game \
+              --production-branch=main \
+              --force
+
+            tt=0
+            co_project || tt=$?
+            [ "$tt" -eq 2 ] && exit 1
+
+            if [ "$tt" -eq 0 ]; then
+              echo "ĐẠT: project Pages 'tsumind-game' đã tồn tại sau khi tạo."
+            else
+              echo "ĐỎ: chạy xong 'pages project create' mà vẫn không thấy project" >&2
+              echo "    Pages 'tsumind-game'." >&2
+              echo "    Nghi trước hết: wrangler uỷ nhiệm sang Workers" >&2
+              echo "    (maybeDelegatePagesToWorkers) vì môi trường bị nhận là agent -" >&2
+              echo "    nhưng CÓ '--force' ở trên thì đường đó đã bị chặn, nên hãy đọc" >&2
+              echo "    log của chính lệnh tạo trước khi kết luận." >&2
+              echo "    Sửa: tạo project Pages bằng tay trên Cloudflare Dashboard." >&2
+              exit 1
+            fi
+          fi
+
+      # `MUST NOT` quay lại `cloudflare/wrangler-action`. Action đó đặt
+      # `CLOUDFLARE_API_TOKEN` vào `process.env` RỒI mới chạy `npm i wrangler@4`
+      # (không ghim, không `--ignore-scripts`), nên mọi script `postinstall` của
+      # wrangler và toàn bộ phụ thuộc bắc cầu của nó chạy với token production
+      # đọc được trong môi trường - ngay trong chuỗi phát hành. Rà độc lập của
+      # PR #6 đo được điều này trên chính bundle của SHA đã ghim.
+      #
+      # Cách hiện tại: wrangler là devDependency GHIM CHÍNH XÁC trong
+      # `apps/web/package-lock.json`, đã cài ở bước trên khi chưa có secret nào;
+      # token chỉ xuất hiện ở `env:` của ĐÚNG bước này, không phải của cả job.
+      - name: Triển khai lên Cloudflare Pages
+        working-directory: tools/trien-khai
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --no-install wrangler pages deploy ../../dist/game \
+            --project-name=tsumind-game \
+            --branch=main
+
+      # Gắn `game.tsumind.com` vào project Pages, rồi bảo đảm bản ghi DNS tồn
+      # tại. Chạy lại được nhiều lần: đủ cả hai thứ rồi thì không làm gì.
+      #
+      # Vì sao phải gọi thẳng API: wrangler 4.173.1 KHÔNG có lệnh `pages domain`
+      # nào cả. Rà độc lập PR #8 đã liệt kê mọi lệnh con của `pages` trong bundle
+      # gói đã ghim để xác nhận - `dev`, `functions`, `project`, `deployment(s)`,
+      # `deploy`, `publish`, `secret`, `download`, `upload`, `validate`, không có
+      # `domain`, và không có cờ ẩn nào kiểu `--force` của lần trước.
+      #
+      # HAI việc, HAI quyền khác nhau, và đó là điểm mấu chốt:
+      #
+      #   1. Gắn tên miền vào project  -> *Account* `Pages Write`  (token ĐANG có)
+      #   2. Tạo bản ghi CNAME          -> *Zone*    `DNS Edit`     (token có thể KHÔNG có)
+      #
+      # Khi zone nằm CÙNG tài khoản Cloudflare với project, Cloudflare tự sinh
+      # bản ghi ở việc 1 và việc 2 thành thừa. Đo 13/12/2026 thì không phải vậy:
+      # API nhận tên miền và trả `status: initializing`, nhưng sau hơn 10 phút
+      # `lich.tsumind.com` (app-lich) vẫn không phân giải - tức zone nằm ở tài khoản khác.
+      # Nên bước này thử nốt việc 2, và nếu token không đủ quyền thì nói ĐÚNG
+      # thứ còn thiếu thay vì để người ta đoán.
+      #
+      # KỶ LUẬT `jq` TRONG BƯỚC NÀY: mọi lời gọi `jq` `MUST` có lối thoát, bằng
+      # `|| true` cho ống chỉ in log, hoặc `|| rc=$?` cho phép gán. Dưới
+      # `bash -e` một ống `jq` trần hay một phép gán trần thất bại sẽ giết cả
+      # bước - đo được mã thoát 5 và 127 ở bản trước - và khối hướng dẫn CNAME
+      # không kịp in ra, tức mất đúng thứ người đọc log cần.
+      #
+      # BƯỚC NÀY KHÔNG BAO GIỜ LÀM ĐỎ LƯỢT CHẠY. Tới đây website ĐÃ lên sóng rồi;
+      # một trục trặc tên miền `MUST NOT` làm người ta tưởng bản dựng hỏng. Mọi
+      # ca xấu đi ra bằng `::warning::` để vẫn nổi trong giao diện Actions.
+      - name: Gắn tên miền và bảo đảm bản ghi DNS
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          TEN_MIEN: game.tsumind.com
+          TEN_CON: game
+          ZONE: tsumind.com
+          PROJECT: tsumind-game
+        run: |
+          set -o pipefail
+
+          cf="https://api.cloudflare.com/client/v4"
+          api_domain="$cf/accounts/${CLOUDFLARE_ACCOUNT_ID}/pages/projects/${PROJECT}/domains"
+
+          # Token đi qua TỆP CẤU HÌNH của curl trên stdin, KHÔNG qua argv: với
+          # `-H "Authorization: Bearer $TOKEN"` thì giá trị nằm trong
+          # `/proc/<pid>/cmdline` và `ps` suốt lúc curl chạy. Bước kiểm secret ở
+          # đầu job tự hào rằng giá trị "không bao giờ vào argv của tiến trình
+          # nào" - giữ cho cả workflow nhất quán với lời đó.
+          goi() {
+            printf 'header = "Authorization: Bearer %s"\n' "$CLOUDFLARE_API_TOKEN" \
+              | curl -K - -sS --fail-with-body --max-time 30 \
+                  -H "Content-Type: application/json" "$@"
+          }
+
+          # `--fail-with-body` CHỈ bật từ mã HTTP 400 trở lên (`man curl`), nên
+          # một lượt trả `HTTP 200` kèm `"success": false` sẽ đi qua với mã thoát
+          # 0 và mọi phép kiểm lỗi bên dưới bỏ sót. Rà độc lập PR #12 đo được
+          # nhánh tệ nhất: ở lượt đọc bản ghi DNS, thân lỗi 200 cho `result: null`
+          # ⇒ `length` ra 0 ⇒ mã đi thẳng vào nhánh TẠO, tức thực hiện một lượt
+          # GHI dựa trên một lượt ĐỌC chưa bao giờ nhận được.
+          #
+          # Hàm này đóng khoảng hở đó: xét luôn phong bì của Cloudflare. Trả 0
+          # khi phong bì nói thành công, 1 khi nó nói thất bại hoặc không đọc
+          # được. `MUST NOT` bỏ đi để "gọn".
+          phong_bi_ok() {
+            printf '%s' "$1" | jq -e '.success == true' >/dev/null 2>&1
+          }
+
+          # In mã lỗi Cloudflare cho người đọc log, không in thân đầy đủ vì thân
+          # có thể dài và không thêm thông tin.
+          in_loi_cf() {
+            printf '%s' "$1" | jq -r '.errors // [] | map("[" + ((.code // 0)|tostring) + "] " + (.message // "?")) | join("; ")' 2>/dev/null \
+              || echo "(không đọc được phần errors)"
+          }
+
+          # `TT_HIEN` là trạng thái tên miền mà `bao_trang_thai` đọc được gần nhất.
+          # Rỗng nghĩa là chưa đọc, hoặc đọc không nổi.
+          TT_HIEN=""
+
+          # `TT_TUOI=1` nghĩa là LƯỢT ĐỌC GẦN NHẤT thành công, tức `TT_HIEN` nói
+          # về hiện tại. Rỗng nghĩa là `TT_HIEN` là kết luận của một lượt đọc
+          # TRƯỚC đó, còn lượt gần nhất hỏng.
+          #
+          # Hai biến là cần thiết, `MUST NOT` gộp làm một: `TT_HIEN` `MUST` giữ
+          # lại kết luận cũ khi lượt đọc sau hỏng (xem chú thích trong
+          # `bao_trang_thai`), nhưng dòng `ĐẠT` cuối bước thì `MUST` nói rõ nó
+          # dựa trên số liệu cũ. Một biến không nói được cả hai.
+          TT_TUOI=""
+
+          # `DA_TAO=1` nghĩa là chính lượt chạy này vừa tạo bản ghi DNS.
+          DA_TAO=""
+
+          huong_dan_cname() {
+            # CHẶN TRƯỚC: tên miền đã `active` thì bản ghi DNS đã tồn tại và đã
+            # đúng - giục người ta tạo nó nữa là một cảnh báo SAI. Với nhịp dựng
+            # lại hằng ngày thì đó là 365 cảnh báo sai mỗi năm, trên đúng kênh báo
+            # hiệu DUY NHẤT của một bước cố ý không bao giờ đỏ. Rà độc lập PR #15
+            # dựng đúng cấu hình production hôm nay (tên miền `active`, token
+            # không có quyền zone) và bắt được bước tự mâu thuẫn trong cùng một
+            # log. `MUST NOT` bỏ nhánh này: nó là thứ giữ cho `::warning::` còn
+            # đáng đọc.
+            if [ "${TT_HIEN:-}" = active ]; then
+              echo "Tên miền $TEN_MIEN đang ACTIVE: bản ghi DNS đã có và đã đúng, trang đang"
+              echo "chạy ở https://$TEN_MIEN. Không cần tạo hay sửa bản ghi nào."
+              echo "Phần zone ở trên chỉ nói token không đủ quyền để TỰ quản bản ghi DNS - đó"
+              echo "không phải lỗi khi bản ghi đã tồn tại và đúng."
+              return 0
+            fi
+
+            # Vừa tự tạo bản ghi xong thì `MUST NOT` giục tạo tay: việc đã làm rồi,
+            # chỉ còn chờ Cloudflare cấp chứng thư. Cùng loại cảnh báo sai với ca
+            # `active`, nhẹ hơn vì `pending` tự hết trong vài phút, nhưng vẫn là
+            # một dòng bảo người ta làm thứ không cần làm.
+            #
+            # Phép kiểm `TT_HIEN` ở đây là BẮT BUỘC, `MUST NOT` bỏ cho gọn. Bản
+            # đầu chỉ xét `DA_TAO` nên nó dập cảnh báo cho MỌI trạng thái khác
+            # `active` - gồm `khong-thay` (tên miền không còn trong project) và
+            # `error`. Khi đó bước in "tên miền KHÔNG còn nằm trong danh sách của
+            # project" rồi ngay dòng sau trấn an "chỉ còn chờ cấp chứng thư", và
+            # `::warning::` bằng 0 nên giao diện Actions không hiện gì. Trên một
+            # bước cố ý không bao giờ đỏ thì `::warning::` là kênh báo hiệu DUY
+            # NHẤT, nên im lặng sai nặng hơn cảnh báo sai. Rà độc lập PR #16 đo
+            # được cả hai ca.
+            #
+            # `TT_HIEN` rỗng (lượt đọc cuối hỏng) cũng rơi xuống nhánh cảnh báo,
+            # có chủ đích: ta vừa GHI vào DNS mà không xác nhận được kết quả.
+            if [ -n "${DA_TAO:-}" ] && { [ "${TT_HIEN:-}" = pending ] || [ "${TT_HIEN:-}" = initializing ]; }; then
+              echo "Bản ghi DNS cho $TEN_MIEN vừa được tạo trong lượt chạy này."
+              echo "Còn lại là chờ Cloudflare thấy nó và cấp chứng thư - thường vài phút."
+              echo "Trong quãng đó https://$TEN_MIEN có thể trả 522; đó KHÔNG phải hỏng."
+              return 0
+            fi
+
+            echo "::warning::Chưa gắn xong $TEN_MIEN - xem log bước này để biết bản ghi DNS cần tạo"
+            echo "Việc còn lại, làm TAY một lần trên Cloudflare Dashboard của tài khoản giữ zone ${ZONE}:"
+            echo "    loại   : CNAME"
+            echo "    tên    : ${TEN_CON}"
+            echo "    trỏ tới: ${PROJECT}.pages.dev"
+            echo "    proxy  : BẬT (đám mây cam)"
+            echo "Hoặc cấp cho token thêm quyền *Zone* -> DNS -> Edit trên zone ${ZONE},"
+            echo "rồi chạy lại workflow này; bước sẽ tự tạo bản ghi."
+            echo "Bản triển khai VẪN đang chạy ở https://${PROJECT}.pages.dev"
+          }
+
+          # Đọc và in trạng thái tên miền. Tách thành hàm vì nó được gọi ở HAI
+          # chỗ: một lần trước khối zone, một lần sau khi đã tạo bản ghi. Hai
+          # thời điểm khác nhau nên câu trả lời có thể khác nhau, nhưng cách đọc
+          # thì `MUST` giống hệt - bản trước chép đôi và hai bản đã bắt đầu lệch.
+          #
+          # Lượt đọc này chỉ cần *Account* `Pages Write` - thứ token luôn có -
+          # trong khi cả khối zone cần *Zone* `DNS Edit`. Bản trước gộp hai thứ
+          # lại nên khi token không thấy zone, bước thoát sớm và KHÔNG BAO GIỜ in
+          # trạng thái; đúng lúc 14/12/2026 cần biết tên miền đang `pending` hay
+          # `active` thì log không có. Hai phép đọc độc lập nhau thì `MUST NOT`
+          # để phép yếu hơn chặn phép mạnh hơn.
+          #
+          # Hàm này được gọi TRẦN (không trong `if`, không trong `||`) nên `set -e`
+          # hoạt động đầy đủ trong thân nó: từng lệnh `MUST` tự bọc lấy. Chú ý
+          # `local r=0 ds2` tách khỏi phép gán - viết `local ds2=$(goi ...)` sẽ
+          # nuốt mã lỗi của lệnh con.
+          bao_trang_thai() {
+            local r=0 ds2
+            ds2=$(goi "$api_domain") || r=$?
+            if [ "$r" -ne 0 ] || ! phong_bi_ok "$ds2"; then
+              # `MUST NOT` đặt `TT_HIEN=""` ở đây. Hàm này được gọi hai lần, và
+              # giữa hai lần đó KHÔNG có gì gỡ tên miền khỏi project - bước chỉ
+              # tạo bản ghi DNS, không bao giờ gỡ tên miền. Nên một trục trặc
+              # mạng ở lượt đọc sau `MUST NOT` xoá kết luận `active` mà lượt đọc
+              # trước đã chứng minh được; xoá là cảnh báo sai quay lại nguyên vẹn,
+              # đúng cái lỗ PR #15 vừa bịt. Rà độc lập PR #15 đo được ca đó.
+              echo "LƯU Ý: không đọc được trạng thái tên miền (thoát $r)."
+              TT_TUOI=""
+              # `khong-doc-duoc` KHÔNG phải một kết luận: nó là "gọi API được
+              # nhưng không bóc nổi JSON". In "giữ nguyên kết luận của lượt đọc
+              # trước: khong-doc-duoc" là tự nhận có kết luận trong khi không
+              # có, mà bước này lại cố ý không bao giờ đỏ - người đọc log chỉ có
+              # mấy dòng này để biết chuyện gì đang xảy ra.
+              if [ "${TT_HIEN:-}" = khong-doc-duoc ]; then
+                echo "  lượt đọc trước cũng không bóc nổi JSON, nên bước này CHƯA có kết"
+                echo "  luận nào về $TEN_MIEN. MUST NOT suy ra điều gì từ chỗ này."
+              elif [ -n "${TT_HIEN:-}" ]; then
+                echo "  giữ nguyên kết luận của lượt đọc trước: $TT_HIEN"
+              fi
+              return 0
+            fi
+            TT_HIEN=$(printf '%s' "$ds2" | jq -r --arg d "$TEN_MIEN" '.result // [] | map(select(.name == $d)) | .[0].status // "khong-thay"' 2>/dev/null) || TT_HIEN="khong-doc-duoc"
+            # Lượt đọc này gọi API thành công nên `TT_HIEN` nói về hiện tại, kể
+            # cả khi nó là `khong-doc-duoc` - lúc đó "hiện tại" là "không biết",
+            # và đó vẫn là thông tin tươi.
+            TT_TUOI=1
+            echo "Trạng thái của $TEN_MIEN theo Cloudflare Pages: $TT_HIEN"
+            case "$TT_HIEN" in
+              active)
+                echo "  nghĩa là Pages đã thấy DNS trỏ đúng và chứng thư đã cấp." ;;
+              pending|initializing)
+                echo "  nghĩa là Pages ĐÃ nhận tên miền nhưng chưa thấy DNS trỏ tới, hoặc còn"
+                echo "  đang cấp chứng thư. Ngay sau khi bản ghi DNS xuất hiện, trang có thể trả"
+                echo "  522 vài phút - đó là quãng cấp chứng thư, không phải hỏng." ;;
+              khong-thay)
+                echo "  nghĩa là tên miền KHÔNG còn nằm trong danh sách của project. Nặng hơn"
+                echo "  'pending': ai đó đã gỡ nó, hoặc project bị dựng lại. Bước sẽ gắn lại ở"
+                echo "  lượt chạy sau." ;;
+              khong-doc-duoc)
+                echo "  nghĩa là gọi API được nhưng không đọc nổi JSON trả về (jq hỏng)."
+                echo "  MUST NOT suy ra điều gì về tên miền từ trạng thái này." ;;
+              *)
+                echo "  trạng thái này không nằm trong danh sách đã biết. Tra ở tài liệu Pages"
+                echo "  Custom Domains trước khi kết luận; MUST NOT coi nó là 'đã xong'." ;;
+            esac
+            return 0
+          }
+
+          # ---------- việc 1: gắn tên miền vào project Pages ----------
+          rc=0
+          ds=$(goi "$api_domain") || rc=$?
+          if [ "$rc" -ne 0 ] || ! phong_bi_ok "$ds"; then
+            echo "::warning::Không đọc được danh sách tên miền của project (curl thoát $rc)"
+            echo "Lỗi Cloudflare: $(in_loi_cf "$ds")"
+            echo "Nếu là 'Authentication error' thì token thiếu 'Pages Write'."
+            huong_dan_cname
+            exit 0
+          fi
+
+          da_gan=$(printf '%s' "$ds" | jq -r --arg d "$TEN_MIEN" '.result // [] | map(select(.name == $d)) | length') || da_gan=loi
+          if [ "$da_gan" = loi ]; then
+            echo "::warning::Không đọc được JSON danh sách tên miền (jq hỏng)"
+            huong_dan_cname
+            exit 0
+          fi
+
+          if [ "$da_gan" != "0" ]; then
+            echo "Tên miền $TEN_MIEN đã gắn vào project, không gắn lại."
+          else
+            echo "Chưa gắn $TEN_MIEN vào project, gắn bây giờ."
+            rc=0
+            kq=$(goi -X POST "$api_domain" --data "$(jq -nc --arg d "$TEN_MIEN" '{name: $d}')") || rc=$?
+            if [ "$rc" -ne 0 ] || ! phong_bi_ok "$kq"; then
+              echo "::warning::Không gắn được tên miền vào project (curl thoát $rc)"
+              echo "Lỗi Cloudflare: $(in_loi_cf "$kq")"
+              huong_dan_cname
+              exit 0
+            fi
+            printf '%s' "$kq" | jq -r '"  đã nhận: " + (.result.name // "?") + " (trạng thái " + (.result.status // "?") + ")"' || true
+          fi
+
+          # ---------- việc 2: bảo đảm bản ghi CNAME tồn tại ----------
+          # Nếu token không với tới được zone thì DỪNG ở đây một cách tử tế. Đây
+          # là ca đã đo được 13/12/2026, nên nó `MUST` có lối ra rõ ràng chứ
+          # không phải một dòng lỗi curl trần.
+          bao_trang_thai
+
+          rc=0
+          zs=$(goi "$cf/zones?name=${ZONE}") || rc=$?
+          if [ "$rc" -ne 0 ] || ! phong_bi_ok "$zs"; then
+            echo "Token không đọc được zone ${ZONE} (curl thoát $rc) - gần như chắc chắn là"
+            echo "token chỉ có phạm vi *Account* Pages, không có quyền *Zone* -> Zone Read."
+            echo "Lỗi Cloudflare: $(in_loi_cf "$zs")"
+            huong_dan_cname
+            exit 0
+          fi
+
+          # `select(.name == $z)` chứ không phải `.[0]`: tài liệu nói `name=` là
+          # bí danh của `name.exact`, nhưng phép chặn chỉ tốn một dòng, còn hỏng
+          # thì là tạo bản ghi trong zone của người khác. Rà độc lập PR #12 đo
+          # được ca đó khi `.[0]` là zone khác.
+          zone_id=$(printf '%s' "$zs" | jq -r --arg z "$ZONE" '.result // [] | map(select(.name == $z)) | .[0].id // ""') || zone_id=""
+          if [ -z "$zone_id" ] || [ "$zone_id" = null ]; then
+            echo "Không thấy zone ${ZONE} trong phạm vi của token."
+            huong_dan_cname
+            exit 0
+          fi
+          echo "Thấy zone ${ZONE}."
+
+          rc=0
+          bg=$(goi "$cf/zones/${zone_id}/dns_records?name=${TEN_MIEN}") || rc=$?
+          if [ "$rc" -ne 0 ] || ! phong_bi_ok "$bg"; then
+            echo "::warning::Không đọc được bản ghi DNS của ${TEN_MIEN} (curl thoát $rc)"
+            echo "Lỗi Cloudflare: $(in_loi_cf "$bg")"
+            echo "MUST NOT đi tiếp vào nhánh tạo: đó là GHI dựa trên một lượt ĐỌC chưa nhận được."
+            huong_dan_cname
+            exit 0
+          fi
+
+          so_bg=$(printf '%s' "$bg" | jq -r '.result // [] | length') || so_bg=loi
+          if [ "$so_bg" = loi ]; then
+            echo "::warning::Không đọc được JSON bản ghi DNS (jq hỏng)"
+            huong_dan_cname
+            exit 0
+          fi
+
+          if [ "$so_bg" != "0" ]; then
+            # `|| true`: ống `jq` TRẦN ở đây từng làm ĐỎ cả bước với mã thoát 5
+            # khi `result` không phải mảng, và khối hướng dẫn bên dưới không kịp
+            # in - rà độc lập PR #12 đo được. Mọi lời gọi `jq` trong bước này
+            # `MUST` có lối thoát, xem chú thích ở đầu bước.
+            printf '%s' "$bg" | jq -r '.result // [] | .[] | "Đã có bản ghi: " + (.type // "?") + " " + (.name // "?") + " -> " + (.content // "?") + " (proxy " + ((.proxied // false)|tostring) + ")"' || true
+
+            # Có bản ghi KHÔNG có nghĩa là có bản ghi ĐÚNG. Một `A` trỏ máy chủ
+            # cũ, hay một `CNAME` trỏ project khác, đều làm trang không bao giờ
+            # lên - mà nếu chỉ đếm số bản ghi thì log lại đọc vào thấy yên tâm.
+            # `MUST NOT` tự sửa: bước này cố ý không có `PUT`/`PATCH`/`DELETE`,
+            # vì ghi đè bản ghi DNS của người khác là việc phải có người quyết.
+            # `ascii_downcase | rtrimstr(".")`: tên miền không phân biệt hoa thường,
+            # và một bản ghi hoàn toàn đúng vẫn có thể trả về dạng FQDN tuyệt đối
+            # `tsumind-game.pages.dev.` kèm dấu chấm cuối. So khớp tuyệt đối sẽ
+            # báo động giả trên một bản ghi đúng, mà báo động giả thì lần sau
+            # không ai đọc nữa.
+            dung=$(printf '%s' "$bg" | jq -r --arg c "${PROJECT}.pages.dev" \
+                     '.result // [] | map(select((.type // "") == "CNAME"
+                        and ((.content // "") | ascii_downcase | rtrimstr(".")) == ($c | ascii_downcase)
+                        and (.proxied // false) == true)) | length') || dung=loi
+            if [ "$dung" = loi ]; then
+              echo "::warning::Không đối chiếu được bản ghi DNS hiện có (jq hỏng)"
+              echo "Bước này KHÔNG khẳng định bản ghi đang đúng hay sai - hãy tự nhìn dòng trên."
+            elif [ "$dung" = "0" ] && [ "${TT_HIEN:-}" = active ]; then
+              # Lỗi CÓ SẴN từ trước, lượt rà độc lập PR #16 phát hiện khi dựng
+              # bảng chân trị, ghi ở `logs/STATE.md` mục 👤 điểm 9.
+              #
+              # Một bản ghi `A` proxied cũng là cách HỢP LỆ để tên miền tuỳ chỉnh
+              # của Pages lên `active`. Phép đối chiếu ngay trên chỉ chấp nhận
+              # `CNAME` trỏ đúng `$PROJECT.pages.dev`, nên với bản ghi `A` nó kêu
+              # "bản ghi sai" rồi vài dòng sau lại in "ĐẠT: đã lên sóng" - bước
+              # tự mâu thuẫn trong cùng một log.
+              #
+              # Cloudflare đã tự nói tên miền chạy được, mà Cloudflare mới là
+              # bên quyết định. Nên ở đây `MUST NOT` phát `::warning::`; hạ xuống
+              # một dòng ghi chú đúng sự thật: bản ghi hợp lệ, chỉ không thuộc
+              # dạng mà bước này tự quản được.
+              # Câu chữ `MUST NOT` đoán bản ghi đó là dạng gì. Nhánh này chỉ biết
+              # hai điều: Cloudflare nói tên miền chạy được, và bản ghi không
+              # phải khuôn bước này tự quản. Bản trước viết "có thể là bản ghi A
+              # proxied", nhưng nó cũng in đúng câu đó cho CNAME trỏ project
+              # khác và cho bản ghi proxy TẮT - một chẩn đoán sai, in ra bằng
+              # giọng chắc chắn. Dòng in bản ghi thật nằm ngay trên.
+              echo "Ghi chú: $TEN_MIEN đang ACTIVE, nhưng bản ghi DNS hiện có không phải"
+              echo "CNAME -> ${PROJECT}.pages.dev proxy BẬT. Dạng thật xem dòng ngay trên;"
+              echo "một bản ghi A proxied cũng là cách hợp lệ để tên miền Pages lên active."
+              echo "Hệ quả DUY NHẤT: bước này không tự quản được bản ghi đó, nên nếu sau"
+              echo "này project Pages đổi tên thì phải sửa bản ghi bằng tay."
+              echo "MUST NOT coi đây là lỗi: Cloudflare đã xác nhận tên miền chạy được."
+            elif [ "$dung" = "0" ]; then
+              echo "::warning::${TEN_MIEN} ĐÃ CÓ bản ghi DNS nhưng KHÔNG đúng thứ cần"
+              echo "Cần: CNAME -> ${PROJECT}.pages.dev, proxy BẬT. Thấy: xem dòng ngay trên."
+              echo "Bước này cố ý KHÔNG tự sửa hay xoá bản ghi của ai. Việc của người:"
+              echo "sửa bản ghi đó cho đúng, hoặc xoá nó rồi chạy lại workflow này."
+              echo "LƯU Ý: khối hướng dẫn ngay dưới nói 'chạy lại thì bước sẽ tự tạo' -"
+              echo "điều đó chỉ đúng khi CHƯA có bản ghi nào. Ở đây đã có một cái sai,"
+              echo "nên chạy lại mà không sửa hay xoá nó thì bước vẫn không tạo gì."
+            fi
+          else
+            echo "Chưa có bản ghi DNS cho ${TEN_MIEN}, tạo bây giờ."
+            # `name` dùng FQDN `$TEN_MIEN`, KHÔNG dùng tên con `$TEN_CON`. Tài
+            # liệu Create DNS Record ghi trường này là "complete DNS record name,
+            # including the zone name"; Cloudflare trên thực tế có nối zone vào
+            # tên tương đối, nhưng đó là hành vi không được tài liệu hoá ở
+            # endpoint này. FQDN đúng dưới CẢ HAI cách đọc, tên con chỉ đúng dưới
+            # một. Lượt GET ngay trên cũng đã hỏi bằng FQDN - đọc và ghi `MUST`
+            # dùng cùng một dạng tên.
+            #
+            # `ttl: 1` là "tự động", và là giá trị DUY NHẤT hợp lệ khi
+            # `proxied: true`; đừng đổi thành số giây.
+            #
+            # `|| rc=$?` ở phép gán: dưới `bash -e` một phép gán TRẦN thất bại sẽ
+            # giết cả bước ngay tại đây (đo được mã thoát 127 khi jq hỏng), và
+            # khối hướng dẫn bên dưới không kịp in.
+            rc=0
+            than=$(jq -nc --arg n "$TEN_MIEN" --arg c "${PROJECT}.pages.dev" \
+                     '{type: "CNAME", name: $n, content: $c, proxied: true, ttl: 1}') || rc=$?
+            if [ "$rc" -ne 0 ]; then
+              echo "::warning::Không dựng được thân yêu cầu tạo bản ghi (jq thoát $rc)"
+              huong_dan_cname
+              exit 0
+            fi
+
+            rc=0
+            tao=$(goi -X POST "$cf/zones/${zone_id}/dns_records" --data "$than") || rc=$?
+            if [ "$rc" -ne 0 ] || ! phong_bi_ok "$tao"; then
+              echo "::warning::Không tạo được bản ghi DNS (curl thoát $rc)"
+              echo "Lỗi Cloudflare: $(in_loi_cf "$tao")"
+              echo "Mã 9109 hay 10000 thường là token thiếu *Zone* -> DNS -> Edit;"
+              echo "mã 81053 hay 81058 là đã có bản ghi trùng tên (ai đó tạo chen vào)."
+              huong_dan_cname
+              exit 0
+            fi
+            printf '%s' "$tao" | jq -r '"  đã tạo: " + (.result.type // "?") + " " + (.result.name // "?") + " -> " + (.result.content // "?")' || true
+            DA_TAO=1
+          fi
+
+          # ---------- báo trạng thái cuối ----------
+          # Đọc LẠI, vì trạng thái có thể đã đổi: khối trên có thể vừa tạo bản ghi
+          # DNS. Dùng chung `bao_trang_thai` thay vì chép đôi đoạn đọc - bản trước
+          # chép đôi và hai bản đã bắt đầu lệch nhau (một bên có đoạn giải thích
+          # 522, bên kia không).
+          bao_trang_thai
+
+          if [ "${TT_HIEN:-}" = active ] && [ -n "${TT_TUOI:-}" ]; then
+            echo "ĐẠT: https://$TEN_MIEN đã lên sóng."
+          elif [ "${TT_HIEN:-}" = active ]; then
+            # `TT_HIEN` còn là `active` nhưng lượt đọc CUỐI hỏng, nên con số này
+            # là của lượt đọc trước trong cùng lượt chạy. Vẫn là tin cậy được -
+            # bước không bao giờ gỡ tên miền khỏi project - nhưng câu chữ `MUST`
+            # nói rõ nó cũ, thay vì khẳng định chắc nịch một điều vừa không kiểm
+            # lại được.
+            echo "ĐẠT (theo lượt đọc trước): https://$TEN_MIEN đã lên sóng."
+            echo "  Lượt đọc cuối của bước này hỏng, nên trạng thái trên là của lượt đọc"
+            echo "  trước trong cùng lượt chạy. Không có gì trong bước này gỡ tên miền"
+            echo "  khỏi project, nên kết luận đó vẫn đứng."
+          else
+            huong_dan_cname
+          fi
