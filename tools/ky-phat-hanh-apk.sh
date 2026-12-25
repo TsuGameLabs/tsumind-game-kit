@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# Ký NGOẠI TUYẾN và đăng bản phát hành APK của một game (ADR-0003 mục 2.4).
+#
+# Vì sao ký ngoại tuyến: org TsuGameLabs ở gói GitHub miễn phí, repo riêng tư không đặt được "người duyệt bắt buộc" cho
+# Environment (HTTP 422, đo 25/12/2026). Khoá để trong secret không có người duyệt thì workflow nào chạy trên main cũng ký
+# được - trái ADR-0022 mục 2.2.1 (chỉ nguyentrangtinhsu duyệt ký). Nên khoá KHÔNG lên GitHub: CI dựng APK (đã kiểm quyền,
+# kích thước, test), kịch bản này tải đúng APK của commit đang ở main, ký lại bằng khoá trên máy chủ dự án, rồi đăng.
+#
+# Chạy ở TERMINAL RIÊNG của chủ dự án:  bash tools/ky-phat-hanh-apk.sh <id> [--nhap]
+#   --nhap : tạo bản phát hành ở dạng nháp (xem lại trên GitHub rồi mới công bố)
+#   --thu  : chỉ tải, ký, kiểm chữ ký và in SHA256SUMS - KHÔNG tạo repo, KHÔNG đăng
+# Cần: gh (đăng nhập tài khoản có quyền ghi TsuGameLabs), Android SDK build-tools (apksigner), JDK, khoá từ tao-khoa-ky-apk.sh.
+set -euo pipefail
+umask 077
+
+id="${1:-}"; nhap=""; thu=0
+for co in "${@:2}"; do case "$co" in --nhap) nhap="--draft" ;; --thu) thu=1 ;; *) echo "Cờ lạ: $co" >&2; exit 2 ;; esac; done
+[[ "$id" =~ ^[a-z0-9-]+$ ]] || { echo "Dùng: bash tools/ky-phat-hanh-apk.sh <id> [--nhap] [--thu]" >&2; exit 2; }
+ORG=TsuGameLabs; REPO="$ORG/tsumind-$id"; PH="$ORG/tsumind-$id-releases"
+KHO="$HOME/.config/tsumind/ky-apk"; jks="$KHO/$id.jks"; mk="$KHO/$id.matkhau"
+[ -r "$jks" ] && [ -r "$mk" ] || { echo "Chưa có khoá $jks - chạy: bash tools/tao-khoa-ky-apk.sh $id" >&2; exit 2; }
+export PATH="$HOME/tools/jdk-21/bin:$PATH"
+BT=$(ls -d "${ANDROID_HOME:-$HOME/Android/Sdk}"/build-tools/* 2>/dev/null | sort -V | tail -1)
+[ -x "$BT/apksigner" ] || { echo "Không thấy apksigner trong Android SDK build-tools." >&2; exit 2; }
+
+sha=$(gh api "repos/$REPO/commits/main" --jq .sha)
+ver=$(gh api "repos/$REPO/contents/app/pubspec.yaml?ref=$sha" --jq .content | base64 -d | awk '/^version:/{print $2; exit}')
+ten_ver="${ver%%+*}"
+[ -n "$ten_ver" ] || { echo "Không đọc được version ở app/pubspec.yaml" >&2; exit 1; }
+run=$(gh run list -R "$REPO" --workflow android.yml --branch main --status success --limit 20 --json databaseId,headSha \
+  --jq "map(select(.headSha==\"$sha\"))[0].databaseId // empty")
+[ -n "$run" ] || { echo "Chưa có lượt android.yml thành công cho main@${sha:0:7} - chạy workflow đó trên main trước." >&2; exit 1; }
+
+tam=$(mktemp -d); trap 'rm -rf "$tam"' EXIT
+gh run download "$run" -R "$REPO" -n "$id-apk-thu" -D "$tam/vao"
+mkdir -p "$tam/ra"
+fp_khoa=$(keytool -list -v -keystore "$jks" -storepass:file "$mk" -alias "$id" 2>/dev/null | awk -F': ' '/SHA256:/{gsub(":","",$2); print tolower($2); exit}')
+for apk in "$tam"/vao/app-*-release.apk; do
+  abi=$(basename "$apk" | sed -E 's/^app-(.+)-release\.apk$/\1/')
+  ra="$tam/ra/tsumind-$id-$ten_ver-$abi.apk"
+  # Không truyền --key-pass: cùng tệp với --ks-pass thì apksigner đọc tuần tự dòng 2 (hết tệp); PKCS12 dùng chung mật khẩu.
+  "$BT/apksigner" sign --ks "$jks" --ks-key-alias "$id" --ks-pass "file:$mk" --out "$ra" "$apk"
+  fp=$("$BT/apksigner" verify --print-certs "$ra" | awk -F': ' '/certificate SHA-256 digest/{print tolower($2); exit}')
+  [ "$fp" = "$fp_khoa" ] || { echo "Chữ ký $abi không khớp khoá (được $fp)." >&2; exit 1; }
+  rm -f "$ra.idsig"
+done
+( cd "$tam/ra" && sha256sum ./*.apk | sed 's| \./| |' > SHA256SUMS.txt )
+if [ "$thu" = 1 ]; then echo "THỬ: ký và kiểm đạt cho $id $ten_ver (main@${sha:0:7}), không đăng."; cat "$tam/ra/SHA256SUMS.txt"; exit 0; fi
+
+if ! gh repo view "$PH" >/dev/null 2>&1; then
+  gh repo create "$PH" --public --description "Bản phát hành app Android $id (TsuMIND, TsuGameLabs) - chỉ tệp đã ký, không mã nguồn" \
+    --homepage "https://game.tsumind.com/$id/"
+fi
+ghi=$(printf '%s\n' "Bản Android $ten_ver của TsuMIND - $id." "" \
+  "- Chọn tệp theo máy: arm64-v8a (hầu hết máy từ 2017), armeabi-v7a (máy cũ 32-bit)." \
+  "- Kiểm tệp: so SHA-256 với SHA256SUMS.txt." \
+  "- Dấu vân tay chứng chỉ ký (SHA-256): $fp_khoa" "" \
+  "Dựng từ $REPO@${sha:0:7} (CI run $run), ký ngoại tuyến bằng khoá của chủ dự án.")
+gh release create "v$ten_ver" -R "$PH" $nhap --title "$id $ten_ver" --notes "$ghi" "$tam"/ra/*.apk "$tam/ra/SHA256SUMS.txt"
+echo
+echo "XONG. Link tải cho danh-muc.json (app.apk_url): https://github.com/$PH/releases/latest"
