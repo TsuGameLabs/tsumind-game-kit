@@ -286,7 +286,7 @@
       ],
       "app": {
         "android_id": "com.tsumind.luyengophim",
-        "trang_thai": "sap-ra-mat",
+        "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
         "dung_luong": "8 MB",
@@ -323,7 +323,8 @@
             "Biểu đồ 50 phiên gần nhất và kỷ lục từng bài, lưu ngay trên máy."
           ]
         ],
-        "windows_url": "https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/latest"
+        "windows_url": "https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v26.11.1201",
+        "apk_url": "https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v1.0.0"
       }
     },
     {
