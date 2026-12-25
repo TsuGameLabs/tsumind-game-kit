@@ -19,7 +19,28 @@
   `tsumind.com`. Lớp chặn thật cần nâng gói Team hoặc chuyển repo public - chủ dự án quyết.
   26/12/2026 (LM): A1 Lật Mảnh Ghép XONG - `TsuGameLabs/tsumind-lat-manh-ghep-releases` v1.0.0 công khai (arm64-v8a + armeabi-v7a +
   SHA256SUMS, kiểm ẩn danh khớp), khoá ký SHA-256 `E0:9D:0C:A4:C3:07:89:6D:C6:62:9A:2C:D9:DB:AC:ED:16:B5:CE:6A:E6:63:8B:7F:2D:8E:03:FB:A7:6D:7D:46`;
-  trang đổi `da-phat-hanh` + `apk_url` (PR này). Bước tiếp: 301 Bulk Redirects `lat-manh-ghep.tsumind.com`/`.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/`.
+  trang đổi `da-phat-hanh` + `apk_url` (PR #31).
+  26/12/2026 (LM): 301 `lat-manh-ghep.tsumind.com` + `.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/` CHẠY (curl: giữ đường dẫn con +
+  truy vấn, 1 lần chuyển, `/.well-known/` chừa ra). Single Redirect: zone `tsumind.com` ruleset `4b245abd…` quy tắc `0e73666b…`; zone
+  `tsudev.com` quy tắc `a3901ee5…` đặt trước quy tắc chung `37444c77…` (không sửa quy tắc chung). Lùi: xoá 2 quy tắc đó. Token máy này:
+  `TSUMIND_CF_ENV=~/.config/tsumind/cloudflare-tsumind-game-redirect.env` (Account token: Filter Lists/Mass URL Redirects Edit, Pages
+  Read, Zone Read, DNS Read, Single Redirect Edit; 2 zone). Project Pages `tsudev-lat-manh-ghep` GIỮ (gỡ sau 12 tháng, chủ dự án).
+  Bước tiếp: gỡ `web/` khỏi repo `tsumind-lat-manh-ghep` (ADR-0003 mục 4.4); chờ thông tin máy cho lỗi "không hỗ trợ" khi tải APK.
+  26/12/2026 (LM, CUỐI PHIÊN): PR #33 khung chấp nhận repo chỉ còn app (đã gộp); `tsumind-lat-manh-ghep` PR #20 gỡ `web/` (CI đạt, chờ
+  gộp). CHỜ chủ dự án: gộp #32 + #34 (game-kit; #34 sửa khung client/public/shared + SECURITY.md + `--chi`, sau đó mỗi repo game
+  `dong-bo-khung --apply --chi <id>`), #20 (lat-manh-ghep), infra #39 (LO-0073); `tsu-kv dat-khoa may-agent-ghi`; thông tin máy cho lỗi
+  "không hỗ trợ" khi tải APK (APK đã kiểm hợp lệ: minSdk 24, v2+v3, căn 16 KB, MIME đúng - nghi chọn nhầm armeabi-v7a trên máy
+  chỉ 64-bit hoặc mở link trong trình duyệt của app chat). CHƯA ÁP, chờ chủ dự án xác nhận ở phiên game-kit: quyết định chuyển lời từ phiên
+  luyen-go-phim 26/12/2026 "chưa có người chơi thật" - bỏ điều kiện "sau APK đầu tiên" của ADR-0003 mục 4.4 (301 + gỡ `web/` ngay cho
+  noi-hinh/chu-chim/xin-chao), bỏ giữ Pages 12 tháng, bỏ bản cầu nối; giữ cổng chất lượng + ký ngoại tuyến (luyen-go-phim PR #43).
+  26/12/2026 (phiên luyen-go-phim, token riêng): 301 `luyen-go-phim.tsumind.com` + `.tsudev.com` -> `game.tsumind.com/luyen-go-phim/`: host
+  thêm vào `0e73666b…` (tsumind.com) và `a3901ee5…` (tsudev.com); quy tắc mới đặt trước mỗi quy tắc đó cho 4 đường SPA cũ
+  `/test` `/books` `/dashboard` `/leaderboard` về `/luyen-go-phim/`: `444f30fb…` (tsumind.com), `f0f12281…` (tsudev.com). Bulk Redirects tạm
+  đã gỡ. Lùi: xoá `444f30fb…`/`f0f12281…` + bỏ host khỏi 2 quy tắc chung của game-kit.
+  26/12/2026 (LM): token chuyển hướng hạn 25/01/2027, đã ghi sổ hạn (`so-han.py`). Quyền ruleset là nhóm hạ tầng nhạy: ngoại lệ chủ dự án
+  giao 26/12/2026. Cài `tsu-kv` + `bws` 2.1.0 (`cai-kv.sh`, mã băm khớp ghim); CHỜ chủ dự án `tsu-kv dat-khoa may-agent-ghi` (terminal
+  riêng) để dùng token gốc `cloudflare-tsumind-tao-token` trong kho. Phiếu `tsumind-org/tsumind-infra` LO-0073 (PR infra #39): quy tắc chung
+  `37444c77…` mẫu `https://*` làm `http://<sp>.tsudev.com` 301 về chính nó (14 host); kèm báo 2 quy tắc game-kit (giữ, không ref `tsumind_`).
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
