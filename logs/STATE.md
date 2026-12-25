@@ -19,7 +19,12 @@
   `tsumind.com`. Lớp chặn thật cần nâng gói Team hoặc chuyển repo public - chủ dự án quyết.
   26/12/2026 (LM): A1 Lật Mảnh Ghép XONG - `TsuGameLabs/tsumind-lat-manh-ghep-releases` v1.0.0 công khai (arm64-v8a + armeabi-v7a +
   SHA256SUMS, kiểm ẩn danh khớp), khoá ký SHA-256 `E0:9D:0C:A4:C3:07:89:6D:C6:62:9A:2C:D9:DB:AC:ED:16:B5:CE:6A:E6:63:8B:7F:2D:8E:03:FB:A7:6D:7D:46`;
-  trang đổi `da-phat-hanh` + `apk_url` (PR này). Bước tiếp: 301 Bulk Redirects `lat-manh-ghep.tsumind.com`/`.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/`.
+  trang đổi `da-phat-hanh` + `apk_url` (PR #31).
+  26/12/2026 (LM, kiểm `curl`): 301 ĐÃ CHẠY cho 2 game có APK - `lat-manh-ghep` + `luyen-go-phim` `.tsumind.com`/`.tsudev.com`
+  -> `game.tsumind.com/<id>/`; 3 game chưa có APK + nuicam3d vẫn web ở `<id>.tsumind.com` (đúng ADR-0003). Gỡ `web/`: luyen-go-phim
+  đã gộp (#45); lat-manh-ghep PR #20 CI xanh, CLEAN - CHỜ CHỦ DỰ ÁN GỘP. G7 phiếu đã gửi (`tsumind-nuicam3d` HD-TZZDR), LM-129 đã gửi.
+  Còn lại đều là việc chủ dự án: A1 cho xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau (`docs/PHAT_HANH.md` mục 2);
+  phát hành xong thì agent đổi `da-phat-hanh` + `apk_url`, rồi thêm 301 + gỡ `web/` repo game đó.
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng

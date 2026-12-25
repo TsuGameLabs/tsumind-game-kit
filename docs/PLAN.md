@@ -89,6 +89,6 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
       `<id>.tsudev.com`; gỡ `web/` khỏi repo game sau APK đầu tiên; phiếu bộ quy ước LM-129 (tên miền, ngân sách hiệu năng).
 - [x] **G3** Nối Hình - **G4** Chú Chim Vỗ Cánh (Ticker + CustomPainter, không Flame) - **G5** Xin Chào Núi Cấm - **G6** Luyện Gõ Phím: app đã gộp 25/12/2026.
 - [ ] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): workflow ký ở Environment duyệt tay, khoá do chủ dự án tạo.
-- [ ] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn.
+- [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
