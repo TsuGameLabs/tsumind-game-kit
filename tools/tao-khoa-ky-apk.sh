@@ -11,7 +11,7 @@
 # Mật khẩu KHÔNG bao giờ nằm trên dòng lệnh (keytool đọc bằng -storepass:file), không in ra màn hình.
 # KHÔNG BAO GIỜ ghi đè khoá đã có: mất khoá = không cập nhật được app cho người đã cài.
 #
-# SAU KHI CHẠY: lưu 2 tệp của mỗi game vào Bitwarden (tệp đính kèm của một mục "Khoá ký APK <id>"), rồi giữ bản ở máy để ký.
+# SAU KHI CHẠY: tự sao lưu mã hoá bằng tools/sao-luu-khoa-ky.sh (cần --cai-dat một lần); đính kèm bản .age vào Bitwarden.
 set -euo pipefail
 umask 077
 
@@ -38,5 +38,8 @@ for id in "${ds[@]}"; do
   echo "$id: đã tạo khoá. Dấu vân tay SHA-256 (công khai, ghi vào phiếu/README được): $fp"
 done
 echo
-echo "VIỆC TIẾP THEO (bắt buộc): lưu $KHO/<id>.jks và $KHO/<id>.matkhau của mỗi game vào Bitwarden."
+# Sao lưu mã hoá ngay (tools/sao-luu-khoa-ky.sh; timer .path cũng tự chạy khi thư mục ky-apk đổi).
+if [ -r "$HOME/.config/tsumind/khoa-ky/sao-luu-ngoai-may.pub" ]; then bash "$GOC/tools/sao-luu-khoa-ky.sh"
+else echo "CHƯA CÀI sao lưu mã hoá - chạy ngay: bash $GOC/tools/sao-luu-khoa-ky.sh --cai-dat" >&2; fi
+echo "VIỆC TIẾP THEO (bắt buộc): đính kèm bản .age mới nhất ở ~/sao-luu/khoa-ky/ vào mục Bitwarden khoá giải mã sao lưu."
 echo "Ký và đăng bản phát hành: bash tools/ky-phat-hanh-apk.sh <id>"
