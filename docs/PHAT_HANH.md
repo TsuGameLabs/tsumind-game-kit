@@ -51,6 +51,38 @@ Vì sao không ký trong CI: org TsuGameLabs ở gói GitHub miễn phí, repo r
 (HTTP 422, đo 25/12/2026). Khoá trong secret không có người duyệt thì workflow nào chạy trên `main` cũng ký được - trái ADR-0022 mục
 2.2.1. Nên khoá chỉ nằm trên máy chủ dự án; CI dựng và kiểm APK, kịch bản ký lại rồi đăng.
 
+### 2.0. Sao lưu mã hoá khoá ký + token (BẮT BUỘC trước khi tạo khoá mới - cài một lần mỗi máy)
+
+Khoá ký và token trên một máy phải luôn có >= 2 bản ngoài máy đó (SECURITY_BASELINE 12.3; ADR-0040/0042). Sao lưu tự động của hệ chỉ
+chạy một chiều DELL -> LM, nên khoá tạo trên LM trước đây chỉ có một bản. `tools/sao-luu-khoa-ky.sh` lấp chỗ này:
+
+- Gói toàn bộ `~/.config/tsumind` (trừ khoá giải mã sao lưu), mã hoá `age` tới khoá CÔNG KHAI `khoa-ky/sao-luu-ngoai-may.pub`, giải mã thử
+  (so mã băm, không ghi bản rõ), giữ 60 bản ở `~/sao-luu/khoa-ky/` (700/600). Timer systemd của người dùng: mỗi giờ + ngay khi `ky-apk/` đổi;
+  không đổi gì thì không tạo bản mới. Không in giá trị bí mật; agent không chạy kịch bản (agent bị chặn đọc `~/.config/tsumind`).
+- Nơi giữ: (1) bản gốc trên máy; (2) Bitwarden: khoá giải mã + bản `.age` mới nhất; (3) giấy: dòng `AGE-SECRET-KEY-...`;
+  (4) máy DELL KÉO `~/sao-luu/khoa-ky/` về (phiếu gửi phiên hạ tầng; một chiều, không đồng bộ hai chiều - ADR-0040).
+- Khôi phục: `bash tools/sao-luu-khoa-ky.sh --khoi-phuc <tệp.age> <thư mục trống>`. Diễn tập khôi phục hằng tháng.
+
+```bash
+bash tools/sao-luu-khoa-ky.sh --cai-dat   # một lần: tạo cặp khoá sao lưu, cài timer, sao lưu lượt đầu, in việc cần làm với Bitwarden
+bash tools/sao-luu-khoa-ky.sh --kiem      # mã 0 = lượt cuối đạt trong 26 giờ (agent được chạy lệnh này: chỉ đọc tệp trạng thái)
+```
+
+`age` không cần `sudo`: `apt-get download age && dpkg -x age_*.deb x && install -m 755 x/usr/bin/age* ~/.local/bin/` (gói Ubuntu đã ký,
+mã băm khớp chỉ mục apt; LM đã cài 1.1.1 ngày 26/12/2026).
+
+### 2.0.1. Chuỗi lệnh cho 3 game chưa phát hành (xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau)
+
+```bash
+bash tools/sao-luu-khoa-ky.sh --cai-dat                                   # nếu chưa cài; làm ngay 3 việc Bitwarden/giấy nó in ra
+bash tools/tao-khoa-ky-apk.sh xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau   # tự sao lưu ngay sau khi tạo
+for id in xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau; do bash tools/ky-phat-hanh-apk.sh $id --thu || break; done
+for id in xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau; do bash tools/ky-phat-hanh-apk.sh $id; done
+bash tools/sao-luu-khoa-ky.sh --kiem                                      # rồi đính kèm bản .age mới nhất vào Bitwarden
+```
+
+Xong thì báo agent: agent đổi `da-phat-hanh` + `apk_url` cho 3 game (site tự triển khai).
+
 ### 2.1. Tạo khoá (một lần, terminal riêng, ở thư mục repo này)
 
 ```bash
