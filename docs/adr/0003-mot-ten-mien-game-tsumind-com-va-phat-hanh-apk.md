@@ -11,7 +11,7 @@
 ## 1. Bối cảnh
 
 Sau ADR-0002, trang web của mỗi game chỉ còn là trang giới thiệu tĩnh sinh từ `danh-muc.json` (`tools/sinh-gioi-thieu.mjs`). Nhưng
-hạ tầng vẫn như thời còn chơi trên web: 6 tên miền phụ `<id>.tsumind.com`, 6 project Cloudflare Pages `tsudev-<id>`, 6 bản `_headers`,
+hạ tầng vẫn như thời còn chơi trên web: 6 tên miền phụ `<id>.tsumind.com`, 6 project Cloudflare Pages `tsudev-<id>`, 6 bản `_headers`, <!-- TMNC-EXCEPTION: tên project Pages / tên miền cũ đang chạy, cần chuyển hướng (D-07) -->
 6 lượt triển khai. Một trang tĩnh vài chục KB không cần 6 bộ hạ tầng.
 
 ## 2. Quyết định
@@ -22,7 +22,7 @@ hạ tầng vẫn như thời còn chơi trên web: 6 tên miền phụ `<id>.ts
   `tsumind-game`, dựng **từ game-kit** (nơi đã có `danh-muc.json`, bộ sinh, CSS, ảnh): `node tools/sinh-gioi-thieu.mjs --site <thư mục>`.
 - Repo game không còn `web/` để triển khai: chỉ còn `app/` (mã app) và ảnh chụp app. Ảnh + logo + `og-image` của mỗi game nằm ở
   `trang/<id>/` trong game-kit (chép một chiều bằng `--lay-anh`, nguồn là `app/tool/chup_anh_test.dart` của repo game).
-- Tên miền phụ cũ `<id>.tsumind.com` và `<id>.tsudev.com` chuyển hướng **301 vĩnh viễn** sang `game.tsumind.com/<id>/` (giữ đường
+- Tên miền phụ cũ `<id>.tsumind.com` và `<id>.tsudev.com` chuyển hướng **301 vĩnh viễn** sang `game.tsumind.com/<id>/` (giữ đường <!-- TMNC-EXCEPTION: tên project Pages / tên miền cũ đang chạy, cần chuyển hướng (D-07) -->
   dẫn con) bằng Cloudflare Bulk Redirects, giữ tối thiểu 12 tháng. Project Pages cũ chỉ gỡ sau khi chuyển hướng đã chạy và kiểm
   bằng `curl -I` (việc của chủ dự án, ADR-0032: không xoá tài nguyên khi chưa có lối lui).
 - **Ngoại lệ Núi Cấm 3D**: nếu bản 3D còn chạy trên web (mục 2.3), nó giữ tên miền riêng (Vite base, route Workers và studio quản trị
