@@ -26,6 +26,10 @@
   `TSUMIND_CF_ENV=~/.config/tsumind/cloudflare-tsumind-game-redirect.env` (Account token: Filter Lists/Mass URL Redirects Edit, Pages
   Read, Zone Read, DNS Read, Single Redirect Edit; 2 zone). Project Pages `tsudev-lat-manh-ghep` GIỮ (gỡ sau 12 tháng, chủ dự án).
   Bước tiếp: gỡ `web/` khỏi repo `tsumind-lat-manh-ghep` (ADR-0003 mục 4.4); chờ thông tin máy cho lỗi "không hỗ trợ" khi tải APK.
+  26/12/2026 (phiên luyen-go-phim, token riêng): 301 `luyen-go-phim.tsumind.com` + `.tsudev.com` -> `game.tsumind.com/luyen-go-phim/`: host
+  thêm vào `0e73666b…` (tsumind.com) và `a3901ee5…` (tsudev.com); quy tắc mới đặt trước mỗi quy tắc đó cho 4 đường SPA cũ
+  `/test` `/books` `/dashboard` `/leaderboard` về `/luyen-go-phim/`: `444f30fb…` (tsumind.com), `f0f12281…` (tsudev.com). Bulk Redirects tạm
+  đã gỡ. Lùi: xoá `444f30fb…`/`f0f12281…` + bỏ host khỏi 2 quy tắc chung của game-kit.
   26/12/2026 (LM): token chuyển hướng hạn 25/01/2027, đã ghi sổ hạn (`so-han.py`). Quyền ruleset là nhóm hạ tầng nhạy: ngoại lệ chủ dự án
   giao 26/12/2026. Cài `tsu-kv` + `bws` 2.1.0 (`cai-kv.sh`, mã băm khớp ghim); CHỜ chủ dự án `tsu-kv dat-khoa may-agent-ghi` (terminal
   riêng) để dùng token gốc `cloudflare-tsumind-tao-token` trong kho. Phiếu `tsumind-org/tsumind-infra` LO-0073 (PR infra #39): quy tắc chung
