@@ -165,10 +165,10 @@
       ],
       "app": {
         "android_id": "com.tsumind.latmanhghep",
-        "trang_thai": "sap-ra-mat",
+        "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
-        "dung_luong": "8 MB",
+        "dung_luong": "17 MB",
         "mau": "#1F4E8C",
         "anh": [
           {
@@ -201,7 +201,8 @@
             "Chơi lúc nào cũng được",
             "Tự tạm dừng khi rời app, không cần mạng, có chế độ Tối và giảm chuyển động."
           ]
-        ]
+        ],
+        "apk_url": "https://github.com/TsuGameLabs/tsumind-lat-manh-ghep-releases/releases/latest"
       }
     },
     {
