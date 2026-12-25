@@ -6,6 +6,13 @@
 
 ### Thêm
 
+- Phát hành APK ký ngoại tuyến (ADR-0003 mục 2.4): `tools/tao-khoa-ky-apk.sh` (khoá PKCS12 RSA 4096 mỗi game, mật khẩu ngẫu nhiên
+  trong tệp 600, không ghi đè), `tools/ky-phat-hanh-apk.sh` (APK của đúng commit `main` -> ký lại v2/v3 -> kiểm vân tay -> SHA256SUMS ->
+  Release ở repo `-releases`; `--thu`, `--nhap`); `docs/PHAT_HANH.md` (tạo token Cloudflare + đặt secret, tạo khoá, phát hành).
+  Environment `production` (chỉ `main`) đã tạo cho triển khai `game.tsumind.com`.
+
+### Thêm
+
 - Site trò chơi `game.tsumind.com` (ADR-0003): `tools/sinh-gioi-thieu.mjs --site` dựng danh mục `/` + trang `/<id>/` (chỉ HTML + CSS,
   JSON-LD `SoftwareApplication`) từ `danh-muc.json` (thêm `site`, `nen_tang` cho mọi game, `app` cho 5 game); `--lay-anh` / `--check-anh`
   cho ảnh app ở `trang/<id>/`; `tools/sinh-tai-san-site.py` sinh tài sản chung (favicon 11 KB, og-image, manifest, `_headers` CSP

@@ -53,6 +53,10 @@ khởi động chậm trên máy yếu - đúng thứ ADR-0002 muốn bỏ.
 - **Giai đoạn A1**: APK ký khoá phát hành, đăng trên Release của repo công khai `TsuGameLabs/tsumind-<id>-releases` (tách ABI, kèm
   SHA-256). Khoá ký chỉ chủ dự án nắm, ở Environment duyệt tay (ADR-0022 bộ quy ước). Trang giới thiệu đổi `app.trang_thai` sang
   `da-phat-hanh` + `apk_url`.
+- **Ký ngoại tuyến (sửa 25/12/2026)**: org TsuGameLabs ở gói GitHub miễn phí, repo riêng tư không đặt được người duyệt bắt buộc cho
+  Environment (HTTP 422). Khoá trong secret không có người duyệt thì mọi workflow trên `main` ký được, trái ADR-0022 mục 2.2.1. Nên khoá
+  KHÔNG lên GitHub: CI dựng APK, chủ dự án chạy `tools/ky-phat-hanh-apk.sh` (ký lại bằng khoá ở `~/.config/tsumind/ky-apk/`, kiểm vân
+  tay, đăng); khoá tạo bằng `tools/tao-khoa-ky-apk.sh`. Hướng dẫn: `docs/PHAT_HANH.md`.
 - **Giai đoạn A2**: Google Play khi qua cổng: có người chơi thật, 2 tuần không lỗi nghiêm trọng, chính sách quyền riêng tư ở
   `game.tsumind.com/<id>/` (đã có mục Quyền riêng tư), AAB ký.
 - **Giai đoạn B** (nền tảng khác): chỉ khi có nhu cầu đo được, mỗi nền tảng một ADR.
