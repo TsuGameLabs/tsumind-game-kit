@@ -42,6 +42,14 @@
   riêng) để dùng token gốc `cloudflare-tsumind-tao-token` trong kho. Phiếu `tsumind-org/tsumind-infra` LO-0073 (PR infra #39): quy tắc chung
   `37444c77…` mẫu `https://*` làm `http://<sp>.tsudev.com` 301 về chính nó (14 host); kèm báo 2 quy tắc game-kit (giữ, không ref `tsumind_`).
   26/12/2026 (LM, chủ dự án uỷ quyền gộp): `tsumind-lat-manh-ghep` #20 gỡ `web/` ĐÃ GỘP. G7 phiếu đã gửi (HD-TZZDR), LM-129 đã gửi.
+  26/12/2026 (LM, chủ dự án xác nhận + uỷ quyền): ADR-0003 sửa (#37, #38) - bỏ điều kiện "sau APK đầu tiên" và mốc giữ Pages 12 tháng.
+  301 thêm `xin-chao-nui-cam`, `chu-chim-vo-canh`, `noi-hinh-giong-nhau` vào quy tắc `0e73666b…` (tsumind.com) + `a3901ee5…` (tsudev.com)
+  (kiểm `curl` 12/12: 301 một lần, giữ đường dẫn + truy vấn; lùi: bỏ 3 host khỏi 2 quy tắc). Gỡ `web/` 3 repo (#21 mỗi repo, đã gộp);
+  đồng bộ khung `730d0e5` xuống 5 repo (đã gộp, `--check` 0 lệch). Windows luyen-go-phim -> v26.12.2601 (định danh tsumind).
+  Phiên luyen-go-phim (chủ dự án uỷ quyền) sửa vòng lặp http:// của quy tắc chung `37444c77…` (tsudev.com, ruleset v12): đích
+  `"*://*.tsudev.com/*"` -> `"https://${2}.tsumind.com/${3}"`; 14 host http+https 301 một lần; lùi: đặt lại biểu thức cũ.
+  CÒN (chủ dự án): ký + đăng APK 3 game (`docs/PHAT_HANH.md` mục 2) -> agent đổi `da-phat-hanh` + `apk_url`; gỡ Pages `tsudev-<id>` (5 game
+  đã 301; ADR-0032). Ghi chú: `trangWeb` trong app vẫn hiện `<id>.tsumind.com` (301 đúng) - đổi sang `game.tsumind.com/<id>/` ở bản app sau.
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
