@@ -78,8 +78,13 @@ cai_dat() {
   cat > "$dv/tsumind-saoluu-khoa-ky.service" <<EOF
 [Unit]
 Description=TsuMIND - sao lưu mã hoá khoá ký + token (~/.config/tsumind -> ~/sao-luu/khoa-ky)
+# Tạo khoá ghi nhiều tệp liền nhau => .path kích dồn dập (đo 26/12/2026: start-limit-hit sau 6 lượt trong 20 giây).
+StartLimitIntervalSec=10min
+StartLimitBurst=30
 [Service]
 Type=oneshot
+# Chờ 30 giây để gom một loạt thay đổi thành một lượt (đang chờ thì sự kiện mới không kích lượt khác).
+ExecStartPre=/usr/bin/sleep 30
 ExecStart=/usr/bin/env bash $goc/tools/sao-luu-khoa-ky.sh
 EOF
   cat > "$dv/tsumind-saoluu-khoa-ky.timer" <<'EOF'

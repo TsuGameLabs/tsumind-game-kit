@@ -56,6 +56,10 @@
   (ngừng Tauri, luyen-go-phim PR #51). Agent bị chặn đọc `~/.config/tsumind` (cả `find`/`du`) => tạo khoá, ký, sao lưu do chủ dự án chạy.
   ! CHỦ DỰ ÁN (terminal riêng, `docs/PHAT_HANH.md` mục 2.0 + 2.0.1): `sao-luu-khoa-ky.sh --cai-dat` -> Bitwarden + giấy -> tạo khoá 3 game ->
   ký + đăng 3 game. ! Xoá Pages `tsudev-<id>` (5 game) - lệnh xoá Pages bị cấm với agent.
+  26/12/2026 (LM): chủ dự án đã chạy `--cai-dat`, tạo khoá + ký + đăng 3 game: v1.0.0 công khai (arm64-v8a + armeabi-v7a + SHA256SUMS,
+  agent tải ẩn danh, `sha256sum -c` + `apksigner verify` khớp). Chứng chỉ SHA-256: xin-chao-nui-cam `5dab112e…1ad5`, chu-chim-vo-canh
+  `ed392584…dbca9`, noi-hinh-giong-nhau `07625c00…2f45`. 5/5 game `da-phat-hanh`. `.path` sao lưu dính start-limit khi tạo khoá (6 lượt/20 s)
+  -> thêm chờ 30 s + StartLimitBurst 30 (đã áp vào unit máy này). ! Bitwarden: khoá giải mã + bản .age mới nhất (chủ dự án).
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
