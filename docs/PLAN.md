@@ -91,6 +91,6 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
       Đã chạy 26/12/2026: `lat-manh-ghep` (`*.tsumind.com` + `*.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/`, kiểm `curl` đạt).
 - [ ] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). Đã phát hành:
       `lat-manh-ghep` 1.0.0 (26/12/2026), `luyen-go-phim` 1.0.0 (#30). Còn: `noi-hinh-giong-nhau`, `chu-chim-vo-canh`, `xin-chao-nui-cam`.
-- [ ] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn.
+- [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.

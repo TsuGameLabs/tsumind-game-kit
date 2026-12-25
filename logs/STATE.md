@@ -41,6 +41,7 @@
   giao 26/12/2026. Cài `tsu-kv` + `bws` 2.1.0 (`cai-kv.sh`, mã băm khớp ghim); CHỜ chủ dự án `tsu-kv dat-khoa may-agent-ghi` (terminal
   riêng) để dùng token gốc `cloudflare-tsumind-tao-token` trong kho. Phiếu `tsumind-org/tsumind-infra` LO-0073 (PR infra #39): quy tắc chung
   `37444c77…` mẫu `https://*` làm `http://<sp>.tsudev.com` 301 về chính nó (14 host); kèm báo 2 quy tắc game-kit (giữ, không ref `tsumind_`).
+  26/12/2026 (LM, chủ dự án uỷ quyền gộp): `tsumind-lat-manh-ghep` #20 gỡ `web/` ĐÃ GỘP. G7 phiếu đã gửi (HD-TZZDR), LM-129 đã gửi.
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
