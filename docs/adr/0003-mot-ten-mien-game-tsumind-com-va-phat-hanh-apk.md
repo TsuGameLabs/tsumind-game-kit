@@ -25,9 +25,9 @@ hạ tầng vẫn như thời còn chơi trên web: 6 tên miền phụ `<id>.ts
 - Tên miền phụ cũ `<id>.tsumind.com` và `<id>.tsudev.com` chuyển hướng **301 vĩnh viễn** sang `game.tsumind.com/<id>/` (giữ đường <!-- TMNC-EXCEPTION: tên project Pages / tên miền cũ đang chạy, cần chuyển hướng (D-07) -->
   dẫn con) bằng Cloudflare Bulk Redirects, giữ tối thiểu 12 tháng. Project Pages cũ chỉ gỡ sau khi chuyển hướng đã chạy và kiểm
   bằng `curl -I` (việc của chủ dự án, ADR-0032: không xoá tài nguyên khi chưa có lối lui).
-- **Cơ chế chuyển hướng (sửa 26/12/2026)**: dùng **Single Redirect** theo zone thay cho Bulk Redirects. Zone `tsudev.com` đã có
-  quy tắc chung `<sp>.tsudev.com -> <sp>.tsumind.com` (phiên điều phối, TM7) và Single Redirect chạy TRƯỚC Bulk Redirects, nên Bulk
-  không bao giờ tới lượt. Game-kit giữ một quy tắc riêng mỗi zone (`tsumind-game-kit: <id>...`), đặt trước quy tắc chung ở `tsudev.com`,
+- **Cơ chế chuyển hướng (sửa 26/12/2026)**: dùng **Single Redirect** theo zone thay cho Bulk Redirects. Zone `tsudev.com` đã có <!-- TMNC-EXCEPTION: tên miền / tên Pages cũ đang chuyển hướng (D-07) -->
+  quy tắc chung `<sp>.tsudev.com -> <sp>.tsumind.com` (phiên điều phối, TM7) và Single Redirect chạy TRƯỚC Bulk Redirects, nên Bulk <!-- TMNC-EXCEPTION: tên miền / tên Pages cũ đang chuyển hướng (D-07) -->
+  không bao giờ tới lượt. Game-kit giữ một quy tắc riêng mỗi zone (`tsumind-game-kit: <id>...`), đặt trước quy tắc chung ở `tsudev.com`, <!-- TMNC-EXCEPTION: tên miền / tên Pages cũ đang chuyển hướng (D-07) -->
   đích `wildcard_replace(full_uri, "*://*.<zone>/*", "https://game.tsumind.com/${2}/${3}")` (giữ đường dẫn con + truy vấn, chừa
   `/.well-known/`). Thêm game: thêm host vào `http.host in {...}` của cả hai quy tắc. Token: `cloudflare-tsumind-game-redirect.env`.
 - **Ngoại lệ Núi Cấm 3D**: nếu bản 3D còn chạy trên web (mục 2.3), nó giữ tên miền riêng (Vite base, route Workers và studio quản trị
@@ -82,7 +82,7 @@ khởi động chậm trên máy yếu - đúng thứ ADR-0002 muốn bỏ.
 4. Chuyển hướng 301 (Single Redirect - xem ghi chú sửa ở mục 2.1) rồi gỡ `web/` khỏi repo game - sau khi có APK đầu tiên (không để người dùng mất chỗ chơi).
    **Sửa 26/12/2026 (chủ dự án xác nhận ở phiên game-kit, quyết định gốc từ phiên luyen-go-phim PR #43)**: chưa có người chơi thật
    nên BỎ điều kiện "sau khi có APK đầu tiên": mọi game (trừ ngoại lệ Núi Cấm 3D) chuyển 301 + gỡ `web/` ngay, trang hiện "sắp ra
-   mắt" tới khi có APK. Bỏ luôn mốc giữ Pages cũ 12 tháng (mục 2.1, mục 3): gỡ project Pages `tsudev-<id>` khi 301 đã kiểm `curl`
+   mắt" tới khi có APK. Bỏ luôn mốc giữ Pages cũ 12 tháng (mục 2.1, mục 3): gỡ project Pages `tsudev-<id>` khi 301 đã kiểm `curl` <!-- TMNC-EXCEPTION: tên miền / tên Pages cũ đang chuyển hướng (D-07) -->
    (vẫn là việc chủ dự án, ADR-0032). Giữ nguyên: cổng chất lượng ADR-0002 mục 3.3 + 3.4 và ký APK ngoại tuyến (`docs/PHAT_HANH.md`).
 5. Phiếu Núi Cấm 3D (mục 2.3) và phiếu bộ quy ước LM-129.
 
