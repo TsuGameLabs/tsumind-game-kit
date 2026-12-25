@@ -51,6 +51,16 @@ if ! gh repo view "$PH" >/dev/null 2>&1; then
   gh repo create "$PH" --public --description "Bản phát hành app Android $id (TsuMIND, TsuGameLabs) - chỉ tệp đã ký, không mã nguồn" \
     --homepage "https://game.tsumind.com/$id/"
 fi
+# Repo mới tạo chưa có commit thì GitHub không tạo được tag cho Release ("Repository is empty", 25/12/2026): đặt README làm
+# commit đầu. Kiểm bằng commits (409 khi trống), không bằng .size (cập nhật trễ). Chạy lại sau lần lỗi đó cũng tự sửa.
+if ! gh api "repos/$PH/commits?per_page=1" >/dev/null 2>&1; then
+  doc=$(printf '%s\n' "# tsumind-$id-releases" "" \
+    "Bản phát hành app Android \`$id\` của TsuMIND (TsuGameLabs): chỉ tệp APK đã ký, không có mã nguồn." "" \
+    "- Trang giới thiệu: https://game.tsumind.com/$id/" \
+    "- Tải bản mới nhất: https://github.com/$PH/releases/latest" \
+    "- Dấu vân tay chứng chỉ ký (SHA-256): \`$fp_khoa\`" | base64 -w0)
+  gh api -X PUT "repos/$PH/contents/README.md" -f message="docs: README cho repo phát hành" -f content="$doc" >/dev/null
+fi
 ghi=$(printf '%s\n' "Bản Android $ten_ver của TsuMIND - $id." "" \
   "- Chọn tệp theo máy: arm64-v8a (hầu hết máy từ 2017), armeabi-v7a (máy cũ 32-bit)." \
   "- Kiểm tệp: so SHA-256 với SHA256SUMS.txt." \
