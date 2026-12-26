@@ -87,10 +87,12 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [ ] **G2** Site `game.tsumind.com` (ADR-0003): bộ dựng `--site` + tài sản `trang/` (PR này); workflow triển khai theo mẫu app-lich
       `trien-khai-web.yml` (chủ dự án đặt secret ở Environment `production`, rà làn C); chuyển hướng 301 (Single Redirect, ADR-0003 sửa 26/12/2026) từ `<id>.tsumind.com` /
       `<id>.tsudev.com`; gỡ `web/` khỏi repo game sau APK đầu tiên; phiếu bộ quy ước LM-129 (tên miền, ngân sách hiệu năng).
+      26/12/2026: site + 301 (5 game) + gỡ `web/` (5 repo) + LM-129 XONG. Còn: (1) DNS `AAAA 100::` proxied cho 5 host x 2 zone thay CNAME trỏ
+      Pages - gỡ tên miền khỏi Pages xoá luôn CNAME làm 301 chết (luyen-go-phim đang chết); (2) gỡ 2 Pages còn lại sau bước (1).
 - [x] **G3** Nối Hình - **G4** Chú Chim Vỗ Cánh (Ticker + CustomPainter, không Flame) - **G5** Xin Chào Núi Cấm - **G6** Luyện Gõ Phím: app đã gộp 25/12/2026.
       Đã chạy 26/12/2026: `lat-manh-ghep` (`*.tsumind.com` + `*.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/`, kiểm `curl` đạt).
-- [ ] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). Đã phát hành:
-      `lat-manh-ghep` 1.0.0 (26/12/2026), `luyen-go-phim` 1.0.0 (#30). Còn: `noi-hinh-giong-nhau`, `chu-chim-vo-canh`, `xin-chao-nui-cam`.
+- [x] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). 5/5 game v1.0.0 công khai
+      26/12/2026 (lat-manh-ghep, luyen-go-phim, xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau); khoá ký sao lưu mã hoá (`tools/sao-luu-khoa-ky.sh`).
 - [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.

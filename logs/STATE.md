@@ -60,6 +60,11 @@
   agent tải ẩn danh, `sha256sum -c` + `apksigner verify` khớp). Chứng chỉ SHA-256: xin-chao-nui-cam `5dab112e…1ad5`, chu-chim-vo-canh
   `ed392584…dbca9`, noi-hinh-giong-nhau `07625c00…2f45`. 5/5 game `da-phat-hanh`. `.path` sao lưu dính start-limit khi tạo khoá (6 lượt/20 s)
   -> thêm chờ 30 s + StartLimitBurst 30 (đã áp vào unit máy này). ! Bitwarden: khoá giải mã + bản .age mới nhất (chủ dự án).
+  26/12/2026 (LM): SỰ CỐ - `luyen-go-phim.tsumind.com`/`.tsudev.com` không phân giải (gỡ tên miền khỏi Pages xoá CNAME) => 301 chết. Pages
+  `tsudev-luyen-go-phim`, `-xin-chao-nui-cam`, `-chu-chim-vo-canh` đã xoá; xin-chao/chu-chim còn CNAME (proxied, trỏ pages.dev đã xoá -
+  301 vẫn chạy nhưng là CNAME treo). Còn Pages `tsudev-lat-manh-ghep`, `-noi-hinh-giong-nhau`: KHÔNG gỡ tên miền trước khi có AAAA.
+  ! Cần token DNS Edit: chủ dự án `tsu-kv dat-khoa may-agent-ghi` (+ `may-dieu-phoi`) => agent tạo token con DNS Edit 2 zone, đổi 10 bản ghi
+  sang `AAAA 100::` proxied, kiểm curl 20 địa chỉ, rồi chủ dự án gỡ 2 Pages còn lại. README 4 repo game + `trangWeb` -> game.tsumind.com (#22).
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng
