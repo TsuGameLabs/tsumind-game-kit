@@ -53,19 +53,25 @@ Vì sao không ký trong CI: org TsuGameLabs ở gói GitHub miễn phí, repo r
 
 ### 2.0. Sao lưu mã hoá khoá ký + token (BẮT BUỘC trước khi tạo khoá mới - cài một lần mỗi máy)
 
-Khoá ký và token trên một máy phải luôn có >= 2 bản ngoài máy đó (SECURITY_BASELINE 12.3; ADR-0040/0042). Sao lưu tự động của hệ chỉ
-chạy một chiều DELL -> LM, nên khoá tạo trên LM trước đây chỉ có một bản. `tools/sao-luu-khoa-ky.sh` lấp chỗ này:
+Khoá ký và token trên một máy phải luôn có bản mã hoá ở nơi khác (`SECURITY_BASELINE.md` 12.12 điểm 6, ADR-0058 mục 5). Công cụ dùng chung cho cả máy,
+nằm ở bộ quy ước (`scripts/sao-luu/sao-luu-khoa-ky.sh`) và chạy từ bản cài `~/.local/bin/sao-luu-khoa-ky.sh`. Repo này không giữ bản riêng (LO-0077).
 
 - Gói toàn bộ `~/.config/tsumind` (trừ khoá giải mã sao lưu), mã hoá `age` tới khoá CÔNG KHAI `khoa-ky/sao-luu-ngoai-may.pub`, giải mã thử
-  (so mã băm, không ghi bản rõ), giữ 60 bản ở `~/sao-luu/khoa-ky/` (700/600). Timer systemd của người dùng: mỗi giờ + ngay khi `ky-apk/` đổi;
-  không đổi gì thì không tạo bản mới. Không in giá trị bí mật; agent không chạy kịch bản (agent bị chặn đọc `~/.config/tsumind`).
-- Nơi giữ: (1) bản gốc trên máy; (2) Bitwarden: khoá giải mã + bản `.age` mới nhất; (3) giấy: dòng `AGE-SECRET-KEY-...`;
-  (4) máy DELL KÉO `~/sao-luu/khoa-ky/` về (phiếu gửi phiên hạ tầng; một chiều, không đồng bộ hai chiều - ADR-0040).
-- Khôi phục: `bash tools/sao-luu-khoa-ky.sh --khoi-phuc <tệp.age> <thư mục trống>`. Diễn tập khôi phục hằng tháng.
+  (so mã băm, không ghi bản rõ), để ở `~/sao-luu/khoa-ky/` (700/600). Lịch systemd của người dùng: mỗi giờ + ngay khi `ky-apk/` đổi;
+  không đổi gì và bản cuối còn nguyên thì không tạo bản mới. Không in giá trị bí mật.
+- **Khoá giải mã và bản `.age` ở hai nơi khác nhau**, vì ai có cả hai là có toàn bộ khoá:
+
+| Thứ | Cất ở đâu | Không để ở đâu |
+| --- | --- | --- |
+| Khoá giải mã `sao-luu-ngoai-may.key` | Bitwarden cá nhân của chủ dự án + một bản giấy (và bản đang dùng trên máy) | Secrets Manager, máy khác đang giữ bản `.age` |
+| Bản `.age` | `~/sao-luu/khoa-ky/` + một máy khác của hệ kéo về, chỉ đọc, một chiều (KN-0079) | Bitwarden, GitHub, dịch vụ công cộng |
+
+- Ai chạy: agent được chạy `--cai-dat`, lượt sao lưu và `--kiem`. `--thay-khoa`, `--khoi-phuc` và việc cất khoá giải mã là của chủ dự án.
+- Khôi phục: `bash ~/.local/bin/sao-luu-khoa-ky.sh --khoi-phuc <tệp.age> <thư mục trống>`. Diễn tập khôi phục hằng tháng.
 
 ```bash
-bash tools/sao-luu-khoa-ky.sh --cai-dat   # một lần: tạo cặp khoá sao lưu, cài timer, sao lưu lượt đầu, in việc cần làm với Bitwarden
-bash tools/sao-luu-khoa-ky.sh --kiem      # mã 0 = lượt cuối đạt trong 26 giờ (agent được chạy lệnh này: chỉ đọc tệp trạng thái)
+bash ~/projects/tsumind-org/tsumind-standards/scripts/sao-luu/sao-luu-khoa-ky.sh --cai-dat   # một lần mỗi máy, và khi bộ quy ước có bản mới
+bash ~/.local/bin/sao-luu-khoa-ky.sh --kiem   # mã 0 = lượt cuối đạt trong 26 giờ và bản cuối còn nguyên
 ```
 
 `age` không cần `sudo`: `apt-get download age && dpkg -x age_*.deb x && install -m 755 x/usr/bin/age* ~/.local/bin/` (gói Ubuntu đã ký,
@@ -74,11 +80,11 @@ mã băm khớp chỉ mục apt; LM đã cài 1.1.1 ngày 26/12/2026).
 ### 2.0.1. Chuỗi lệnh cho 3 game chưa phát hành (xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau)
 
 ```bash
-bash tools/sao-luu-khoa-ky.sh --cai-dat                                   # nếu chưa cài; làm ngay 3 việc Bitwarden/giấy nó in ra
+bash ~/.local/bin/sao-luu-khoa-ky.sh --kiem                                # phải mã 0; chưa cài thì xem mục 2.0
 bash tools/tao-khoa-ky-apk.sh xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau   # tự sao lưu ngay sau khi tạo
 for id in xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau; do bash tools/ky-phat-hanh-apk.sh $id --thu || break; done
 for id in xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau; do bash tools/ky-phat-hanh-apk.sh $id; done
-bash tools/sao-luu-khoa-ky.sh --kiem                                      # rồi đính kèm bản .age mới nhất vào Bitwarden
+bash ~/.local/bin/sao-luu-khoa-ky.sh --kiem                                # mã 0, rồi kiểm máy khác đã kéo bản .age mới nhất
 ```
 
 Xong thì báo agent: agent đổi `da-phat-hanh` + `apk_url` cho 3 game (site tự triển khai).
@@ -90,8 +96,8 @@ bash tools/tao-khoa-ky-apk.sh          # 5 game có app; hoặc: bash tools/tao-
 ```
 
 Sinh `~/.config/tsumind/ky-apk/<id>.jks` + `<id>.matkhau` (thư mục 700, tệp 600; mật khẩu ngẫu nhiên, không hiện ra màn hình, không
-nằm trên dòng lệnh). Không bao giờ ghi đè khoá đã có. **Ngay sau đó lưu 2 tệp của mỗi game vào Bitwarden** (tệp đính kèm của mục
-"Khoá ký APK <id>"): mất khoá là không cập nhật được app cho người đã cài.
+nằm trên dòng lệnh). Không bao giờ ghi đè khoá đã có. Kịch bản không tạo khoá khi sao lưu mã hoá (mục 2.0) chưa cài hoặc đang trượt, và tự sao lưu ngay
+sau khi tạo: mất khoá là không cập nhật được app cho người đã cài. Không chép rời 2 tệp này vào Bitwarden: khôi phục từ bản `.age` (ADR-0058 mục 5).
 
 ### 2.2. Phát hành một game
 

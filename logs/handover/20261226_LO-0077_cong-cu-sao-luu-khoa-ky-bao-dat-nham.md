@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0077
 - **Từ**: tsumind-standards (phiên điều phối, máy `vp`) - **Đến**: tsumind-game-kit
 - **Thời điểm**: 26/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: XONG
 - **Ưu tiên / hạn**: cao - làm trước lần tạo khoá ký kế tiếp
 - **AKB**: không
 
@@ -14,11 +14,11 @@ Bộ quy ước nhận `tools/sao-luu-khoa-ky.sh` theo KN-0079. Khi rà để đ
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Đổi mọi chỗ gọi `tools/sao-luu-khoa-ky.sh` (`tools/tao-khoa-ky-apk.sh`, `docs/PHAT_HANH.md`) sang bản cài trên máy `~/.local/bin/sao-luu-khoa-ky.sh`, rồi xoá bản cũ. Công cụ
+- [x] Đổi mọi chỗ gọi `tools/sao-luu-khoa-ky.sh` (`tools/tao-khoa-ky-apk.sh`, `docs/PHAT_HANH.md`) sang bản cài trên máy `~/.local/bin/sao-luu-khoa-ky.sh`, rồi xoá bản cũ. Công cụ
       dùng cho cả máy nên không nằm trong `.standards/`; cài từ `~/projects/tsumind-standards/scripts/sao-luu/sao-luu-khoa-ky.sh`.
-- [ ] `docs/PHAT_HANH.md` đang hướng dẫn cất khoá giải mã cùng chỗ với bản `.age`: sửa thành hai nơi khác nhau.
-- [ ] 👤 Trên `lm` và máy nào đã cài bản cũ: chủ dự án chạy lại `--cai-dat` bằng bản mới. Phải còn `sao-luu-ngoai-may.key` cũ trên máy lúc chạy. Bản mới đọc tiếp các bản `.age` đã có.
-- [ ] Sau khi cài: `--kiem` trả mã 0. Agent chỉ được chạy `--kiem`.
+- [x] `docs/PHAT_HANH.md` đang hướng dẫn cất khoá giải mã cùng chỗ với bản `.age`: sửa thành hai nơi khác nhau.
+- [x] 👤 Trên `lm` và máy nào đã cài bản cũ: chủ dự án chạy lại `--cai-dat` bằng bản mới. Phải còn `sao-luu-ngoai-may.key` cũ trên máy lúc chạy. Bản mới đọc tiếp các bản `.age` đã có.
+- [x] Sau khi cài: `--kiem` trả mã 0. Agent chỉ được chạy `--kiem`.
 
 ## 3. Bằng chứng
 
@@ -40,6 +40,8 @@ Bộ quy ước nhận `tools/sao-luu-khoa-ky.sh` theo KN-0079. Khi rà để đ
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: LM chạy `--cai-dat` bằng bản `main` (SHA-256 `9f43a504560b6e80...`), giữ cặp khoá cũ, lịch gọi `~/.local/bin/`; `--kiem` mã 0; `SHA256SUMS.txt`
+  khớp 8/8 bản. Repo: đổi chỗ gọi, xoá `tools/sao-luu-khoa-ky.sh`, sửa `docs/PHAT_HANH.md`.
+- **Ngày**: 27/12/2026
+- **Ghi chú cho phiên gửi**: agent chạy `--cai-dat` theo `SECURITY_BASELINE.md` 12.12 điểm 6 (sửa sau phiếu này). Bản `.age` chưa có trên máy khác cho tới khi
+  chủ dự án thêm khoá kéo của DELL (KN-0079).

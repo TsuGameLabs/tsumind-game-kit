@@ -4,6 +4,11 @@
 
 ## [Chưa phát hành]
 
+### Thay đổi
+
+- Sao lưu khoá ký dùng công cụ chung của bộ quy ước ở `~/.local/bin/sao-luu-khoa-ky.sh`; bỏ `tools/sao-luu-khoa-ky.sh` vì có bốn lỗi báo đạt nhầm
+  (LO-0077). `tools/tao-khoa-ky-apk.sh` dừng khi sao lưu chưa cài hoặc đang trượt. `docs/PHAT_HANH.md`: khoá giải mã và bản `.age` ở hai nơi khác nhau.
+
 ### Thêm
 
 - Triển khai `game.tsumind.com` qua CI (ADR-0003): `.github/workflows/trien-khai-site.yml` chép từ `tsumind-org/app-lich`

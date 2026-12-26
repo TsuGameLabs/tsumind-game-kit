@@ -14,7 +14,7 @@
 - Quy tắc 301: `0e73666b…` (zone `tsumind.com`), `a3901ee5…` (zone `tsudev.com`). Không cần sửa trong phiếu này. <!-- TMNC-EXCEPTION: zone cũ đang chuyển hướng (D-07) -->
 - `luyen-go-phim`: Pages đã xoá, DNS `AAAA 100::` proxied. 4 game kia: CNAME proxied trỏ `tsudev-<id>.pages.dev`, Pages còn gắn 2 tên miền. <!-- TMNC-EXCEPTION: tên Pages cũ (D-07) -->
 - `trangWeb` của 4 game đã trỏ trang mới trên `main`, CHƯA có trong APK 1.0.0. `luyen-go-phim` chưa đổi.
-- Sao lưu khoá ký: `bash tools/sao-luu-khoa-ky.sh --kiem`. Chủ dự án CHƯA xác nhận đã đính kèm bản sao vào Bitwarden.
+- Sao lưu khoá ký: `bash ~/.local/bin/sao-luu-khoa-ky.sh --kiem` (LO-0077). Chủ dự án CHƯA xác nhận đã cất khoá giải mã; bản `.age` không để ở Bitwarden.
 
 ## 2. Việc dang dở + bước tiếp theo CỤ THỂ
 

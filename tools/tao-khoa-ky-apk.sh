@@ -11,7 +11,8 @@
 # Mật khẩu KHÔNG bao giờ nằm trên dòng lệnh (keytool đọc bằng -storepass:file), không in ra màn hình.
 # KHÔNG BAO GIỜ ghi đè khoá đã có: mất khoá = không cập nhật được app cho người đã cài.
 #
-# SAU KHI CHẠY: tự sao lưu mã hoá bằng tools/sao-luu-khoa-ky.sh (cần --cai-dat một lần); đính kèm bản .age vào Bitwarden.
+# TRƯỚC KHI CHẠY: máy phải cài công cụ sao lưu của bộ quy ước (~/.local/bin/sao-luu-khoa-ky.sh, docs/PHAT_HANH.md mục 2.0). Chưa cài thì dừng,
+# không tạo khoá. Tạo xong thì tự sao lưu mã hoá.
 set -euo pipefail
 umask 077
 
@@ -23,6 +24,12 @@ command -v openssl >/dev/null || { echo "Cần openssl." >&2; exit 2; }
 
 if [ $# -gt 0 ]; then ds=("$@"); else
   mapfile -t ds < <(python3 -I -c 'import json,sys; print("\n".join(g["id"] for g in json.load(open(sys.argv[1]))["games"] if g.get("app")))' "$GOC/danh-muc.json")
+fi
+
+# SECURITY_BASELINE 12.12 điểm 6: có đường sao lưu chạy được rồi mới tạo khoá.
+SAO_LUU="$HOME/.local/bin/sao-luu-khoa-ky.sh"
+if [ ! -x "$SAO_LUU" ] || ! bash "$SAO_LUU"; then
+  echo "Sao lưu mã hoá chưa cài hoặc đang trượt - KHÔNG tạo khoá. Xem docs/PHAT_HANH.md mục 2.0." >&2; exit 2
 fi
 
 mkdir -p "$KHO" && chmod 700 "$KHO"
@@ -38,8 +45,8 @@ for id in "${ds[@]}"; do
   echo "$id: đã tạo khoá. Dấu vân tay SHA-256 (công khai, ghi vào phiếu/README được): $fp"
 done
 echo
-# Sao lưu mã hoá ngay (tools/sao-luu-khoa-ky.sh; timer .path cũng tự chạy khi thư mục ky-apk đổi).
-if [ -r "$HOME/.config/tsumind/khoa-ky/sao-luu-ngoai-may.pub" ]; then bash "$GOC/tools/sao-luu-khoa-ky.sh"
-else echo "CHƯA CÀI sao lưu mã hoá - chạy ngay: bash $GOC/tools/sao-luu-khoa-ky.sh --cai-dat" >&2; fi
-echo "VIỆC TIẾP THEO (bắt buộc): đính kèm bản .age mới nhất ở ~/sao-luu/khoa-ky/ vào mục Bitwarden khoá giải mã sao lưu."
+# Sao lưu ngay khoá vừa tạo (lịch .path cũng tự chạy khi thư mục ky-apk đổi).
+bash "$SAO_LUU" || { echo "Sao lưu TRƯỢT - KHÔNG phát hành bằng khoá mới tới khi: bash $SAO_LUU --kiem trả mã 0." >&2; exit 1; }
+echo "VIỆC TIẾP THEO (bắt buộc): bản .age mới nhất ở ~/sao-luu/khoa-ky/ phải có trên máy khác của hệ trước khi phát hành."
+echo "KHÔNG để bản .age trong Bitwarden: khoá giải mã đã ở đó (docs/PHAT_HANH.md mục 2.0)."
 echo "Ký và đăng bản phát hành: bash tools/ky-phat-hanh-apk.sh <id>"
