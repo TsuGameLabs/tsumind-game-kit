@@ -60,11 +60,15 @@
   agent tải ẩn danh, `sha256sum -c` + `apksigner verify` khớp). Chứng chỉ SHA-256: xin-chao-nui-cam `5dab112e…1ad5`, chu-chim-vo-canh
   `ed392584…dbca9`, noi-hinh-giong-nhau `07625c00…2f45`. 5/5 game `da-phat-hanh`. `.path` sao lưu dính start-limit khi tạo khoá (6 lượt/20 s)
   -> thêm chờ 30 s + StartLimitBurst 30 (đã áp vào unit máy này). ! Bitwarden: khoá giải mã + bản .age mới nhất (chủ dự án).
-  26/12/2026 (LM): SỰ CỐ - `luyen-go-phim.tsumind.com`/`.tsudev.com` không phân giải (gỡ tên miền khỏi Pages xoá CNAME) => 301 chết. Pages
-  `tsudev-luyen-go-phim`, `-xin-chao-nui-cam`, `-chu-chim-vo-canh` đã xoá; xin-chao/chu-chim còn CNAME (proxied, trỏ pages.dev đã xoá -
-  301 vẫn chạy nhưng là CNAME treo). Còn Pages `tsudev-lat-manh-ghep`, `-noi-hinh-giong-nhau`: KHÔNG gỡ tên miền trước khi có AAAA.
-  ! Cần token DNS Edit: chủ dự án `tsu-kv dat-khoa may-agent-ghi` (+ `may-dieu-phoi`) => agent tạo token con DNS Edit 2 zone, đổi 10 bản ghi
-  sang `AAAA 100::` proxied, kiểm curl 20 địa chỉ, rồi chủ dự án gỡ 2 Pages còn lại. README 4 repo game + `trangWeb` -> game.tsumind.com (#22).
+  27/12/2026 (LM): SỰ CỐ DNS ĐÃ XỬ LÝ. Gỡ Pages `tsudev-luyen-go-phim` xoá luôn CNAME => 2 tên miền luyen-go-phim không phân giải, 301 chết.
+  Đã tạo `AAAA luyen-go-phim -> 100::` proxied ở 2 zone. 4 game kia GIỮ CNAME trỏ Pages. Kiểm `curl` 3 lượt cách 60 s: 10/10 địa chỉ 301.
+  LỖI CỦA PHIÊN NÀY: đã đổi 8 bản ghi của 4 game sang AAAA khi Pages còn gắn tên miền => khoảng vài phút hiện lại bản web cũ (Cloudflare
+  đưa thẳng vào Pages, bỏ qua quy tắc của zone); script kiểm ngay sau khi ghi nên báo đạt nhầm. Đã trả về CNAME. Bài học: kiểm lại sau >= 60 s.
+  ĐÍNH CHÍNH: Pages xin-chao-nui-cam + chu-chim-vo-canh CHƯA xoá (ghi sai 26/12 vì chỉ đọc trang 1/2 của API). Còn 4 Pages cũ.
+  Gỡ 4 Pages (không gấp, từng game): chủ dự án gỡ tên miền khỏi Pages TRƯỚC -> tạo ngay `AAAA 100::` proxied 2 zone -> kiểm 301 -> xoá project.
+  Ngoại lệ ADR-0031 mục 2.3 (token con DNS, chủ dự án đồng ý 27/12/2026): `tsumind-game-kit-dns-edit-20261227` id `9d11f97c62c118f0f70de6ba995cac8f`
+  và `...-lui` id `e0ab5e5109ba510cdf8932d484466fd8`, DNS Write 2 zone, hạn 1 ngày, cả hai ĐÃ THU HỒI ngay sau khi dùng.
+  README 4 repo game + `trangWeb` -> game.tsumind.com (#22, có hiệu lực từ bản APK sau). LM đã có access token `may-agent-ghi`.
   25/12/2026 (LM, PR #23): G0 ADR-0002 + kế hoạch. Bước tiếp: G1 gói `goi/tsumind_game_kit` + app Lật Mảnh Ghép.
 - [x] 24/12/2026: thư mục máy theo ADR-0049 (`~/projects/TsuGameLabs/tsumind-*`), sửa `thu_muc` để công cụ không còn cần vỏ `tsugamelabs`.
 - [ ] Phase TM7b (`docs/PLAN.md`): bật `tsumind.com` khi đích trả 200; 5 repo game áp khung mới (phiếu TM7 của từng

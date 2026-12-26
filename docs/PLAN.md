@@ -87,8 +87,8 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [ ] **G2** Site `game.tsumind.com` (ADR-0003): bộ dựng `--site` + tài sản `trang/` (PR này); workflow triển khai theo mẫu app-lich
       `trien-khai-web.yml` (chủ dự án đặt secret ở Environment `production`, rà làn C); chuyển hướng 301 (Single Redirect, ADR-0003 sửa 26/12/2026) từ `<id>.tsumind.com` /
       `<id>.tsudev.com`; gỡ `web/` khỏi repo game sau APK đầu tiên; phiếu bộ quy ước LM-129 (tên miền, ngân sách hiệu năng).
-      26/12/2026: site + 301 (5 game) + gỡ `web/` (5 repo) + LM-129 XONG. Còn: (1) DNS `AAAA 100::` proxied cho 5 host x 2 zone thay CNAME trỏ
-      Pages - gỡ tên miền khỏi Pages xoá luôn CNAME làm 301 chết (luyen-go-phim đang chết); (2) gỡ 2 Pages còn lại sau bước (1).
+      26/12/2026: site + 301 (5 game) + gỡ `web/` (5 repo) + LM-129 XONG. DNS `luyen-go-phim`
+      dựng lại 27/12/2026, 10/10 địa chỉ cũ 301 đạt. Còn (dọn dẹp, không gấp): gỡ 4 Pages cũ, đúng thứ tự ở `logs/STATE.md` 27/12/2026.
 - [x] **G3** Nối Hình - **G4** Chú Chim Vỗ Cánh (Ticker + CustomPainter, không Flame) - **G5** Xin Chào Núi Cấm - **G6** Luyện Gõ Phím: app đã gộp 25/12/2026.
       Đã chạy 26/12/2026: `lat-manh-ghep` (`*.tsumind.com` + `*.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/`, kiểm `curl` đạt).
 - [x] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). 5/5 game v1.0.0 công khai
