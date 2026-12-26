@@ -94,5 +94,6 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [x] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). 5/5 game v1.0.0 công khai
       26/12/2026 (lat-manh-ghep, luyen-go-phim, xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau); khoá ký sao lưu mã hoá (`tools/sao-luu-khoa-ky.sh`).
 - [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
+- [ ] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
