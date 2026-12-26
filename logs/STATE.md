@@ -61,7 +61,10 @@
   26/12/2026 (LM): chủ dự án đã chạy `--cai-dat`, tạo khoá + ký + đăng 3 game: v1.0.0 công khai (arm64-v8a + armeabi-v7a + SHA256SUMS,
   agent tải ẩn danh, `sha256sum -c` + `apksigner verify` khớp). Chứng chỉ SHA-256: xin-chao-nui-cam `5dab112e…1ad5`, chu-chim-vo-canh
   `ed392584…dbca9`, noi-hinh-giong-nhau `07625c00…2f45`. 5/5 game `da-phat-hanh`. `.path` sao lưu dính start-limit khi tạo khoá (6 lượt/20 s)
-  -> thêm chờ 30 s + StartLimitBurst 30 (đã áp vào unit máy này). ! Bitwarden: khoá giải mã + bản .age mới nhất (chủ dự án).
+  -> thêm chờ 30 s + StartLimitBurst 30 (đã áp vào unit máy này). (Chỗ cất: xem dòng LO-0077 dưới.)
+  27/12/2026 (LM): LO-0077 XONG - bỏ `tools/sao-luu-khoa-ky.sh`, dùng bản của bộ quy ước ở `~/.local/bin/` (đã cài trên LM, `--kiem` mã 0).
+  `tao-khoa-ky-apk.sh` không tạo khoá khi sao lưu chưa cài hoặc đang trượt. ! CHỦ DỰ ÁN: khoá giải mã -> Bitwarden cá nhân + giấy; bản `.age` KHÔNG
+  để ở Bitwarden mà để máy DELL kéo (KN-0079, chờ chủ dự án thêm khoá SSH chỉ đọc trên LM).
   27/12/2026 (LM): SỰ CỐ DNS ĐÃ XỬ LÝ. Gỡ Pages `tsudev-luyen-go-phim` xoá luôn CNAME => 2 tên miền luyen-go-phim không phân giải, 301 chết.
   Đã tạo `AAAA luyen-go-phim -> 100::` proxied ở 2 zone. 4 game kia GIỮ CNAME trỏ Pages. Kiểm `curl` 3 lượt cách 60 s: 10/10 địa chỉ 301.
   LỖI CỦA PHIÊN NÀY: đã đổi 8 bản ghi của 4 game sang AAAA khi Pages còn gắn tên miền => khoảng vài phút hiện lại bản web cũ (Cloudflare
