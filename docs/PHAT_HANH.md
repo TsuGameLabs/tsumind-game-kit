@@ -56,18 +56,10 @@ Vì sao không ký trong CI: org TsuGameLabs ở gói GitHub miễn phí, repo r
 Khoá ký và token trên một máy phải luôn có bản mã hoá ở nơi khác (`SECURITY_BASELINE.md` 12.12 điểm 6, ADR-0058 mục 5). Công cụ dùng chung cho cả máy,
 nằm ở bộ quy ước (`scripts/sao-luu/sao-luu-khoa-ky.sh`) và chạy từ bản cài `~/.local/bin/sao-luu-khoa-ky.sh`. Repo này không giữ bản riêng (LO-0077).
 
-- Gói toàn bộ `~/.config/tsumind` (trừ khoá giải mã sao lưu), mã hoá `age` tới khoá CÔNG KHAI `khoa-ky/sao-luu-ngoai-may.pub`, giải mã thử
-  (so mã băm, không ghi bản rõ), để ở `~/sao-luu/khoa-ky/` (700/600). Lịch systemd của người dùng: mỗi giờ + ngay khi `ky-apk/` đổi;
-  không đổi gì và bản cuối còn nguyên thì không tạo bản mới. Không in giá trị bí mật.
-- **Khoá giải mã và bản `.age` ở hai nơi khác nhau**, vì ai có cả hai là có toàn bộ khoá:
+Cơ chế, nơi cất, cấu hình cho máy khác kéo, diễn tập khôi phục, xử lý lỗi: **[`SAO_LUU_KHOA_KY.md`](SAO_LUU_KHOA_KY.md)**. Hai điều phải nhớ khi phát hành:
 
-| Thứ | Cất ở đâu | Không để ở đâu |
-| --- | --- | --- |
-| Khoá giải mã `sao-luu-ngoai-may.key` | Bitwarden cá nhân của chủ dự án + một bản giấy (và bản đang dùng trên máy) | Secrets Manager, máy khác đang giữ bản `.age` |
-| Bản `.age` | `~/sao-luu/khoa-ky/` + một máy khác của hệ kéo về, chỉ đọc, một chiều (KN-0079) | Bitwarden, GitHub, dịch vụ công cộng |
-
-- Ai chạy: agent được chạy `--cai-dat`, lượt sao lưu và `--kiem`. `--thay-khoa`, `--khoi-phuc` và việc cất khoá giải mã là của chủ dự án.
-- Khôi phục: `bash ~/.local/bin/sao-luu-khoa-ky.sh --khoi-phuc <tệp.age> <thư mục trống>`. Diễn tập khôi phục hằng tháng.
+- Khoá giải mã (Bitwarden cá nhân + giấy) và bản `.age` (máy DELL kéo về) ở hai nơi khác nhau.
+- Chỉ phát hành bằng khoá mới khi `--kiem` mã 0 trên máy này **và** DELL đã có bản `.age` mới nhất.
 
 ```bash
 bash ~/projects/tsumind-org/tsumind-standards/scripts/sao-luu/sao-luu-khoa-ky.sh --cai-dat   # một lần mỗi máy, và khi bộ quy ước có bản mới

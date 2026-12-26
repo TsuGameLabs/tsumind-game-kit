@@ -4,6 +4,10 @@
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- `docs/SAO_LUU_KHOA_KY.md`: cơ chế, cấu hình cho máy khác kéo, diễn tập khôi phục, xử lý lỗi của sao lưu khoá ký (KN-0079).
+
 ### Thay đổi
 
 - Sao lưu khoá ký dùng công cụ chung của bộ quy ước ở `~/.local/bin/sao-luu-khoa-ky.sh`; bỏ `tools/sao-luu-khoa-ky.sh` vì có bốn lỗi báo đạt nhầm

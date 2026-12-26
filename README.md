@@ -49,6 +49,7 @@ Thư mục máy trùng tên repo trên GitHub (`~/projects/<owner>/<repo>`, ADR-
 | `tools/cloudflare.py` | Gọi Cloudflare API bằng token Pages tầng 1 `~/.config/tsumind/cloudflare-tsumind-pages.env` (ADR-0003; không in token, không tự lùi sang token khác, kiểm account ghim) |
 | `tools/sinh-thuong-hieu.mjs` | Sinh favicon nhiều lớp, apple-touch, PWA + maskable, og-image 1200x630, manifest (cần `sharp`). Game có `brand/nguon/logo-goc.png` + `mo-ta.json` ⇒ sinh từ logo RIÊNG (thêm `brand/mark-*`, og-image đủ chữ); `--tauri src-tauri/icons` sinh icon bản cài |
 | `tests/` | Kiểm thử lõi game + cấu hình tên miền: `node --test tests/*.test.mjs` |
+| `docs/PHAT_HANH.md`, `docs/SAO_LUU_KHOA_KY.md` | Ký và phát hành APK; sao lưu, khôi phục khoá ký |
 | `docs/adr/` | Quyết định kiến trúc của mảng game (ADR-0001: web trước, sẵn sàng đóng gói) |
 | `brand/nguon/` | Nguồn thương hiệu dự phòng (bộ TsuMIND của bộ quy ước) - xem `brand/NGUON.md` (kèm SHA-256) |
 

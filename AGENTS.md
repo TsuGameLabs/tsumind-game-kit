@@ -62,4 +62,5 @@ node tools/dong-bo-khung.mjs --check        # khung đã đồng bộ tới mọ
   (`chore(khung): đồng bộ từ tsumind-game-kit <sha>`). Trước khi commit repo này: `--check` sạch.
 - Không thêm phụ thuộc npm vào khung (repo game không có `node_modules` ở gốc).
 - Không đưa vào repo bất kỳ mã, tài nguyên, dữ liệu, tài liệu nào của hệ thống bên ngoài TsuMIND.
+- Khoá ký: đọc `docs/SAO_LUU_KHOA_KY.md` trước khi đụng tới khoá hay công cụ sao lưu. Agent chỉ chạy `--cai-dat`, lượt sao lưu, `--kiem`.
 - GitHub: trước `gh` / push chạy `gh api user -q .login` (tài khoản `gh` dùng chung giữa các phiên).
