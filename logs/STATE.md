@@ -9,6 +9,8 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
+  Đọc `logs/handover/20261227_BG-0043_hoan-thien-giao-dien-5-game-va-go-pages.md`.
 - [ ] **Phase G (ADR-0002 + ADR-0003, chủ dự án 25/12/2026)**: app Android 5 game ĐÃ GỘP; còn G2 site `game.tsumind.com` (PR trang-gioi-thieu-app),
   A1 APK ký thật (khoá do chủ dự án), G7 phiếu Núi Cấm 3D. Xem `docs/PLAN.md` Phase G.
   Triển khai `game.tsumind.com` (PR trien-khai-game-tsumind-com): lượt đầu TỰ tạo project Pages `tsumind-game`, gắn tên miền và tạo bản
