@@ -28,6 +28,8 @@
 
 ### Thay đổi
 
+- `tools/cloudflare.py` lấy token từ kho qua `tsu-kv chay <bó> -- ...` (ADR-0058), không còn đọc tệp token; bỏ biến `TSUMIND_CF_ENV`, việc cần quyền khác
+  thì gọi đúng bó của việc đó.
 - Sao lưu khoá ký dùng công cụ chung của bộ quy ước ở `~/.local/bin/sao-luu-khoa-ky.sh`; bỏ `tools/sao-luu-khoa-ky.sh` vì có bốn lỗi báo đạt nhầm
   (LO-0077). `tools/tao-khoa-ky-apk.sh` dừng khi sao lưu chưa cài hoặc đang trượt. `docs/PHAT_HANH.md`: khoá giải mã và bản `.age` ở hai nơi khác nhau.
 
