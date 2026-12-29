@@ -1,0 +1,19 @@
+/* Khối tải APK theo thiết bị và hướng dẫn cài (chỉ của site game.tsumind.com, không thuộc khung đồng bộ). */
+.gt-tai [hidden] { display: none; }
+.gt-tin {
+  width: 100%; box-sizing: border-box; max-width: 46rem;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid var(--border-strong); border-left: 4px solid var(--success); border-radius: var(--radius-md);
+  background: var(--bg-subtle); color: var(--text-primary); text-align: left;
+}
+[data-kieu='khong-ho-tro'] .gt-tin, [data-kieu='luu-y'] .gt-tin { border-left-color: var(--warning); }
+.gt-tai-khac { width: 100%; color: var(--text-secondary); font-size: var(--fs-sm); }
+.gt-tai-khac a, .gt-cai a { color: var(--text-link); text-decoration: underline; text-underline-offset: 2px; }
+.gt-tai-khac a { display: inline-block; padding: var(--sp-2) 0; }
+.gt-cai { margin-top: var(--sp-10); padding: var(--sp-6); background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); }
+.gt-cai ol { margin: 0; padding-left: var(--sp-6); display: grid; gap: var(--sp-3); }
+.gt-cai details { margin-top: var(--sp-4); border-top: 1px solid var(--border); padding-top: var(--sp-3); }
+.gt-cai summary { cursor: pointer; font-weight: var(--fw-semibold); padding: var(--sp-2) 0; }
+.gt-cai ul { margin: var(--sp-2) 0 0; padding-left: var(--sp-6); display: grid; gap: var(--sp-2); }
+.gt-cai code { overflow-wrap: anywhere; font-size: var(--fs-sm); }
+.gt-cai :focus-visible, .gt-tai-khac a:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }

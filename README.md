@@ -118,15 +118,18 @@ Mọi trang trò chơi ở **`https://game.tsumind.com/<id>/`**, danh mục ở 
 python3 -I tools/sinh-tai-san-site.py                     # tài sản chung trang/_chung/ (favicon, og-image, _headers, manifest)
 node tools/sinh-gioi-thieu.mjs --lay-anh [--chi <id>]     # ảnh app (app/tool/anh/*.png của repo game) -> trang/<id>/anh/*.webp
 node tools/sinh-gioi-thieu.mjs --check-anh                # ảnh khớp danh-muc.json
-node tools/sinh-gioi-thieu.mjs --site dist/game           # dựng site (chỉ HTML + CSS + ảnh)
+node tools/tai-apk.mjs --cap-nhat <id> <phiên bản>        # ghim APK của bản phát hành mới vào danh-muc.json (tên, byte, SHA-256)
+node tools/tai-apk.mjs --tai dist/apk                     # tải mọi APK đã ghim, sai SHA-256 thì dừng
+node tools/sinh-gioi-thieu.mjs --site dist/game --apk dist/apk   # dựng site; bỏ --apk khi chỉ xem trang
 ```
 
 | Trường `danh-muc.json` | Ý nghĩa |
 | --- | --- |
 | `site` | `mien` (`game.tsumind.com`), `ten`, `mo_ta` của trang danh mục |
 | `nen_tang` | nơi phát hành: `android`, `windows`, `web` |
-| `app.trang_thai` | `sap-ra-mat` (hiện "Bản Android sắp ra mắt") hoặc `da-phat-hanh` (cần `apk_url` và/hoặc `play_url`) |
-| `app.android_id`, `phien_ban`, `android_toi_thieu`, `dung_luong`, `mau` | thông tin app, màu nhận diện (trùng `mauNhan` trong `main.dart`) |
+| `app.trang_thai` | `sap-ra-mat` (hiện "Bản Android sắp ra mắt") hoặc `da-phat-hanh` (cần `apk` và/hoặc `play_url`) |
+| `app.android_id`, `phien_ban`, `android_toi_thieu`, `mau` | thông tin app, màu nhận diện (trùng `mauNhan` trong `main.dart`) |
+| `app.apk[]` | `{abi, tep, byte, sha256}`, đủ `arm64-v8a` và `armeabi-v7a`; ghi bằng `tools/tai-apk.mjs --cap-nhat`, không gõ tay. Trang tải từ `/tai/<tep>` cùng tên miền; `trang/_chung/chon-apk.js` chọn tệp theo thiết bị |
 | `app.anh[]` | `{tep, mo_ta}` - ảnh ở `trang/<id>/anh/` |
 | `app.tinh_nang[]` | `[tiêu đề, mô tả]` |
 | `app.windows_url` | link bản cài Windows (nếu có) |

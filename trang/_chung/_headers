@@ -1,4 +1,4 @@
-# Tiêu đề bảo mật site game.tsumind.com (Cloudflare Pages). Site chỉ HTML + CSS + ảnh: CSP chặt nhất có thể.
+# Tiêu đề bảo mật site game.tsumind.com (Cloudflare Pages). Site tĩnh, không mã chơi: CSP chặt nhất có thể.
 # Không thêm unsafe-inline / unsafe-eval, không nạp tài nguyên ngoài. HSTS theo SECURITY_BASELINE.md mục 7.2.
 /*
   Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
@@ -12,3 +12,8 @@
   Cache-Control: public, max-age=86400
 /*/anh/*
   Cache-Control: public, max-age=604800
+/tai/*
+  Content-Type: application/vnd.android.package-archive
+  Content-Disposition: attachment
+  Cache-Control: public, max-age=86400
+  X-Robots-Tag: noindex

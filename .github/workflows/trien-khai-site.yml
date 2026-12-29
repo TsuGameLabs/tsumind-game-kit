@@ -17,6 +17,7 @@ on:
       - 'danh-muc.json'
       - 'trang/**'
       - 'tools/sinh-gioi-thieu.mjs'
+      - 'tools/tai-apk.mjs'
       - 'khung/web/shared/**'
       - 'tools/trien-khai/**'
       - '.github/workflows/trien-khai-site.yml'
@@ -301,7 +302,9 @@ jobs:
         run: |
           node --test tests/gioi-thieu.test.mjs
           node tools/sinh-gioi-thieu.mjs --check-anh
-          node tools/sinh-gioi-thieu.mjs --site dist/game
+          # APK phục vụ ngay trên game.tsumind.com/tai/: tải bản đã ký từ Release công khai, sai SHA-256 ghim trong danh-muc.json là dừng.
+          node tools/tai-apk.mjs --tai "$RUNNER_TEMP/apk"
+          node tools/sinh-gioi-thieu.mjs --site dist/game --apk "$RUNNER_TEMP/apk"
           echo "Kích thước site: $(du -sh dist/game | cut -f1), $(find dist/game -type f | wc -l) tệp"
 
       # Wrangler cài ở ĐÂY, từ gói RIÊNG `tools/trien-khai`, không phải từ
@@ -871,3 +874,7 @@ jobs:
           else
             huong_dan_cname
           fi
+
+      # Mã 200 không chứng minh tải đúng tệp: tải lại từng APK từ tên miền thật rồi so SHA-256 và kiểu tệp.
+      - name: Kiểm APK tải từ site đang chạy
+        run: node tools/tai-apk.mjs --kiem-site https://game.tsumind.com
