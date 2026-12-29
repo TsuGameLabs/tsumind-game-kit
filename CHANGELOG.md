@@ -4,6 +4,15 @@
 
 ## [Chưa phát hành]
 
+### Thêm
+
+- Tải APK ngay trên `game.tsumind.com/tai/` thay cho liên kết GitHub; trang chọn tệp 64-bit hay 32-bit theo thiết bị, báo rõ khi thiết bị không cài
+  được, kèm hướng dẫn cài và SHA-256. `tools/tai-apk.mjs` ghim, tải và kiểm tệp; CI kiểm lại tệp trên site sau khi triển khai. Thêm trang `404.html`.
+
+### Sửa
+
+- Trang trò chơi ghi đúng dung lượng tải (trước ghi 8 MB, thật 14-18 MB); Luyện Gõ Phím không còn ghi Windows vì chưa có bản tải.
+
 ### Sửa
 
 - `khung/.github/workflows/standards.yml`: nhận phần chọn máy chạy CI dự phòng (ADR-0064) đã có ở các repo app, để lần đồng bộ khung sau không xoá mất.
