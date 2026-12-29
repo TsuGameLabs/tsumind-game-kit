@@ -79,7 +79,7 @@ for id in xin-chao-nui-cam chu-chim-vo-canh noi-hinh-giong-nhau; do bash tools/k
 bash ~/.local/bin/sao-luu-khoa-ky.sh --kiem                                # mã 0, rồi kiểm máy khác đã kéo bản .age mới nhất
 ```
 
-Xong thì báo agent: agent đổi `da-phat-hanh` + `apk_url` cho 3 game (site tự triển khai).
+Xong thì báo agent: agent chạy `node tools/tai-apk.mjs --cap-nhat <id> <phiên bản>` cho 3 game rồi mở PR (gộp là site tự triển khai).
 
 ### 2.1. Tạo khoá (một lần, terminal riêng, ở thư mục repo này)
 
@@ -100,7 +100,15 @@ bash tools/ky-phat-hanh-apk.sh lat-manh-ghep          # đăng công khai
 ```
 
 Kịch bản lấy APK từ lượt `android.yml` thành công của đúng commit đang ở `main`, ký lại (chữ ký v2 + v3), kiểm dấu vân tay khớp khoá,
-tạo `SHA256SUMS.txt`, tạo repo `-releases` công khai nếu chưa có, đăng Release `v<phiên bản>`. Sau đó báo agent đổi `app.trang_thai`
-sang `da-phat-hanh` + `apk_url` trong `danh-muc.json` (nút tải hiện trên `game.tsumind.com/<id>/`).
+tạo `SHA256SUMS.txt`, tạo repo `-releases` công khai nếu chưa có, đăng Release `v<phiên bản>`. Sau đó agent ghim bản mới vào
+`danh-muc.json` rồi mở PR (đo tệp thật, đối chiếu `SHA256SUMS.txt`, tự đổi `app.trang_thai`, `phien_ban`, `apk`):
+
+```bash
+node tools/tai-apk.mjs --cap-nhat lat-manh-ghep 1.1.0
+```
+
+Gộp vào `main` thì CI tải đúng các tệp đã ghim, đặt ở `game.tsumind.com/tai/` và sau khi triển khai tải lại từng tệp để so SHA-256.
+Người dùng tải ngay trên website, không qua GitHub. Mỗi tệp không quá 25 MiB (giới hạn của Cloudflare Pages); vượt thì công cụ báo lỗi.
+Bản cũ rời khỏi website khi ghim bản mới.
 
 Tăng phiên bản: sửa `version:` trong `app/pubspec.yaml` của repo game (`1.0.1+2`: tên + versionCode tăng dần) qua PR như mọi thay đổi.

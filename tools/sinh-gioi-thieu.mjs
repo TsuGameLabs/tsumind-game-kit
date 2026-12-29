@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Dựng site trang giới thiệu trò chơi https://game.tsumind.com (ADR-0003): danh mục ở "/" + trang mỗi game ở "/<id>/",
-// sinh từ danh-muc.json (game có trường "app"). Chỉ HTML + CSS, không mã chơi, không JS riêng (chân trang TsuMIND dùng chung).
+// sinh từ danh-muc.json (game có trường "app"). Không mã chơi; JS chỉ có chân trang TsuMIND dùng chung và chon-apk.js (chọn APK theo thiết bị).
 //
-// node tools/sinh-gioi-thieu.mjs --site <thư mục>     -> dựng site (xoá sạch thư mục đích trước)
+// node tools/sinh-gioi-thieu.mjs --site <thư mục> [--apk <thư mục>] -> dựng site (xoá sạch thư mục đích trước); --apk chép APK đã
+//                                                        tải bằng tools/tai-apk.mjs --tai vào /tai/ (bắt buộc khi triển khai)
 // node tools/sinh-gioi-thieu.mjs --lay-anh [--chi id] -> chép ảnh app + logo + og-image từ repo game về trang/<id>/
 // node tools/sinh-gioi-thieu.mjs --check-anh          -> báo trang/<id>/ thiếu hoặc thừa ảnh so với danh-muc.json, thoát 1 nếu lệch
 // node tools/sinh-gioi-thieu.mjs --in id              -> in HTML trang một game ra stdout (xem thử)
@@ -13,6 +14,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { dsApk, saiLech } from './tai-apk.mjs'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DM = JSON.parse(readFileSync(join(GOC, 'danh-muc.json'), 'utf8'))
@@ -27,6 +29,58 @@ export function mienCua (g) {
   return `https://${SITE.mien}/${g.id}`
 }
 
+const mb = byte => (byte / 1e6).toFixed(1).replace('.', ',') + ' MB'
+
+// Khối tải APK. HTML tự đủ khi không có JavaScript (bản 64-bit + liên kết bản 32-bit); shared/chon-apk.js đổi theo thiết bị.
+function khoiTai (g) {
+  const a = g.app
+  const tep = abi => {
+    const t = a.apk.find(x => x.abi === abi)
+    if (!t) throw new Error(`${g.id}: danh-muc.json thiếu APK ${abi}`)
+    return { ...t, url: `/tai/${t.tep}` }
+  }
+  const t64 = tep('arm64-v8a')
+  const t32 = tep('armeabi-v7a')
+  const toiThieu = thoat(a.android_toi_thieu)
+  const diaChi = `${SITE.mien}/${g.id}`
+  return `<div class="gt-tai" data-tai-app data-android-toi-thieu="${toiThieu}" data-dia-chi="${diaChi}" data-tep-64="${thoat(t64.url)}" data-mb-64="${mb(t64.byte)}" data-tep-32="${thoat(t32.url)}" data-mb-32="${mb(t32.byte)}">
+          <a class="gt-nut" data-tai="chinh" href="${thoat(t64.url)}" download>Tải tệp APK</a>
+          <p class="gt-ghi-chu">Android ${toiThieu} trở lên · phiên bản ${thoat(a.phien_ban)} · <span data-tai="mb">${mb(t64.byte)}</span></p>
+          <p class="gt-tin" data-tai="tin" role="status" hidden></p>
+          <p class="gt-tai-khac" data-tai="khac">Máy báo không cài được? <a href="${thoat(t32.url)}" download>Tải bản cho máy đời cũ, 32-bit (${mb(t32.byte)})</a></p>
+          <p class="gt-tai-khac" data-tai="chep" hidden>Muốn chép tệp sang máy Android? <a href="${thoat(t64.url)}" download>Tải bản 64-bit (${mb(t64.byte)})</a> · <a href="${thoat(t32.url)}" download>Tải bản 32-bit (${mb(t32.byte)})</a></p>
+        </div>`
+}
+
+function huongDanCai (g) {
+  return `
+    <section class="gt-cai" id="cach-cai">
+      <h2>Cách cài trên máy Android</h2>
+      <ol>
+        <li>Bấm <strong>Tải tệp APK</strong>. Nếu trình duyệt hỏi có giữ tệp không, chọn tiếp tục tải.</li>
+        <li>Mở tệp vừa tải từ thông báo, hoặc trong mục <strong>Tệp đã tải xuống</strong>.</li>
+        <li>Nếu máy hỏi quyền cài ứng dụng từ nguồn này, bật quyền cho trình duyệt rồi quay lại.</li>
+        <li>Bấm <strong>Cài đặt</strong>. Cài xong có thể tắt lại quyền ở bước 3.</li>
+      </ol>
+      <details>
+        <summary>Máy báo không cài được</summary>
+        <ul>
+          <li>Báo ứng dụng không tương thích: thử tệp còn lại ở dòng dưới nút tải.</li>
+          <li>Báo gói bị lỗi hoặc không phân tích được: tệp tải chưa xong, hãy xoá và tải lại.</li>
+          <li>Bấm nút mà không tải: mở trang này bằng Chrome hoặc trình duyệt của máy, không mở trong ứng dụng nhắn tin.</li>
+          <li>Kiểm tra máy còn đủ bộ nhớ trống và chạy Android ${thoat(g.app.android_toi_thieu)} trở lên.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Kiểm tra tệp (SHA-256)</summary>
+        <ul>
+${g.app.apk.map(t => `          <li>${thoat(t.tep)}<br /><code>${thoat(t.sha256)}</code></li>`).join('\n')}
+        </ul>
+      </details>
+    </section>
+`
+}
+
 export function sinhTrang (g) {
   const a = g.app
   const url = mienCua(g) + '/'
@@ -35,7 +89,7 @@ export function sinhTrang (g) {
   const daPhatHanh = a.trang_thai === 'da-phat-hanh'
   const nut = []
   if (daPhatHanh && a.play_url) nut.push(`<a class="gt-nut" href="${thoat(a.play_url)}" rel="noopener">Tải trên Google Play</a>`)
-  if (daPhatHanh && a.apk_url) nut.push(`<a class="gt-nut gt-nut--phu" href="${thoat(a.apk_url)}" rel="noopener">Tải tệp APK</a>`)
+  const coApk = daPhatHanh && a.apk?.length > 0
   if (!daPhatHanh) nut.push('<span class="gt-sap">Bản Android sắp ra mắt</span>')
   if (a.windows_url) nut.push(`<a class="gt-nut gt-nut--phu" href="${thoat(a.windows_url)}" rel="noopener">Tải bản Windows</a>`)
   const ghiChu = daPhatHanh
@@ -51,7 +105,7 @@ export function sinhTrang (g) {
           <h3>${thoat(t)}</h3>
           <p>${thoat(m)}</p>
         </li>`).join('\n')
-  const nenTang = (g.nen_tang || ['android']).map(n => ({ android: `Android ${a.android_toi_thieu}+`, windows: 'Windows 10/11' })[n] || n).join(' · ')
+  const nenTang = (g.nen_tang || ['android']).map(n => ({ android: `Android ${a.android_toi_thieu}+`, windows: a.windows_url ? 'Windows 10/11' : '' })[n] ?? n).filter(Boolean).join(' · ')
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -62,6 +116,7 @@ export function sinhTrang (g) {
     inLanguage: 'vi',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
     publisher: { '@type': 'Organization', name: 'TsuMIND' },
+    ...(coApk && { softwareVersion: a.phien_ban, fileSize: mb(a.apk[0].byte), downloadUrl: `https://${SITE.mien}/tai/${a.apk[0].tep}` }),
     url
   }).replace(/</g, '\\u003c')
   return `<!doctype html>
@@ -69,7 +124,7 @@ export function sinhTrang (g) {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- TỆP SINH bởi TsuGameLabs/tsumind-game-kit tools/sinh-gioi-thieu.mjs từ danh-muc.json (ADR-0003). -->
+  <!-- TỆP SINH từ danh-muc.json - sửa ở bộ sinh, không sửa tệp này. -->
   <title>${ten} | TsuMIND</title>
   <meta name="description" content="${moTa}" />
   <meta name="theme-color" content="${thoat(a.mau)}" />
@@ -89,7 +144,9 @@ export function sinhTrang (g) {
   <link rel="stylesheet" href="../shared/tokens.css" />
   <link rel="stylesheet" href="../shared/tsumind-chan-trang.css" />
   <link rel="stylesheet" href="../shared/gioi-thieu.css" />
-  <script defer src="../shared/tsumind-chan-trang.js"></script>
+  <script defer src="../shared/tsumind-chan-trang.js"></script>${coApk ? `
+  <link rel="stylesheet" href="../shared/chon-apk.css" />
+  <script defer src="../shared/chon-apk.js"></script>` : ''}
   <script type="application/ld+json">${ld}</script>
 </head>
 <body data-platform="web">
@@ -101,13 +158,14 @@ export function sinhTrang (g) {
         <p class="gt-the-loai">${thoat(g.the_loai)} · TsuGameLabs</p>
         <h1>${ten}</h1>
         <p class="gt-mo-ta">${moTa}</p>
-        <div class="gt-tai">
-          ${nut.join('\n          ')}
-          <p class="gt-ghi-chu">${ghiChu}</p>
+${nut.length || !coApk ? `        <div class="gt-tai">
+          ${nut.join('\n          ')}${coApk ? '' : `
+          <p class="gt-ghi-chu">${ghiChu}</p>`}
         </div>
-      </div>
+` : ''}${coApk ? `        ${khoiTai(g)}
+` : ''}      </div>
     </header>
-${anh ? `
+${coApk ? huongDanCai(g) : ''}${anh ? `
     <section class="gt-anh" aria-label="Ảnh chụp app">
       <h2>Ảnh chụp app</h2>
       <ul>
@@ -127,8 +185,7 @@ ${tinhNang}
         <h2>Thông tin</h2>
         <dl>
           <dt>Nền tảng</dt><dd>${thoat(nenTang)}</dd>
-          <dt>Dung lượng tải</dt><dd>khoảng ${thoat(a.dung_luong || '8 MB')}</dd>
-          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
+${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
           <dt>Mạng</dt><dd>Không cần - chơi hoàn toàn ngoại tuyến</dd>
           <dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd>
         </dl>
@@ -154,7 +211,7 @@ export function sinhDanhMuc () {
             <span class="gt-the-ten">${thoat(g.ten)}</span>
             <span class="gt-the-loai">${thoat(g.the_loai)}</span>
             <span class="gt-the-mo-ta">${thoat(g.mo_ta)}</span>
-            <span class="gt-the-nen-tang">${thoat((g.nen_tang || []).map(n => ({ android: 'Android', windows: 'Windows', web: 'Web' })[n] || n).join(' · '))}</span>
+            <span class="gt-the-nen-tang">${thoat((g.nen_tang || []).map(n => ({ android: 'Android', windows: g.app.windows_url ? 'Windows' : '', web: 'Web' })[n] ?? n).filter(Boolean).join(' · '))}</span>
           </a>
         </li>`).join('\n')
   const moTa = thoat(SITE.mo_ta)
@@ -163,7 +220,7 @@ export function sinhDanhMuc () {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- TỆP SINH bởi TsuGameLabs/tsumind-game-kit tools/sinh-gioi-thieu.mjs từ danh-muc.json (ADR-0003). -->
+  <!-- TỆP SINH từ danh-muc.json - sửa ở bộ sinh, không sửa tệp này. -->
   <title>${thoat(SITE.ten)} | TsuMIND</title>
   <meta name="description" content="${moTa}" />
   <meta name="theme-color" content="#1F4E8C" />
@@ -205,11 +262,41 @@ ${the}
 `
 }
 
+// Pages trả trang chủ kèm mã 200 cho đường dẫn lạ khi site không có 404.html: liên kết /tai/ cũ sẽ tải về một tệp HTML đội tên .apk.
+function sinh404 () {
+  return `<!doctype html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Không tìm thấy trang | TsuMIND</title>
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="stylesheet" href="/shared/tokens.css" />
+  <link rel="stylesheet" href="/shared/tsumind-chan-trang.css" />
+  <link rel="stylesheet" href="/shared/gioi-thieu.css" />
+  <script defer src="/shared/tsumind-chan-trang.js"></script>
+</head>
+<body data-platform="web">
+  <main class="gt">
+    <header class="gt-dau gt-dau--danh-muc">
+      <div>
+        <h1>Không tìm thấy trang</h1>
+        <p class="gt-mo-ta">Địa chỉ này không còn hoặc đã đổi. Nếu bạn đang tải trò chơi, hãy mở lại trang của trò chơi để lấy bản mới nhất.</p>
+        <div class="gt-tai"><a class="gt-nut" href="/">Xem mọi trò chơi</a></div>
+      </div>
+    </header>
+  </main>
+</body>
+</html>
+`
+}
+
 const TAI_SAN_GOC = ['favicon.ico', 'favicon-96x96.png', 'apple-touch-icon.png', 'android-chrome-192x192.png', 'android-chrome-512x512.png',
   'android-chrome-maskable-192x192.png', 'android-chrome-maskable-512x512.png']
 
-// Dựng toàn site vào `dich`. Trả về danh sách lỗi (thiếu tài sản).
-export function dungSite (dich) {
+// Dựng toàn site vào `dich`; có `thuMucApk` thì chép và kiểm lại APK. Trả về danh sách lỗi (thiếu tài sản).
+export function dungSite (dich, thuMucApk) {
   const loi = []
   rmSync(dich, { recursive: true, force: true })
   mkdirSync(join(dich, 'shared'), { recursive: true })
@@ -220,6 +307,17 @@ export function dungSite (dich) {
     const nguon = join(TRANG, '_chung', t)
     if (existsSync(nguon)) cpSync(nguon, join(dich, t))
     else loi.push(`trang/_chung/${t}: thiếu`)
+  }
+  for (const t of ['chon-apk.js', 'chon-apk.css']) cpSync(join(TRANG, '_chung', t), join(dich, 'shared', t))
+  writeFileSync(join(dich, '404.html'), sinh404())
+  if (thuMucApk) {
+    mkdirSync(join(dich, 'tai'), { recursive: true })
+    for (const t of dsApk(DM)) {
+      const nguon = join(thuMucApk, t.tep)
+      const lech = existsSync(nguon) ? saiLech(t, readFileSync(nguon)) : ['thiếu tệp']
+      if (lech.length) loi.push(`tai/${t.tep}: ${lech.join('; ')}`)
+      else cpSync(nguon, join(dich, 'tai', t.tep))
+    }
   }
   writeFileSync(join(dich, 'index.html'), sinhDanhMuc())
   for (const g of DM.games.filter(x => x.app)) {
@@ -273,9 +371,11 @@ function main () {
     return
   }
   if (lay('--site')) {
-    const loi = dungSite(resolve(lay('--site')))
+    if (thamSo.includes('--apk') && !lay('--apk')) { console.error('--apk cần đường dẫn thư mục'); process.exit(2) }
+    const loi = dungSite(resolve(lay('--site')), lay('--apk') && resolve(lay('--apk')))
     for (const l of loi) console.error('THIẾU ' + l)
     if (loi.length) process.exit(1)
+    if (!lay('--apk')) console.warn('LƯU Ý: không có --apk nên nút tải trỏ tới tệp chưa có trong bản dựng (chỉ để xem thử)')
     console.log(`sinh-gioi-thieu: đã dựng site ${SITE.mien} vào ${lay('--site')}`)
     return
   }
@@ -294,7 +394,7 @@ function main () {
     console.log('sinh-gioi-thieu: ảnh khớp danh-muc.json')
     return
   }
-  console.error('Dùng: --site <thư mục> | --lay-anh [--chi id] | --check-anh | --in id')
+  console.error('Dùng: --site <thư mục> [--apk <thư mục>] | --lay-anh [--chi id] | --check-anh | --in id')
   process.exit(2)
 }
 

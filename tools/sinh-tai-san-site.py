@@ -66,7 +66,7 @@ def main() -> int:
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     (DICH / "_headers").write_text(
-        "# Tiêu đề bảo mật site game.tsumind.com (Cloudflare Pages). Site chỉ HTML + CSS + ảnh: CSP chặt nhất có thể.\n"
+        "# Tiêu đề bảo mật site game.tsumind.com (Cloudflare Pages). Site tĩnh, không mã chơi: CSP chặt nhất có thể.\n"
         "# Không thêm unsafe-inline / unsafe-eval, không nạp tài nguyên ngoài. HSTS theo SECURITY_BASELINE.md mục 7.2.\n"
         "/*\n"
         "  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; "
@@ -80,7 +80,12 @@ def main() -> int:
         "/shared/*\n"
         "  Cache-Control: public, max-age=86400\n"
         "/*/anh/*\n"
-        "  Cache-Control: public, max-age=604800\n",
+        "  Cache-Control: public, max-age=604800\n"
+        "/tai/*\n"
+        "  Content-Type: application/vnd.android.package-archive\n"
+        "  Content-Disposition: attachment\n"
+        "  Cache-Control: public, max-age=86400\n"
+        "  X-Robots-Tag: noindex\n",
         encoding="utf-8")
     print("sinh-tai-san-site: đã ghi", ", ".join(sorted(p.name for p in DICH.iterdir())))
     return 0

@@ -1,5 +1,5 @@
 {
-  "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/TsuGameLabs/, trùng tên repo (ADR-0049). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'. 'nen_tang' = nơi phát hành (android/windows/web); 'app' = trang giới thiệu app (tools/sinh-gioi-thieu.mjs, ADR-0002 G2): trang_thai 'sap-ra-mat' | 'da-phat-hanh' (kèm play_url/apk_url).",
+  "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/TsuGameLabs/, trùng tên repo (ADR-0049). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'. 'nen_tang' = nơi phát hành (android/windows/web); 'app' = trang giới thiệu app (tools/sinh-gioi-thieu.mjs, ADR-0002 G2): trang_thai 'sap-ra-mat' | 'da-phat-hanh' (kèm play_url và/hoặc apk[] ghim SHA-256, ghi bằng tools/tai-apk.mjs).",
   "org": "TsuGameLabs",
   "mien": {
     "hien_hanh": "tsumind.com",
@@ -44,7 +44,6 @@
         "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
-        "dung_luong": "8 MB",
         "mau": "#0B6E6E",
         "anh": [
           {
@@ -78,7 +77,20 @@
             "Ô Giữ để đổi ô sắp thả, ba lần Hoàn tác mỗi ván khi lỡ tay."
           ]
         ],
-        "apk_url": "https://github.com/TsuGameLabs/tsumind-xin-chao-nui-cam-releases/releases/latest"
+        "apk": [
+          {
+            "abi": "arm64-v8a",
+            "tep": "tsumind-xin-chao-nui-cam-1.0.0-arm64-v8a.apk",
+            "byte": 16970463,
+            "sha256": "a18330e58026dad9f390eb4edd0a95b638c2fe001af8b005e760b3b20be5e8c1"
+          },
+          {
+            "abi": "armeabi-v7a",
+            "tep": "tsumind-xin-chao-nui-cam-1.0.0-armeabi-v7a.apk",
+            "byte": 14426855,
+            "sha256": "9ae5004a65159d263361e18eca6f0f07420f41a4fde75620bc1c135ed7fc4290"
+          }
+        ]
       }
     },
     {
@@ -105,7 +117,6 @@
         "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
-        "dung_luong": "8 MB",
         "mau": "#2E6E8E",
         "anh": [
           {
@@ -143,7 +154,20 @@
             "Ban ngày, hoàng hôn, ban đêm - hoặc tự đổi theo giờ trong ngày."
           ]
         ],
-        "apk_url": "https://github.com/TsuGameLabs/tsumind-chu-chim-vo-canh-releases/releases/latest"
+        "apk": [
+          {
+            "abi": "arm64-v8a",
+            "tep": "tsumind-chu-chim-vo-canh-1.0.0-arm64-v8a.apk",
+            "byte": 16785471,
+            "sha256": "0376050e6deff83efa5494793c8375ccbeb43f7747301122c6d2f07766f2e3a9"
+          },
+          {
+            "abi": "armeabi-v7a",
+            "tep": "tsumind-chu-chim-vo-canh-1.0.0-armeabi-v7a.apk",
+            "byte": 14241863,
+            "sha256": "1a17736c573fe75072ff7c8393fc8569f6cfe29ae1181646a08b0d5cb3cefbc0"
+          }
+        ]
       }
     },
     {
@@ -170,7 +194,6 @@
         "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
-        "dung_luong": "17 MB",
         "mau": "#1F4E8C",
         "anh": [
           {
@@ -204,7 +227,20 @@
             "Tự tạm dừng khi rời app, không cần mạng, có chế độ Tối và giảm chuyển động."
           ]
         ],
-        "apk_url": "https://github.com/TsuGameLabs/tsumind-lat-manh-ghep-releases/releases/latest"
+        "apk": [
+          {
+            "abi": "arm64-v8a",
+            "tep": "tsumind-lat-manh-ghep-1.0.0-arm64-v8a.apk",
+            "byte": 16793663,
+            "sha256": "94035775f76209ec2c9bf40ebaa58c1436f355c73274135280eda04df5ab80c4"
+          },
+          {
+            "abi": "armeabi-v7a",
+            "tep": "tsumind-lat-manh-ghep-1.0.0-armeabi-v7a.apk",
+            "byte": 14299207,
+            "sha256": "17baa59ba06c6c5854b5a96fd904094861785b96a0e205e2a6c2c329b0238ead"
+          }
+        ]
       }
     },
     {
@@ -231,7 +267,6 @@
         "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
-        "dung_luong": "8 MB",
         "mau": "#064A81",
         "anh": [
           {
@@ -265,7 +300,20 @@
             "Ba gợi ý, hai lần trộn mỗi ván; bàn bế tắc sẽ tự xáo lại."
           ]
         ],
-        "apk_url": "https://github.com/TsuGameLabs/tsumind-noi-hinh-giong-nhau-releases/releases/latest"
+        "apk": [
+          {
+            "abi": "arm64-v8a",
+            "tep": "tsumind-noi-hinh-giong-nhau-1.0.0-arm64-v8a.apk",
+            "byte": 17084479,
+            "sha256": "5d0fe1774851ef0ffc7b9daf555f807bf89e2573d9e822ed1d96c9e0fce8d1c7"
+          },
+          {
+            "abi": "armeabi-v7a",
+            "tep": "tsumind-noi-hinh-giong-nhau-1.0.0-armeabi-v7a.apk",
+            "byte": 14491719,
+            "sha256": "45c918f86c88a70c1491dedc279a9f22156272be42d7658a20518ec6f5e3dae8"
+          }
+        ]
       }
     },
     {
@@ -293,7 +341,6 @@
         "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.0",
         "android_toi_thieu": "7.0",
-        "dung_luong": "8 MB",
         "mau": "#1B4F8F",
         "anh": [
           {
@@ -327,7 +374,20 @@
             "Biểu đồ 50 phiên gần nhất và kỷ lục từng bài, lưu ngay trên máy."
           ]
         ],
-        "apk_url": "https://github.com/TsuGameLabs/tsumind-luyen-go-phim-releases/releases/tag/v1.0.0"
+        "apk": [
+          {
+            "abi": "arm64-v8a",
+            "tep": "tsumind-luyen-go-phim-1.0.0-arm64-v8a.apk",
+            "byte": 17678399,
+            "sha256": "e24a2a85831aca01068c8c40422a7e506812753f5bd61117f65be60d5223454c"
+          },
+          {
+            "abi": "armeabi-v7a",
+            "tep": "tsumind-luyen-go-phim-1.0.0-armeabi-v7a.apk",
+            "byte": 15167559,
+            "sha256": "8c51abd0a05eb48fbf90a76807bfa7ef4b1a5df5a777d6d79a8ac682966053a5"
+          }
+        ]
       }
     },
     {

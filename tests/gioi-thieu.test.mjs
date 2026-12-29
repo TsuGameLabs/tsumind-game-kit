@@ -2,9 +2,11 @@
 // mọi tham chiếu cục bộ trỏ tới tệp có thật trong bản dựng.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
+import { runInNewContext } from 'node:vm'
+import { ABI, TRAN_BYTE, dsApk, saiLech, tenApk } from '../tools/tai-apk.mjs'
 import { dungSite, mienCua, sinhDanhMuc, sinhTrang } from '../tools/sinh-gioi-thieu.mjs'
 
 const DM = JSON.parse(readFileSync(new URL('../danh-muc.json', import.meta.url), 'utf8'))
@@ -47,7 +49,7 @@ test('dựng site: đủ tài sản, mọi tham chiếu cục bộ trong HTML tr
   const html = []
   const duyet = d => { for (const t of readdirSync(d)) { const p = join(d, t); statSync(p).isDirectory() ? duyet(p) : p.endsWith('.html') && html.push(p) } }
   duyet(dich)
-  assert.equal(html.length, coApp.length + 1)
+  assert.equal(html.length, coApp.length + 2) // danh mục + 404
   for (const f of html) {
     const h = readFileSync(f, 'utf8')
     for (const m of h.matchAll(/(?:src|href)="(\.{1,2}\/[^"#?]*)"/g)) {
@@ -59,3 +61,69 @@ test('dựng site: đủ tài sản, mọi tham chiếu cục bộ trong HTML tr
   assert.match(csp, /default-src 'none'/)
   assert.doesNotMatch(csp, /unsafe-(inline|eval)/)
 })
+
+test('không trang nào có liên kết hay địa chỉ dạng chữ tới GitHub (ADR-0046 bộ quy ước)', () => {
+  const dich = mkdtempSync(join(tmpdir(), 'site-game-'))
+  dungSite(dich)
+  for (const f of ['index.html', '404.html', 'shared/chon-apk.js', ...coApp.map(g => `${g.id}/index.html`)]) {
+    assert.doesNotMatch(readFileSync(join(dich, f), 'utf8'), /github|TsuGameLabs\/|tsumind-org\//i, f)
+  }
+})
+
+test('APK: ghim đủ hai kiến trúc, đúng tên, dưới 25 MiB; nút tải trỏ /tai/ cùng tên miền', () => {
+  for (const g of coApp.filter(x => x.app.trang_thai === 'da-phat-hanh')) {
+    assert.deepEqual(g.app.apk.map(t => t.abi), ABI, g.id)
+    const h = sinhTrang(g)
+    for (const t of g.app.apk) {
+      assert.equal(t.tep, tenApk(g.id, g.app.phien_ban, t.abi))
+      assert.match(t.sha256, /^[0-9a-f]{64}$/)
+      assert.ok(t.byte > 1e6 && t.byte <= TRAN_BYTE, t.tep)
+      assert.ok(h.includes(`href="/tai/${t.tep}" download`), t.tep)
+      assert.ok(h.includes(t.sha256))
+    }
+  }
+})
+
+test('dựng site có --apk: thiếu tệp hoặc sai SHA-256 thì báo lỗi, không chép vào site', () => {
+  const nguon = mkdtempSync(join(tmpdir(), 'apk-'))
+  const dich = mkdtempSync(join(tmpdir(), 'site-game-'))
+  const [dau, ...conLai] = dsApk(DM)
+  writeFileSync(join(nguon, dau.tep), Buffer.alloc(dau.byte))
+  const loi = dungSite(dich, nguon)
+  assert.equal(loi.length, 1 + conLai.length)
+  assert.match(loi[0], /SHA-256/)
+  assert.deepEqual(readdirSync(join(dich, 'tai')), [])
+  assert.equal(saiLech(dau, Buffer.alloc(3)).length, 2)
+})
+
+const nguCanh = {}
+runInNewContext(readFileSync(new URL('../trang/_chung/chon-apk.js', import.meta.url), 'utf8'), nguCanh)
+const { phanLoai, noiDung } = nguCanh.TsuTaiApp
+const AND = v => `Mozilla/5.0 (Linux; Android ${v}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36`
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15'
+const BANG = [
+  // [tên, đầu vào, tệp, kiểu, chữ phải có]
+  ['Chrome mới không cho biết kiến trúc', { ua: AND('10; K'), platform: 'Linux armv81' }, '64', 'ho-tro', /hầu hết máy/],
+  ['máy 64-bit', { ua: AND('14; Pixel 8'), platform: 'Linux aarch64' }, '64', 'ho-tro', /phù hợp với máy của bạn/],
+  ['máy 32-bit', { ua: AND('8.1.0; SM-J260G'), platform: 'Linux armv7l' }, '32', 'ho-tro', /phù hợp với máy của bạn/],
+  ['trình duyệt 32-bit trên nhân 64-bit', { ua: AND('9; SM-A105F'), platform: 'Linux armv8l' }, '32', 'ho-tro', /phù hợp/],
+  ['client hints báo 32-bit', { ua: AND('10; K'), platform: 'Linux armv81', uach: { platform: 'Android', platformVersion: '11.0.0', bitness: '32' } }, '32', 'ho-tro', /phù hợp/],
+  ['Android 7.0 vừa đủ', { ua: AND('7.0; X'), platform: 'Linux aarch64' }, '64', 'ho-tro', /phù hợp/],
+  ['Android 6 quá cũ', { ua: AND('6.0.1; X'), platform: 'Linux armv7l' }, '32', 'khong-ho-tro', /Android 6\.0\.1.*cần Android 7\.0/],
+  ['Zalo', { ua: AND('13; X; wv') + ' Zalo android/123', platform: 'Linux aarch64' }, '64', 'luu-y', /trong Zalo/],
+  ['iPhone', { ua: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)', platform: 'iPhone' }, '64', 'khong-ho-tro', /iPhone.*chưa được phổ biến/],
+  ['iPad giả máy Mac', { ua: MAC, platform: 'MacIntel', diemCham: 5 }, '64', 'khong-ho-tro', /iPad/],
+  ['máy Mac', { ua: MAC, platform: 'MacIntel', diemCham: 0 }, '64', 'khong-ho-tro', /máy Mac/],
+  ['Windows', { ua: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/143.0.0.0', platform: 'Win32' }, '64', 'khong-ho-tro', /Windows/],
+  ['Linux', { ua: 'Mozilla/5.0 (X11; Linux x86_64) Chrome/143.0.0.0', platform: 'Linux x86_64' }, '64', 'khong-ho-tro', /Linux/],
+  ['HarmonyOS không có Android', { ua: 'Mozilla/5.0 (Phone; OpenHarmony 5.0) ArkWeb/4.1', platform: '' }, '64', 'khong-ho-tro', /HarmonyOS/],
+  ['không rõ thiết bị', { ua: '' }, '64', 'khong-ho-tro', /chưa được phổ biến/]
+]
+for (const [ten, tt, tep, kieu, chu] of BANG) {
+  test(`chọn APK theo thiết bị: ${ten}`, () => {
+    const nd = noiDung(phanLoai(tt), '7.0', 'game.tsumind.com/x')
+    assert.equal(nd.tep, tep)
+    assert.equal(nd.kieu, kieu)
+    assert.match(nd.tin, chu)
+  })
+}

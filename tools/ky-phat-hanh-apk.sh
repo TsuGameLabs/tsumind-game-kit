@@ -68,4 +68,4 @@ ghi=$(printf '%s\n' "Bản Android $ten_ver của TsuMIND - $id." "" \
   "Dựng từ $REPO@${sha:0:7} (CI run $run), ký ngoại tuyến bằng khoá của chủ dự án.")
 gh release create "v$ten_ver" -R "$PH" $nhap --title "$id $ten_ver" --notes "$ghi" "$tam"/ra/*.apk "$tam/ra/SHA256SUMS.txt"
 echo
-echo "XONG. Link tải cho danh-muc.json (app.apk_url): https://github.com/$PH/releases/latest"
+echo "XONG. Đưa lên website: node tools/tai-apk.mjs --cap-nhat $id $ten_ver, rồi mở PR (docs/PHAT_HANH.md)"
