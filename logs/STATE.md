@@ -11,6 +11,11 @@
 
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
   Đọc `logs/handover/20261227_BG-0043_hoan-thien-giao-dien-5-game-va-go-pages.md`.
+  29/12/2026 (LM): phần C, game mẫu Xin Chào Núi Cấm 1.1.0 dựng xong ở `tsumind-xin-chao-nui-cam` PR #23, CHỜ chủ dự án xem ảnh trước/sau
+  rồi mới gộp. Gói chung sửa 3 lỗi có ở cả 5 game (tương phản chế độ Tối, tràn ở cỡ chữ 2,0, thanh trạng thái): PR #53; 4 game còn lại nhận
+  gói ở PR giao diện của từng game nên `dong-bo-goi-flutter.mjs --check` báo lệch tới lúc đó. AVD riêng: `tsugame_a24` (Android 7.0),
+  `tsugame_a36`. Máy LM thiếu RAM: số khởi động trên giả lập không dùng được, cần máy thật. CÒN: phần A (chờ chủ dự án đồng ý token DNS),
+  B1 cho 4 repo, C cho 4 game. Phiên tsumind sửa nút tải APK ở site (`danh-muc.json`, `sinh-gioi-thieu.mjs`, workflow triển khai).
 - [ ] **Phase G (ADR-0002 + ADR-0003, chủ dự án 25/12/2026)**: app Android 5 game ĐÃ GỘP; còn G2 site `game.tsumind.com` (PR trang-gioi-thieu-app),
   A1 APK ký thật (khoá do chủ dự án), G7 phiếu Núi Cấm 3D. Xem `docs/PLAN.md` Phase G.
   Triển khai `game.tsumind.com` (PR trien-khai-game-tsumind-com): lượt đầu TỰ tạo project Pages `tsumind-game`, gắn tên miền và tạo bản
