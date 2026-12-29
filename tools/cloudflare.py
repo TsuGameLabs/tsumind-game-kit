@@ -1,23 +1,22 @@
 #!/usr/bin/env python3
 """Gọi Cloudflare API cho tài khoản TsuMIND - không in, không ghi token.
 
-Token (ADR-0003 bộ quy ước, tầng 1): CHỈ `~/.config/tsumind/cloudflare-tsumind-pages.env` - Account API token, chỉ quyền
-Cloudflare Pages Edit, khoá CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, quyền tệp 600.
-- KHÔNG tự lùi sang token khác: thiếu tệp ⇒ báo lỗi, thoát 2. Token hạ tầng (`~/.config/tsumind/cloudflare.env`: zone, DNS,
-  Access...) thuộc phiên điều phối/`tsumind-infra`; muốn dùng tệp khác phải chỉ RÕ bằng biến TSUMIND_CF_ENV=<đường dẫn>.
-- Kiểm account của token khớp ACCOUNT_GHIM (chống ghi nhầm tài khoản) và tệp không mở quyền cho nhóm/người khác.
+Token lấy từ kho (ADR-0058 bộ quy ước): `tsu-kv` tiêm CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID vào môi trường lệnh con, không có
+tệp token trên máy. Mặc định dùng bó `cloudflare-tsumind-pages` (tầng 1, chỉ quyền Cloudflare Pages Edit).
+- KHÔNG tự lùi sang token khác: thiếu biến ⇒ báo lỗi, thoát 2. Việc zone, DNS, Access thuộc phiên được giao, gọi đúng bó của việc đó.
+- Kiểm account khớp ACCOUNT_GHIM (chống ghi nhầm tài khoản).
 - KHÔNG `wrangler login`: phiên OAuth chung trên máy có thể là tài khoản khác.
 `{acc}` trong đường dẫn được thay bằng account id.
 
-  python3 -I tools/cloudflare.py GET  '/accounts/{acc}/pages/projects'
-  python3 -I tools/cloudflare.py POST '/accounts/{acc}/pages/projects' '{"name":"tsumind-x","production_branch":"main"}'
-  TSUMIND_CF_ENV=<tệp token zone> python3 -I tools/cloudflare.py GET '/zones?name=tsumind.com'   # chỉ phiên được giao việc zone
+  K='tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages --'
+  $K python3 -I tools/cloudflare.py GET  '/accounts/{acc}/pages/projects'
+  $K python3 -I tools/cloudflare.py POST '/accounts/{acc}/pages/projects' '{"name":"tsumind-x","production_branch":"main"}'
 
 Dùng như module: sys.path.insert(0, '<kit>/tools'); from cloudflare import call
 """
-import json, os, stat, sys, urllib.error, urllib.request
+import json, os, sys, urllib.error, urllib.request
 
-TEP_MAC_DINH = os.path.expanduser('~/.config/tsumind/cloudflare-tsumind-pages.env')
+LENH_KHO = 'tsu-kv --tai-khoan may-agent-ghi chay cloudflare-tsumind-pages -- <lệnh>'
 # Account Cloudflare TsuMIND chứa 5 Pages game (không phải bí mật; ghim để token sai tài khoản thì dừng trước khi ghi).
 ACCOUNT_GHIM = '9541f44e84433a32b013ec31bae14848'
 
@@ -27,23 +26,11 @@ class LoiToken(RuntimeError):
 
 
 def _env():
-    tep = os.path.expanduser(os.environ.get('TSUMIND_CF_ENV') or TEP_MAC_DINH)
-    if not os.path.isfile(tep):
-        raise LoiToken(f'Thiếu {tep} (CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID, quyền 600) - chủ dự án tạo theo ADR-0003; '
-                       'KHÔNG tự lùi sang token khác.')
-    if os.stat(tep).st_mode & (stat.S_IRWXG | stat.S_IRWXO):
-        raise LoiToken(f'{tep} mở quyền cho nhóm/người khác - chạy: chmod 600 {tep}')
-    d = {}
-    with open(tep, encoding='utf-8') as f:
-        for dong in f:
-            if '=' in dong and not dong.lstrip().startswith('#'):
-                k, v = dong.strip().split('=', 1)
-                d[k] = v
-    token, acc = d.get('CLOUDFLARE_API_TOKEN'), d.get('CLOUDFLARE_ACCOUNT_ID')
+    token, acc = os.environ.get('CLOUDFLARE_API_TOKEN'), os.environ.get('CLOUDFLARE_ACCOUNT_ID')
     if not token or not acc:
-        raise LoiToken(f'{tep} thiếu CLOUDFLARE_API_TOKEN hoặc CLOUDFLARE_ACCOUNT_ID (định dạng KEY=VALUE).')
+        raise LoiToken(f'Thiếu CLOUDFLARE_API_TOKEN hoặc CLOUDFLARE_ACCOUNT_ID trong môi trường - chạy qua kho: {LENH_KHO}')
     if acc != ACCOUNT_GHIM:
-        raise LoiToken(f'CLOUDFLARE_ACCOUNT_ID trong {tep} khác account ghim của game-kit - dừng để tránh ghi nhầm tài khoản.')
+        raise LoiToken('CLOUDFLARE_ACCOUNT_ID khác account ghim của game-kit - dừng để tránh ghi nhầm tài khoản.')
     return token, acc
 
 
