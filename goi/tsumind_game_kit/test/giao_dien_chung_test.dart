@@ -17,6 +17,11 @@ void main() {
     });
   }
 
+  test('AppBar: biểu tượng thanh trạng thái đậm trên nền Sáng, sáng trên nền Tối', () {
+    expect(taoChuDe(doSang: Brightness.light).appBarTheme.systemOverlayStyle!.statusBarIconBrightness, Brightness.dark);
+    expect(taoChuDe(doSang: Brightness.dark).appBarTheme.systemOverlayStyle!.statusBarIconBrightness, Brightness.light);
+  });
+
   const tt = ThongTinGame(id: 'thu', ten: 'Thử', moTa: '', phienBan: '1', logo: '', cachChoi: [
     ('Tiêu đề bước dài để xuống dòng', 'Nội dung hướng dẫn dài vài câu để đo khi người chơi đặt cỡ chữ hệ thống lớn nhất trên máy.', Icons.touch_app),
   ]);

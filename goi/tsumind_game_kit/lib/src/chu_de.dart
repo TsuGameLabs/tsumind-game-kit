@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// Token màu TsuMIND (`DESIGN_SYSTEM.md` bộ quy ước): Sáng không dùng trắng tinh, Tối không dùng đen tuyệt đối.
@@ -59,6 +60,8 @@ ThemeData taoChuDe({required Brightness doSang, Color? mauNhan}) {
       foregroundColor: scheme.onSurface,
       elevation: 0,
       centerTitle: true,
+      // Nền trong suốt làm Flutter tưởng AppBar tối và vẽ biểu tượng thanh trạng thái màu trắng trên nền Sáng.
+      systemOverlayStyle: (sang ? SystemUiOverlayStyle.dark : SystemUiOverlayStyle.light).copyWith(statusBarColor: Colors.transparent),
       titleTextStyle: base.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700, color: scheme.onSurface),
     ),
     cardTheme: CardThemeData(
