@@ -11,11 +11,14 @@
 
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
   Đọc `logs/handover/20261227_BG-0043_hoan-thien-giao-dien-5-game-va-go-pages.md`.
-  29/12/2026 (LM): phần C, game mẫu Xin Chào Núi Cấm 1.1.0 dựng xong ở `tsumind-xin-chao-nui-cam` PR #23, CHỜ chủ dự án xem ảnh trước/sau
-  rồi mới gộp. Gói chung sửa 3 lỗi có ở cả 5 game (tương phản chế độ Tối, tràn ở cỡ chữ 2,0, thanh trạng thái): PR #53; 4 game còn lại nhận
-  gói ở PR giao diện của từng game nên `dong-bo-goi-flutter.mjs --check` báo lệch tới lúc đó. AVD riêng: `tsugame_a24` (Android 7.0),
-  `tsugame_a36`. Máy LM thiếu RAM: số khởi động trên giả lập không dùng được, cần máy thật. CÒN: phần A (chờ chủ dự án đồng ý token DNS),
-  B1 cho 4 repo, C cho 4 game. Phiên tsumind sửa nút tải APK ở site (`danh-muc.json`, `sinh-gioi-thieu.mjs`, workflow triển khai).
+  30/12/2026 (LM): phần A (A0-A4), B1, B2, C1-C6 XONG. 5 giao diện 1.1.0 đã gộp vào `main` từng repo; gói chung #53. 4 game đã gỡ khỏi Pages,
+  DNS `AAAA 100::` proxied, 301 đạt 3 lượt 4/4. APK 1.1.0: quyền và kích thước đạt, versionCode 1002/2002 > 1001/2001 (đọc từ APK 1.0.0 trên site).
+  Giả lập Android 7.0: 5 game chạy bản phát hành, 0 lỗi. AVD riêng `tsugame_a24`, `tsugame_a36`. Khởi động lạnh Chú Chim 2,8 giây trên giả lập
+  (LM thiếu RAM, chưa kết luận): đo game này trước trên máy thật.
+  Dọn build: ~5,3 GB (30/12/2026, 6 repo).
+  ! CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
+  SAU KHI ĐĂNG, agent làm C7 trong MỘT PR: `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0`, `node tools/sinh-gioi-thieu.mjs --lay-anh`, sửa mô tả và
+  tính năng trong `danh-muc.json`. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
 - [ ] **Phase G (ADR-0002 + ADR-0003, chủ dự án 25/12/2026)**: app Android 5 game ĐÃ GỘP; còn G2 site `game.tsumind.com` (PR trang-gioi-thieu-app),
   A1 APK ký thật (khoá do chủ dự án), G7 phiếu Núi Cấm 3D. Xem `docs/PLAN.md` Phase G.
   Triển khai `game.tsumind.com` (PR trien-khai-game-tsumind-com): lượt đầu TỰ tạo project Pages `tsumind-game`, gắn tên miền và tạo bản
@@ -29,9 +32,7 @@
   trang đổi `da-phat-hanh` + `apk_url` (PR #31).
   26/12/2026 (LM): 301 `lat-manh-ghep.tsumind.com` + `.tsudev.com` -> `game.tsumind.com/lat-manh-ghep/` CHẠY (curl: giữ đường dẫn con +
   truy vấn, 1 lần chuyển, `/.well-known/` chừa ra). Single Redirect: zone `tsumind.com` ruleset `4b245abd…` quy tắc `0e73666b…`; zone
-  `tsudev.com` quy tắc `a3901ee5…` đặt trước quy tắc chung `37444c77…` (không sửa quy tắc chung). Lùi: xoá 2 quy tắc đó. Token máy này:
-  `TSUMIND_CF_ENV=~/.config/tsumind/cloudflare-tsumind-game-redirect.env` (Account token: Filter Lists/Mass URL Redirects Edit, Pages
-  Read, Zone Read, DNS Read, Single Redirect Edit; 2 zone). Project Pages `tsudev-lat-manh-ghep` GIỮ (gỡ sau 12 tháng, chủ dự án).
+  `tsudev.com` quy tắc `a3901ee5…` đặt trước quy tắc chung `37444c77…` (không sửa quy tắc chung). Lùi: xoá 2 quy tắc đó. Project Pages `tsudev-lat-manh-ghep` GIỮ (gỡ sau 12 tháng, chủ dự án).
   Bước tiếp: gỡ `web/` khỏi repo `tsumind-lat-manh-ghep` (ADR-0003 mục 4.4); chờ thông tin máy cho lỗi "không hỗ trợ" khi tải APK.
   26/12/2026 (LM, CUỐI PHIÊN): PR #33 khung chấp nhận repo chỉ còn app (đã gộp); `tsumind-lat-manh-ghep` PR #20 gỡ `web/` (CI đạt, chờ
   gộp). CHỜ chủ dự án: gộp #32 + #34 (game-kit; #34 sửa khung client/public/shared + SECURITY.md + `--chi`, sau đó mỗi repo game

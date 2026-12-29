@@ -10,6 +10,8 @@
   được, kèm hướng dẫn cài và SHA-256. `tools/tai-apk.mjs` ghim, tải và kiểm tệp; CI kiểm lại tệp trên site sau khi triển khai. Thêm trang `404.html`.
 
 ### Sửa
+- Gói Flutter chung: màu nhấn chế độ Tối đạt 4,5:1; hộp hướng dẫn, tạm dừng, kết quả không tràn ở cỡ chữ 2,0; biểu tượng thanh trạng thái
+  đọc được trên AppBar trong suốt. `dong-bo-goi-flutter.mjs` thêm `--chi <id>`.
 
 - Trang trò chơi ghi đúng dung lượng tải (trước ghi 8 MB, thật 14-18 MB); Luyện Gõ Phím không còn ghi Windows vì chưa có bản tải.
 

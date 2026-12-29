@@ -108,4 +108,10 @@ mạng; toàn bộ tiếng Việt; đồ hoạ và âm thanh tự làm, không m
 
 ## 7. Kết quả xử lý (agent nhận điền sau khi thực hiện)
 
--
+Cập nhật 30/12/2026 (máy lm). Phần của agent xong trừ C7, chờ APK 1.1.0 được ký và đăng:
+- Phần A: A0-A4 xong 29/12/2026 (3 lượt kiểm 4/4 địa chỉ 301 đúng, token con thu hồi). Còn A5: chủ dự án xoá 4 project Pages.
+- Phần B: B1 tích ô có bằng chứng ở 5 repo. B2 đạt: bản phát hành của 5 game chạy trên giả lập Android 7.0, 0 lỗi. B3: cỡ chữ 1,3 và 2,0, giảm
+  chuyển động, 4,7 inch, máy tính bảng, ngang có test giao diện; khởi động lạnh, 60 khung hình/giây, TalkBack CHƯA kết luận, cần máy thật.
+- Phần C: C1-C6 xong, đã gộp: xin-chao #23, lat-manh-ghep #26, noi-hinh #26, chu-chim #26, luyen-go-phim #56, gói chung game-kit #53. Chủ dự án uỷ
+  quyền duyệt giao diện 29/12/2026. C7 làm cùng lúc ghim APK 1.1.0 (cách làm ở `logs/STATE.md`). C8: chủ dự án ký và đăng.
+- Giới hạn: Nối Hình cấp 7-8 trên máy hẹp có ô khoảng 43-47 dp, dưới 48 dp. Không khoá tệp ở `LOCKS.md` của 4 repo game làm sau trước khi sửa (sót).
