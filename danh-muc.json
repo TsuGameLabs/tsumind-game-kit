@@ -70,7 +70,7 @@
           ],
           [
             "Bộ sưu tập khám phá",
-            "Mỗi biểu tượng mới được mở trong bộ sưu tập, lưu lại trên máy."
+            "Mỗi biểu tượng mới mở ra một tranh lớn trong bộ sưu tập, lưu lại trên máy."
           ],
           [
             "Giữ và Hoàn tác",
@@ -125,7 +125,7 @@
           },
           {
             "tep": "2-dang-bay.webp",
-            "mo_ta": "Bay qua vách đá Núi Cấm - ban ngày"
+            "mo_ta": "Bay qua Hồ Thủy Liêm - ban ngày"
           },
           {
             "tep": "3-hoang-hon.webp",
@@ -143,7 +143,7 @@
           ],
           [
             "Cảnh vẽ thủ tục",
-            "Dãy Thất Sơn, tượng Phật trên đỉnh, hàng thốt nốt, ruộng lúa - nhiều lớp cuộn thị sai."
+            "Dãy Thất Sơn, tượng Phật trên đỉnh, hồ nước, vách đá phủ rêu và hoa - nhiều lớp cuộn thị sai."
           ],
           [
             "Mượt ở mọi màn hình",
@@ -206,7 +206,7 @@
           },
           {
             "tep": "3-chon-cap.webp",
-            "mo_ta": "Bảy cấp, mở dần theo sao"
+            "mo_ta": "Bảy cấp là bảy mảnh ghép, mở dần theo sao"
           }
         ],
         "tinh_nang": [
@@ -220,7 +220,7 @@
           ],
           [
             "Sao và kỷ lục",
-            "Càng ít lượt càng nhiều sao; 10 lượt tốt nhất mỗi cấp lưu ngay trên máy."
+            "Khi chơi luôn biết còn bao nhiêu lượt để giữ mức sao; 10 lượt tốt nhất mỗi cấp lưu ngay trên máy."
           ],
           [
             "Chơi lúc nào cũng được",
@@ -279,13 +279,13 @@
           },
           {
             "tep": "3-chon-cap.webp",
-            "mo_ta": "Tám cấp, lưới lớn dần"
+            "mo_ta": "Tám cấp là tám ga trên một tuyến"
           }
         ],
         "tinh_nang": [
           [
             "Luật nối cổ điển",
-            "Hai hình giống nhau nối được bằng đường tối đa hai lần rẽ, đi vòng cả mép bàn."
+            "Hai hình giống nhau nối được bằng tuyến tối đa hai lần rẽ, đi vòng cả mép bàn."
           ],
           [
             "8 cấp, dồn ô đổi dần",
@@ -349,7 +349,7 @@
           },
           {
             "tep": "2-dang-go.webp",
-            "mo_ta": "Gõ theo văn bản, tô đúng sai từng ký tự"
+            "mo_ta": "Hàng phím chỉ phím kế tiếp, tô đúng sai từng ký tự"
           },
           {
             "tep": "3-tien-bo.webp",
