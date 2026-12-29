@@ -5,9 +5,11 @@
 ## [Chưa phát hành]
 
 ### Sửa
+- Gói Flutter chung: màu nhấn chế độ Tối đạt 4,5:1; hộp hướng dẫn, tạm dừng, kết quả không tràn ở cỡ chữ 2,0; biểu tượng thanh trạng thái
+  đọc được trên AppBar trong suốt. `dong-bo-goi-flutter.mjs` thêm `--chi <id>`.
 
 - `khung/.github/workflows/standards.yml`: nhận phần chọn máy chạy CI dự phòng (ADR-0064) đã có ở các repo app, để lần đồng bộ khung sau không xoá mất.
-  Ghim Node `26.15.0` (chuẩn của bộ quy ước) thay cho `24`.
+  Ghim Node `26.15.0` (bản liền trước chuẩn 26.15.1, còn được phép) thay cho `24`.
 - `tools/dong-bo-khung.mjs`: xét repo còn `web/`, `client/` hay không theo git, không theo thư mục trên đĩa. Thư mục `client/` chỉ còn tệp bị bỏ qua
   từ bản dựng cũ không còn làm `--check` báo lệch nhầm, `--apply` không còn chép khung vào đó (LM-138). Thêm `tests/dong-bo-khung.test.mjs`.
 
