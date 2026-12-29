@@ -13,6 +13,8 @@ const KIT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const NGUON = join(KIT, 'goi', 'tsumind_game_kit')
 const GOC = resolve(KIT, '..')
 const che = process.argv.includes('--apply') ? 'apply' : 'check'
+// --chi <id>: chỉ một repo game (nhánh của repo đó đang mở, các repo khác không bị đụng).
+const chi = process.argv.includes('--chi') ? process.argv[process.argv.indexOf('--chi') + 1] : null
 const BO = /^(\.dart_tool|build)(\/|$)|^pubspec\.lock$|^\.flutter-plugins|^NGUON\.txt$/
 
 const duyet = (goc, d = goc, kq = []) => {
@@ -31,9 +33,11 @@ const commit = (() => {
   try { return execFileSync('git', ['-C', KIT, 'log', '-1', '--format=%H', '--', 'goi/tsumind_game_kit'], { encoding: 'utf8' }).trim() } catch { return 'khong-ro' }
 })()
 const { games } = JSON.parse(readFileSync(join(KIT, 'danh-muc.json'), 'utf8'))
+if (process.argv.includes('--chi') && !games.some(g => g.id === chi)) { console.error(`--chi: không có game "${chi ?? ''}"`); process.exit(2) }
 let lech = 0
 let soRepo = 0
 for (const g of games) {
+  if (chi && g.id !== chi) continue
   const repo = join(GOC, g.thu_muc)
   if (!existsSync(join(repo, 'app', 'pubspec.yaml'))) continue
   soRepo++

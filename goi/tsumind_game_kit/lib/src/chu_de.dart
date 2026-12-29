@@ -34,12 +34,14 @@ class TokenTsuMind {
 ThemeData taoChuDe({required Brightness doSang, Color? mauNhan}) {
   final sang = doSang == Brightness.light;
   final nhan = mauNhan ?? (sang ? TokenTsuMind.nhanSang : TokenTsuMind.nhanToi);
-  final scheme = ColorScheme.fromSeed(
+  final goc = ColorScheme.fromSeed(
     seedColor: nhan,
     brightness: doSang,
     surface: sang ? TokenTsuMind.beMatSang : TokenTsuMind.beMatToi,
-  ).copyWith(
-    primary: nhan,
+  );
+  final scheme = goc.copyWith(
+    // Nền Tối: màu nhấn của game thường là tông đậm, chữ/biểu tượng cùng màu không đạt 4,5:1 - dùng tông sáng sinh từ nó.
+    primary: sang || mauNhan == null ? nhan : goc.primary,
     error: TokenTsuMind.loi,
     outline: sang ? TokenTsuMind.vienSang : TokenTsuMind.vienToi,
     onSurface: sang ? TokenTsuMind.chuSang : TokenTsuMind.chuToi,
