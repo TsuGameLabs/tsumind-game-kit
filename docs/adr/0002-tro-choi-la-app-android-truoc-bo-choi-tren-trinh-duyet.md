@@ -52,7 +52,7 @@
 | Lõi luật chơi | Gói Dart thuần `lib/loi/` không import Flutter; kiểm bằng `flutter test` (đơn vị) | Logic tách khỏi engine (`LANGUAGE_SELECTION.md` mục 5.2) |
 | Khung dùng chung | Gói `tsumind_game_kit` ở `goi/tsumind_game_kit/` của repo này: chủ đề màu/chữ theo `DESIGN_SYSTEM.md`, màn mở đầu, thanh trên, hộp thoại tạm dừng/kết thúc, cài đặt (âm thanh, rung, giảm chuyển động), lưu tiến độ có phiên bản, âm thanh, phản hồi rung, nhận diện TsuMIND | Repo game riêng tư nên không dùng git dependency chéo repo trong CI: `tools/dong-bo-goi-flutter.mjs --apply` chép một chiều vào `app/goi/tsumind_game_kit/` (như khung web), `NGUON.txt` ghi commit |
 | Dữ liệu | `shared_preferences` cho tiến độ/điểm (D0); có phiên bản + di trú | Không tài khoản, không đồng bộ |
-| Quyền Android | **Không** `INTERNET`, không quyền nào khác ngoài `VIBRATE` | Kiểm trong CI bằng `aapt2 dump permissions` |
+| Quyền Android | `VIBRATE`; từ bản 1.1.1 thêm đúng ba quyền của cổng cập nhật (APP_INTEGRITY.md 2.1, 2.7): `INTERNET` (một GET bản kê ở `tsumind.com`, tải APK ở `game.tsumind.com`, không gửi dữ liệu người chơi), `REQUEST_INSTALL_PACKAGES`, `POST_NOTIFICATIONS`. Không quyền nào khác. `allowBackup="false"` | Kiểm trong CI bằng `aapt2 dump permissions`; `check-network-egress.sh` |
 
 ### 3.3 Chuẩn "gọn nhẹ, mạnh mẽ, đầy đủ, không giật lag" (cổng đo được)
 
@@ -110,3 +110,7 @@ các game khác không ảnh hưởng vì mỗi game một repo. Gói `tsumind_g
 
 - [ ] Phiên điều phối: thêm dòng TsuGameLabs vào ADR-0009 mục 4 (phiếu LK-0001 LM-128).
 - [ ] `tsumind.com/apps`: thẻ game đổi từ "Chơi ngay" sang trang giới thiệu + nền tảng Android (phiếu `WEB` khi G2 xong).
+
+## Cập nhật 30/12/2026 - cổng cập nhật (bản 1.1.1)
+
+Điều kiện "không `INTERNET`" ở mục 3.4 đổi theo APP_INTEGRITY.md (cổng phiên bản `MUST`, chủ dự án chỉ đạo qua phiên website `tsumind.com`): game kiểm bản kê có chữ ký, khoá bản cũ, cập nhật một chạm bằng mô tả gói ký. Mạng chỉ đi hai đường E1 (bản kê `tsumind.com`) và tải APK (`game.tsumind.com`); dữ liệu chơi vẫn chỉ ở thiết bị. Mã nằm ở gói chung `goi/` (mô-đun `cap_nhat`), không ở từng game.

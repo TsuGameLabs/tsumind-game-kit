@@ -22,6 +22,11 @@
   luyen-go-phim #58 (viền tiêu điểm bàn phím rời, mốc sao). Để bản sau: `moHuongDan` của gói chung thêm `barrierLabel` tiếng Việt (nay đọc "Scrim"),
   4 game kia thêm `defaultFocusHighlightEnabled=false` vào `NormalTheme` như #58. Ghim 1.1.0 xong thì nhắn phiên website làm phần C.
   30/12/2026 (LM): chủ dự án ĐÃ ĐĂNG 1.1.0 cả 5 game (mã băm + chứng chỉ khớp 1.0.0); ghim vào site ở PR #57. TIẾP: cổng cập nhật APP_INTEGRITY (INTERNET) làm thành 1.1.1.
+  30/12/2026 (LM): ĐANG LÀM cổng cập nhật 1.1.1 (nhánh `lm/feat/cong-cap-nhat` ở game-kit và 5 repo game): gói chung 0.3.0 (`goi/.../lib/src/cap_nhat`,
+  Java `CapNhat`/`TrungChuyenActivity`/`SauCapNhatReceiver`), `app-integrity.json` + `network-egress.json` mỗi game, quyền INTERNET/REQUEST_INSTALL_PACKAGES/POST_NOTIFICATIONS.
+  Khoá bản kê `tsu-versions-2026b` ghim sẵn. CHỦ DỰ ÁN CÒN PHẢI: (1) tạo khoá ký mô tả gói RIÊNG từng game rồi ghim `TSU_UPDATER_KEY` (rỗng thì app chỉ có "Tải thủ công");
+  (2) quyết định ADR-0056 phương án B (chặn trình gỡ lỗi/Frida/Xposed) - chuẩn hiện hành mục 0.1/I7 đang CẤM, nên 1.1.1 chưa làm; (3) ký + đăng 1.1.1 và mô tả gói `.json` + `.sig`.
+  SAU ĐÓ nhắn phiên website đăng ký 5 mã vào bản kê và nâng `latest`.
   (đã xong) CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
   SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
   `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
