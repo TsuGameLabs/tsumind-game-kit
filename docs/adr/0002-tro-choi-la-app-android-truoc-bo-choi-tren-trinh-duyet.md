@@ -113,4 +113,4 @@ các game khác không ảnh hưởng vì mỗi game một repo. Gói `tsumind_g
 
 ## Cập nhật 30/12/2026 - cổng cập nhật (bản 1.1.1)
 
-Điều kiện "không `INTERNET`" ở mục 3.4 đổi theo APP_INTEGRITY.md (cổng phiên bản `MUST`, chủ dự án chỉ đạo qua phiên website `tsumind.com`): game kiểm bản kê có chữ ký, khoá bản cũ, cập nhật một chạm bằng mô tả gói ký. Mạng chỉ đi hai đường E1 (bản kê `tsumind.com`) và tải APK (`game.tsumind.com`); dữ liệu chơi vẫn chỉ ở thiết bị. Mã nằm ở gói chung `goi/` (mô-đun `cap_nhat`), không ở từng game.
+Điều kiện "không `INTERNET`" ở mục 3.4 đổi theo APP_INTEGRITY.md (cổng phiên bản `MUST`, chủ dự án yêu cầu trực tiếp ngày 30/12/2026): game kiểm bản kê có chữ ký, khoá bản cũ, cập nhật một chạm bằng mô tả gói ký. Mạng chỉ đi hai đường E1 (bản kê `tsumind.com`) và tải APK (`game.tsumind.com`); dữ liệu chơi vẫn chỉ ở thiết bị. Mã nằm ở gói chung `goi/` (mô-đun `cap_nhat`), không ở từng game.
