@@ -17,6 +17,7 @@ id="${1:-}"; nhap=""; thu=0
 for co in "${@:2}"; do case "$co" in --nhap) nhap="--draft" ;; --thu) thu=1 ;; *) echo "Cờ lạ: $co" >&2; exit 2 ;; esac; done
 [[ "$id" =~ ^[a-z0-9-]+$ ]] || { echo "Dùng: bash tools/ky-phat-hanh-apk.sh <id> [--nhap] [--thu]" >&2; exit 2; }
 ORG=TsuGameLabs; REPO="$ORG/tsumind-$id"; PH="$ORG/tsumind-$id-releases"
+GOC="$(cd "$(dirname "$0")/.." && pwd)"
 KHO="$HOME/.config/tsumind/ky-apk"; jks="$KHO/$id.jks"; mk="$KHO/$id.matkhau"
 [ -r "$jks" ] && [ -r "$mk" ] || { echo "Chưa có khoá $jks - chạy: bash tools/tao-khoa-ky-apk.sh $id" >&2; exit 2; }
 export PATH="$HOME/tools/jdk-21/bin:$PATH"
@@ -31,6 +32,16 @@ run=$(gh run list -R "$REPO" --workflow android.yml --branch main --status succe
   --jq "map(select(.headSha==\"$sha\"))[0].databaseId // empty")
 [ -n "$run" ] || { echo "Chưa có lượt android.yml thành công cho main@${sha:0:7} - chạy workflow đó trên main trước." >&2; exit 1; }
 
+# Khoá updater ghim trong app của đúng commit sắp phát hành. Ghim rồi mà máy thiếu khoá riêng thì dừng: đăng lên là người chơi bấm cập
+# nhật sẽ lỗi. Chưa ghim thì vẫn phát hành được, app chỉ có "Tải thủ công".
+ghim=$(gh api "repos/$REPO/contents/.github/workflows/android.yml?ref=$sha" --jq .content | base64 -d | awk '/^  TSU_UPDATER_KEY:/{print $2; exit}' | tr -d "'\"")
+pem="$KHO/$id.updater.pem"
+if [ -n "$ghim" ]; then
+  [ -r "$pem" ] || { echo "App đã ghim khoá updater nhưng máy này không có $pem." >&2; exit 1; }
+else
+  echo "LƯU Ý: $id $ten_ver CHƯA ghim khoá updater - bản này chỉ cập nhật được bằng Tải thủ công (docs/PHAT_HANH.md mục 2.3)." >&2
+fi
+
 tam=$(mktemp -d); trap 'rm -rf "$tam"' EXIT
 gh run download "$run" -R "$REPO" -n "$id-apk-thu" -D "$tam/vao"
 mkdir -p "$tam/ra"
@@ -44,6 +55,8 @@ for apk in "$tam"/vao/app-*-release.apk; do
   [ "$fp" = "$fp_khoa" ] || { echo "Chữ ký $abi không khớp khoá (được $fp)." >&2; exit 1; }
   rm -f "$ra.idsig"
 done
+if [ -n "$ghim" ]; then node "$GOC/tools/mo-ta-goi.mjs" --ky "$id" "$ten_ver" "$tam/ra" "$pem" "$ghim"; fi
+mota=(); [ -z "$ghim" ] || mota=("$tam"/ra/*_update-android-*.json "$tam"/ra/*_update-android-*.json.sig)
 ( cd "$tam/ra" && sha256sum ./*.apk | sed 's| \./| |' > SHA256SUMS.txt )
 if [ "$thu" = 1 ]; then echo "THỬ: ký và kiểm đạt cho $id $ten_ver (main@${sha:0:7}), không đăng."; cat "$tam/ra/SHA256SUMS.txt"; exit 0; fi
 
@@ -66,6 +79,6 @@ ghi=$(printf '%s\n' "Bản Android $ten_ver của TsuMIND - $id." "" \
   "- Kiểm tệp: so SHA-256 với SHA256SUMS.txt." \
   "- Dấu vân tay chứng chỉ ký (SHA-256): $fp_khoa" "" \
   "Dựng từ $REPO@${sha:0:7} (CI run $run), ký ngoại tuyến bằng khoá của chủ dự án.")
-gh release create "v$ten_ver" -R "$PH" $nhap --title "$id $ten_ver" --notes "$ghi" "$tam"/ra/*.apk "$tam/ra/SHA256SUMS.txt"
+gh release create "v$ten_ver" -R "$PH" $nhap --title "$id $ten_ver" --notes "$ghi" "$tam"/ra/*.apk "${mota[@]}" "$tam/ra/SHA256SUMS.txt"
 echo
 echo "XONG. Đưa lên website: node tools/tai-apk.mjs --cap-nhat $id $ten_ver, rồi mở PR (docs/PHAT_HANH.md)"

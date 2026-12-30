@@ -130,6 +130,7 @@ node tools/sinh-gioi-thieu.mjs --site dist/game --apk dist/apk   # dựng site; 
 | `app.trang_thai` | `sap-ra-mat` (hiện "Bản Android sắp ra mắt") hoặc `da-phat-hanh` (cần `apk` và/hoặc `play_url`) |
 | `app.android_id`, `phien_ban`, `android_toi_thieu`, `mau` | thông tin app, màu nhận diện (trùng `mauNhan` trong `main.dart`) |
 | `app.apk[]` | `{abi, tep, byte, sha256}`, đủ `arm64-v8a` và `armeabi-v7a`; ghi bằng `tools/tai-apk.mjs --cap-nhat`, không gõ tay. Trang tải từ `/tai/<tep>` cùng tên miền; `trang/_chung/chon-apk.js` chọn tệp theo thiết bị |
+| `app.mo_ta[]` | `{tep, byte, sha256}` - mô tả gói có chữ ký cho nút "Cập nhật ngay" (`docs/PHAT_HANH.md` 2.3); do `--cap-nhat` ghi, chỉ có từ bản đã ghim khoá updater |
 | `app.anh[]` | `{tep, mo_ta}` - ảnh ở `trang/<id>/anh/` |
 | `app.tinh_nang[]` | `[tiêu đề, mô tả]` |
 | `app.windows_url` | link bản cài Windows (nếu có) |
