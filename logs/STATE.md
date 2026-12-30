@@ -30,6 +30,9 @@
   31/12/2026 (LM): phần phát hành mô tả gói đã viết: chủ dự án chạy `tools/tao-khoa-updater.sh` (terminal riêng) và gửi 5 dòng công khai; agent ghim `TSU_UPDATER_KEY`
   ở `android.yml` từng game; `ky-phat-hanh-apk.sh` tự ký + đăng `.json`/`.sig` (`docs/PHAT_HANH.md` 2.3). Đã thử trên máy ảo Android 16: rời app khi tải, HOME ở màn xác nhận,
   hết 60 giây, bấm lại, cài xong, thông báo mở lại. CHƯA thử: máy thật, tải thật qua mạng. Sửa: trần gói 20 MiB (10 MiB cũ sẽ từ chối mọi APK thô thật).
+  31/12/2026 (LM): ĐÃ GỘP cổng cập nhật: game-kit #60, xin-chao/lat/noi-hinh/chu-chim #29, luyen-go-phim #60 (`main` đều ở 1.1.1+3). QUYẾT ĐỊNH (chủ dự án ủy quyền chọn):
+  1.1.1 KHÔNG có ADR-0056 phương án B; xét lại ở bản riêng khi ADR được duyệt. TIẾP: (1) chủ dự án chạy `bash tools/tao-khoa-updater.sh`, gửi 5 dòng công khai;
+  (2) agent ghim `TSU_UPDATER_KEY` qua PR từng game; (3) chủ dự án ký + đăng 1.1.1; (4) agent `tai-apk.mjs --cap-nhat` rồi nhắn phiên website nâng `latest`.
   (đã xong) CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
   SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
   `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
