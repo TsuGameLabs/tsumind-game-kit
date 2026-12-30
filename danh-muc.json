@@ -42,20 +42,24 @@
       "app": {
         "android_id": "com.tsumind.xinchaonuicam",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.0.0",
+        "phien_ban": "1.1.0",
         "android_toi_thieu": "7.0",
         "mau": "#0B6E6E",
         "anh": [
           {
-            "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "tep": "1-man-chinh-choi-tiep.webp",
+            "mo_ta": "Màn chính, chơi tiếp ván đang dở"
           },
           {
-            "tep": "2-dang-ghep.webp",
+            "tep": "2-dang-choi.webp",
             "mo_ta": "Thả và ghép ô cùng loại"
           },
           {
-            "tep": "3-bo-suu-tap.webp",
+            "tep": "3-ghep-tuong-di-lac.webp",
+            "mo_ta": "Hai Chùa Phật Lớn ghép thành Tượng Di Lặc"
+          },
+          {
+            "tep": "4-bo-suu-tap.webp",
             "mo_ta": "Bộ sưu tập biểu tượng Núi Cấm"
           }
         ],
@@ -70,25 +74,25 @@
           ],
           [
             "Bộ sưu tập khám phá",
-            "Mỗi biểu tượng mới được mở trong bộ sưu tập, lưu lại trên máy."
+            "Mỗi biểu tượng mới mở ra một tranh lớn trong bộ sưu tập, lưu lại trên máy."
           ],
           [
             "Giữ và Hoàn tác",
-            "Ô Giữ để đổi ô sắp thả, ba lần Hoàn tác mỗi ván khi lỡ tay."
+            "Ô Giữ để đổi ô sắp thả, ba lần Hoàn tác mỗi ván. Ván dở tự lưu, mở lại là chơi tiếp."
           ]
         ],
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-xin-chao-nui-cam-1.0.0-arm64-v8a.apk",
-            "byte": 16970463,
-            "sha256": "a18330e58026dad9f390eb4edd0a95b638c2fe001af8b005e760b3b20be5e8c1"
+            "tep": "tsumind-xin-chao-nui-cam-1.1.0-arm64-v8a.apk",
+            "byte": 17275630,
+            "sha256": "7532507ec4f51d66906abf46f00c8b79a2d212b6ad30acad8cc1bf07ee3a0c27"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-xin-chao-nui-cam-1.0.0-armeabi-v7a.apk",
-            "byte": 14426855,
-            "sha256": "9ae5004a65159d263361e18eca6f0f07420f41a4fde75620bc1c135ed7fc4290"
+            "tep": "tsumind-xin-chao-nui-cam-1.1.0-armeabi-v7a.apk",
+            "byte": 14732022,
+            "sha256": "379b59a29ccd4e8f7c371692c80487f3dbae94e081e38dbc3ffce1333379dc32"
           }
         ]
       }
@@ -115,25 +119,25 @@
       "app": {
         "android_id": "com.tsumind.chuchimvocanh",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.0.0",
+        "phien_ban": "1.1.0",
         "android_toi_thieu": "7.0",
         "mau": "#2E6E8E",
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính lúc hoàng hôn"
           },
           {
             "tep": "2-dang-bay.webp",
-            "mo_ta": "Bay qua vách đá Núi Cấm - ban ngày"
+            "mo_ta": "Bay qua vách đá, nhặt trái thốt nốt"
           },
           {
-            "tep": "3-hoang-hon.webp",
-            "mo_ta": "Cảnh sắc hoàng hôn"
+            "tep": "4-bay-tap.webp",
+            "mo_ta": "Bay tập từng chặng đã mở"
           },
           {
-            "tep": "4-ban-dem.webp",
-            "mo_ta": "Cảnh sắc ban đêm"
+            "tep": "5-canh-sac.webp",
+            "mo_ta": "Chọn cảnh sắc: ban ngày, hoàng hôn, ban đêm hoặc theo giờ"
           }
         ],
         "tinh_nang": [
@@ -142,8 +146,8 @@
             "Chân núi, Hồ Thủy Liêm, Rừng thốt nốt, Vách đá, Mây mù, Vồ Bồ Hong - càng xa càng nhanh."
           ],
           [
-            "Cảnh vẽ thủ tục",
-            "Dãy Thất Sơn, tượng Phật trên đỉnh, hàng thốt nốt, ruộng lúa - nhiều lớp cuộn thị sai."
+            "Bay tập từng chặng",
+            "Vào thẳng chặng đã từng bay tới để luyện, không ảnh hưởng kỷ lục. Tạm dừng xong có đếm 3-2-1 rồi mới bay tiếp."
           ],
           [
             "Mượt ở mọi màn hình",
@@ -157,15 +161,15 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-chu-chim-vo-canh-1.0.0-arm64-v8a.apk",
-            "byte": 16785471,
-            "sha256": "0376050e6deff83efa5494793c8375ccbeb43f7747301122c6d2f07766f2e3a9"
+            "tep": "tsumind-chu-chim-vo-canh-1.1.0-arm64-v8a.apk",
+            "byte": 16970573,
+            "sha256": "861c0f1a5563485bf8470ccb96c447107ef96fc51fbcfd8788049becb1aae081"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-chu-chim-vo-canh-1.0.0-armeabi-v7a.apk",
-            "byte": 14241863,
-            "sha256": "1a17736c573fe75072ff7c8393fc8569f6cfe29ae1181646a08b0d5cb3cefbc0"
+            "tep": "tsumind-chu-chim-vo-canh-1.1.0-armeabi-v7a.apk",
+            "byte": 14426965,
+            "sha256": "1e9e1756de397ddc4627957606d6ea3629a882cbf8a3c5ff105e967a823fdd6c"
           }
         ]
       }
@@ -192,21 +196,25 @@
       "app": {
         "android_id": "com.tsumind.latmanhghep",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.0.0",
+        "phien_ban": "1.1.0",
         "android_toi_thieu": "7.0",
         "mau": "#1F4E8C",
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính"
           },
           {
-            "tep": "2-dang-choi.webp",
-            "mo_ta": "Lật thẻ tìm cặp - chủ đề Con số"
+            "tep": "2-dang-choi-cap-1.webp",
+            "mo_ta": "Lật thẻ tìm cặp - chủ đề Động vật"
           },
           {
-            "tep": "3-chon-cap.webp",
-            "mo_ta": "Bảy cấp, mở dần theo sao"
+            "tep": "3-hai-nguoi.webp",
+            "mo_ta": "Hai người thi nhau trên một máy"
+          },
+          {
+            "tep": "4-hai-nguoi-chon-ban.webp",
+            "mo_ta": "Bảy cỡ bàn cho hai người"
           }
         ],
         "tinh_nang": [
@@ -215,12 +223,12 @@
             "Từ 3x2 tới 6x6; động vật, trái cây, con số, hình khối - vẽ sắc nét ở mọi màn hình."
           ],
           [
-            "Thẻ lật 3D mượt",
-            "Hiệu ứng lật, lắc khi sai, chuỗi đúng liên tiếp được thưởng điểm."
+            "Hai người một máy",
+            "Khớp thì lật tiếp, sai thì đổi lượt, ai nhiều cặp hơn thì thắng. Mọi cỡ bàn đều mở sẵn."
           ],
           [
             "Sao và kỷ lục",
-            "Càng ít lượt càng nhiều sao; 10 lượt tốt nhất mỗi cấp lưu ngay trên máy."
+            "Khi chơi luôn biết còn bao nhiêu lượt để giữ mức sao; 10 lượt tốt nhất mỗi cấp lưu ngay trên máy."
           ],
           [
             "Chơi lúc nào cũng được",
@@ -230,15 +238,15 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-lat-manh-ghep-1.0.0-arm64-v8a.apk",
-            "byte": 16793663,
-            "sha256": "94035775f76209ec2c9bf40ebaa58c1436f355c73274135280eda04df5ab80c4"
+            "tep": "tsumind-lat-manh-ghep-1.1.0-arm64-v8a.apk",
+            "byte": 17044301,
+            "sha256": "3d02e71a3029ef26d5da55066e65ca3cd8a60aa96038f7b6e9464660293a819e"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-lat-manh-ghep-1.0.0-armeabi-v7a.apk",
-            "byte": 14299207,
-            "sha256": "17baa59ba06c6c5854b5a96fd904094861785b96a0e205e2a6c2c329b0238ead"
+            "tep": "tsumind-lat-manh-ghep-1.1.0-armeabi-v7a.apk",
+            "byte": 14451541,
+            "sha256": "6e99e3a95662cf96509293e941a042a4d5f13606c8e7e5c03b8d94de173bae98"
           }
         ]
       }
@@ -265,27 +273,31 @@
       "app": {
         "android_id": "com.tsumind.noihinhgiongnhau",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.0.0",
+        "phien_ban": "1.1.0",
         "android_toi_thieu": "7.0",
         "mau": "#064A81",
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính"
           },
           {
-            "tep": "2-dang-noi.webp",
-            "mo_ta": "Nối cặp - đường gấp khúc tối đa hai lần rẽ"
+            "tep": "2-dang-choi-cap-3.webp",
+            "mo_ta": "Nối cặp giống nhau, đường nối tối đa hai lần rẽ"
           },
           {
-            "tep": "3-chon-cap.webp",
-            "mo_ta": "Tám cấp, lưới lớn dần"
+            "tep": "3-dang-choi-cap-2.webp",
+            "mo_ta": "Chủ đề Con số"
+          },
+          {
+            "tep": "4-chon-cap-thu-gian.webp",
+            "mo_ta": "Tám cấp, chơi Tính giờ hoặc Thư giãn"
           }
         ],
         "tinh_nang": [
           [
             "Luật nối cổ điển",
-            "Hai hình giống nhau nối được bằng đường tối đa hai lần rẽ, đi vòng cả mép bàn."
+            "Hai hình giống nhau nối được bằng tuyến tối đa hai lần rẽ, đi vòng cả mép bàn."
           ],
           [
             "8 cấp, dồn ô đổi dần",
@@ -297,21 +309,21 @@
           ],
           [
             "Gợi ý và Trộn",
-            "Ba gợi ý, hai lần trộn mỗi ván; bàn bế tắc sẽ tự xáo lại."
+            "Ba gợi ý, hai lần trộn mỗi ván; bàn bế tắc tự xáo lại. Thích chậm rãi thì chọn Thư giãn, không giới hạn giờ."
           ]
         ],
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-noi-hinh-giong-nhau-1.0.0-arm64-v8a.apk",
-            "byte": 17084479,
-            "sha256": "5d0fe1774851ef0ffc7b9daf555f807bf89e2573d9e822ed1d96c9e0fce8d1c7"
+            "tep": "tsumind-noi-hinh-giong-nhau-1.1.0-arm64-v8a.apk",
+            "byte": 17204045,
+            "sha256": "70ebf1ec9587e59d34dcdb21d290a46567f7fd992516624d0055e7dbed5134ee"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-noi-hinh-giong-nhau-1.0.0-armeabi-v7a.apk",
-            "byte": 14491719,
-            "sha256": "45c918f86c88a70c1491dedc279a9f22156272be42d7658a20518ec6f5e3dae8"
+            "tep": "tsumind-noi-hinh-giong-nhau-1.1.0-armeabi-v7a.apk",
+            "byte": 14660437,
+            "sha256": "098cd4af1d3f8917b3c22efbb994ad30be48c75c2e14a2517d24296ea4004e0f"
           }
         ]
       }
@@ -339,21 +351,25 @@
       "app": {
         "android_id": "com.tsumind.luyengophim",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.0.0",
+        "phien_ban": "1.1.0",
         "android_toi_thieu": "7.0",
         "mau": "#1B4F8F",
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính"
           },
           {
             "tep": "2-dang-go.webp",
-            "mo_ta": "Gõ theo văn bản, tô đúng sai từng ký tự"
+            "mo_ta": "Hàng phím chỉ phím kế tiếp, tô đúng sai từng ký tự"
           },
           {
-            "tep": "3-tien-bo.webp",
-            "mo_ta": "Theo dõi tiến bộ qua từng phiên"
+            "tep": "3-tien-bo-ban-do-phim.webp",
+            "mo_ta": "Biểu đồ tiến bộ và bản đồ phím"
+          },
+          {
+            "tep": "4-chon-bai.webp",
+            "mo_ta": "Sáu loại bài, bốn mức độ, ba thời lượng"
           }
         ],
         "tinh_nang": [
@@ -371,21 +387,21 @@
           ],
           [
             "Tiến bộ của bạn",
-            "Biểu đồ 50 phiên gần nhất và kỷ lục từng bài, lưu ngay trên máy."
+            "Biểu đồ các phiên gần nhất, bản đồ phím hay gõ sai và bài luyện riêng cho các phím đó. Lưu ngay trên máy."
           ]
         ],
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-luyen-go-phim-1.0.0-arm64-v8a.apk",
-            "byte": 17678399,
-            "sha256": "e24a2a85831aca01068c8c40422a7e506812753f5bd61117f65be60d5223454c"
+            "tep": "tsumind-luyen-go-phim-1.1.0-arm64-v8a.apk",
+            "byte": 17736525,
+            "sha256": "087837bff60227f2b45b269665ca1c6aaa8e7d304830a0c80d45b63d4915a782"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-luyen-go-phim-1.0.0-armeabi-v7a.apk",
-            "byte": 15167559,
-            "sha256": "8c51abd0a05eb48fbf90a76807bfa7ef4b1a5df5a777d6d79a8ac682966053a5"
+            "tep": "tsumind-luyen-go-phim-1.1.0-armeabi-v7a.apk",
+            "byte": 15258453,
+            "sha256": "9b8e8eb58cc208d4b3186b0f8ab0296bf1ff1dd5b0c40b853bddedfc6e742910"
           }
         ]
       }

@@ -16,12 +16,15 @@
   Giả lập Android 7.0: 5 game chạy bản phát hành, 0 lỗi. AVD riêng `tsugame_a24`, `tsugame_a36`. Khởi động lạnh Chú Chim 2,8 giây trên giả lập
   (LM thiếu RAM, chưa kết luận): đo game này trước trên máy thật.
   Dọn build: ~5,3 GB (30/12/2026, 6 repo).
-  30/12/2026 (LM, chủ dự án giao rà sâu từng game): bản 1.1.0 nhận thêm tính năng và âm thanh TRƯỚC khi ký. PR: gói chung `lm/feat/am-thanh-va-nang-cap`;
-  xin-chao #27, lat #27, noi-hinh #27, chu-chim #27, luyen-go-phim #57. Ảnh thật + kiểm APK: đã gửi WEB-0055 (`tsumind-org/tsumind`), nhắn lại phiên đó khi 5 PR gộp.
-  CHƯA KÝ cho tới khi 5 PR trên gộp và `android.yml` trên `main` đạt.
-  ! CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
-  SAU KHI ĐĂNG, agent làm C7 trong MỘT PR: `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0`, `node tools/sinh-gioi-thieu.mjs --lay-anh`, sửa mô tả và
-  tính năng trong `danh-muc.json`. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
+  30/12/2026 (LM, chủ dự án giao rà sâu từng game): 1.1.0 nhận thêm tính năng, âm thanh, sửa đồng hồ Lật Mảnh Ghép và kỷ lục 0 điểm. ĐÃ GỘP: game-kit #58,
+  xin-chao #27, lat #27, noi-hinh #27, chu-chim #27, luyen-go-phim #57; `android.yml` trên `main` đạt cả 5 => SẴN SÀNG KÝ. Giả lập Android 7.0: 800 thao tác/game, 0 lỗi.
+  WEB-0055 (`tsumind-org/tsumind`): ảnh thật đã nhận và thay vào nhánh này (`--lay-anh --nguon ~/.local/state/tsumind/anh-game-1.1.0`). Sửa thêm trước khi ký:
+  luyen-go-phim #58 (viền tiêu điểm bàn phím rời, mốc sao). Để bản sau: `moHuongDan` của gói chung thêm `barrierLabel` tiếng Việt (nay đọc "Scrim"),
+  4 game kia thêm `defaultFocusHighlightEnabled=false` vào `NormalTheme` như #58. Ghim 1.1.0 xong thì nhắn phiên website làm phần C.
+  30/12/2026 (LM): chủ dự án ĐÃ ĐĂNG 1.1.0 cả 5 game (mã băm + chứng chỉ khớp 1.0.0); ghim vào site ở PR #57. TIẾP: cổng cập nhật APP_INTEGRITY (INTERNET) làm thành 1.1.1.
+  (đã xong) CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
+  SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
+  `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
 - [ ] **Phase G (ADR-0002 + ADR-0003, chủ dự án 25/12/2026)**: app Android 5 game ĐÃ GỘP; còn G2 site `game.tsumind.com` (PR trang-gioi-thieu-app),
   A1 APK ký thật (khoá do chủ dự án), G7 phiếu Núi Cấm 3D. Xem `docs/PLAN.md` Phase G.
   Triển khai `game.tsumind.com` (PR trien-khai-game-tsumind-com): lượt đầu TỰ tạo project Pages `tsumind-game`, gắn tên miền và tạo bản

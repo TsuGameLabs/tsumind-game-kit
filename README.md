@@ -116,7 +116,7 @@ Mọi trang trò chơi ở **`https://game.tsumind.com/<id>/`**, danh mục ở 
 
 ```bash
 python3 -I tools/sinh-tai-san-site.py                     # tài sản chung trang/_chung/ (favicon, og-image, _headers, manifest)
-node tools/sinh-gioi-thieu.mjs --lay-anh [--chi <id>]     # ảnh app (app/tool/anh/*.png của repo game) -> trang/<id>/anh/*.webp
+node tools/sinh-gioi-thieu.mjs --lay-anh [--chi <id>]     # ảnh app (app/tool/anh/*.png của repo game) -> trang/<id>/anh/*.webp; ảnh chụp thật: thêm --nguon <thư mục>
 node tools/sinh-gioi-thieu.mjs --check-anh                # ảnh khớp danh-muc.json
 node tools/tai-apk.mjs --cap-nhat <id> <phiên bản>        # ghim APK của bản phát hành mới vào danh-muc.json (tên, byte, SHA-256)
 node tools/tai-apk.mjs --tai dist/apk                     # tải mọi APK đã ghim, sai SHA-256 thì dừng

@@ -4,12 +4,13 @@
 //
 // node tools/sinh-gioi-thieu.mjs --site <thư mục> [--apk <thư mục>] -> dựng site (xoá sạch thư mục đích trước); --apk chép APK đã
 //                                                        tải bằng tools/tai-apk.mjs --tai vào /tai/ (bắt buộc khi triển khai)
-// node tools/sinh-gioi-thieu.mjs --lay-anh [--chi id] -> chép ảnh app + logo + og-image từ repo game về trang/<id>/
+// node tools/sinh-gioi-thieu.mjs --lay-anh [--chi id] [--nguon <thư mục>] -> chép ảnh app + logo + og-image về trang/<id>/; bỏ ảnh
+//                                                        không còn trong danh-muc.json
 // node tools/sinh-gioi-thieu.mjs --check-anh          -> báo trang/<id>/ thiếu hoặc thừa ảnh so với danh-muc.json, thoát 1 nếu lệch
 // node tools/sinh-gioi-thieu.mjs --in id              -> in HTML trang một game ra stdout (xem thử)
 //
 // Ảnh app: <repo>/app/tool/anh/<tep>.png (sinh bằng `cd app && flutter test --update-goldens tool/chup_anh_test.dart`),
-// --lay-anh thu về WebP 540x1170 bằng Python Pillow (`python3 -I`).
+// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP 540x1170 bằng Python Pillow (`python3 -I`).
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
@@ -333,16 +334,17 @@ export function dungSite (dich, thuMucApk) {
 }
 
 // Chép ảnh app (PNG -> WebP 540x1170), logo 512 và og-image từ repo game về trang/<id>/.
-function layAnh (g) {
+function layAnh (g, nguonThat) {
   const repo = join(THU_MUC_ORG, g.thu_muc)
   const dich = join(TRANG, g.id)
   mkdirSync(join(dich, 'anh'), { recursive: true })
-  const nguonAnh = join(repo, 'app/tool/anh')
+  const nguonAnh = nguonThat ? join(nguonThat, g.id) : join(repo, 'app/tool/anh')
   for (const x of g.app.anh || []) {
     const png = join(nguonAnh, x.tep.replace(/\.webp$/, '.png'))
-    if (!existsSync(png)) { console.log(`${g.id}: thiếu ${png} - chạy chup_anh_test.dart ở app/ của repo đó`); continue }
+    if (!existsSync(png)) { console.error(`${g.id}: thiếu ${png}` + (nguonThat ? '' : ' - chạy chup_anh_test.dart ở app/ của repo đó')); process.exitCode = 1; continue }
     execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((540,1170),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep)])
   }
+  for (const t of readdirSync(join(dich, 'anh'))) if (!(g.app.anh || []).some(x => x.tep === t)) rmSync(join(dich, 'anh', t))
   // Logo + og-image: repo còn web/ ⇒ web/; spa-vite ⇒ client/public/. Repo đã gỡ web/ (ADR-0003 mục 4.4) mà không còn nguồn nào ⇒
   // giữ bản đã có ở trang/<id>/ và BÁO (không lặng lẽ bỏ qua); chưa có bản nào ⇒ lỗi, thoát 1.
   const tim = t => ['web', 'client/public'].map(d => join(repo, d, t)).find(f => existsSync(f))
@@ -380,7 +382,8 @@ function main () {
     return
   }
   if (thamSo.includes('--lay-anh')) {
-    for (const g of DM.games.filter(x => x.app && (!lay('--chi') || x.id === lay('--chi')))) layAnh(g)
+    if (thamSo.includes('--nguon') && !lay('--nguon')) { console.error('--nguon cần đường dẫn thư mục'); process.exit(2) }
+    for (const g of DM.games.filter(x => x.app && (!lay('--chi') || x.id === lay('--chi')))) layAnh(g, lay('--nguon') && resolve(lay('--nguon')))
     return
   }
   if (thamSo.includes('--check-anh')) {
@@ -394,7 +397,7 @@ function main () {
     console.log('sinh-gioi-thieu: ảnh khớp danh-muc.json')
     return
   }
-  console.error('Dùng: --site <thư mục> [--apk <thư mục>] | --lay-anh [--chi id] | --check-anh | --in id')
+  console.error('Dùng: --site <thư mục> [--apk <thư mục>] | --lay-anh [--chi id] [--nguon <thư mục>] | --check-anh | --in id')
   process.exit(2)
 }
 
