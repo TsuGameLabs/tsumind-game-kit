@@ -18,7 +18,9 @@
   Dọn build: ~5,3 GB (30/12/2026, 6 repo).
   30/12/2026 (LM, chủ dự án giao rà sâu từng game): 1.1.0 nhận thêm tính năng, âm thanh, sửa đồng hồ Lật Mảnh Ghép và kỷ lục 0 điểm. ĐÃ GỘP: game-kit #58,
   xin-chao #27, lat #27, noi-hinh #27, chu-chim #27, luyen-go-phim #57; `android.yml` trên `main` đạt cả 5 => SẴN SÀNG KÝ. Giả lập Android 7.0: 800 thao tác/game, 0 lỗi.
-  WEB-0055 (`tsumind-org/tsumind`): phiên website đang chụp ảnh thật vào `~/.local/state/tsumind/anh-game-1.1.0/`; có ảnh thì thay vào nhánh này trước khi gộp.
+  WEB-0055 (`tsumind-org/tsumind`): ảnh thật đã nhận và thay vào nhánh này (`--lay-anh --nguon ~/.local/state/tsumind/anh-game-1.1.0`). Sửa thêm trước khi ký:
+  luyen-go-phim #58 (viền tiêu điểm bàn phím rời, mốc sao). Để bản sau: `moHuongDan` của gói chung thêm `barrierLabel` tiếng Việt (nay đọc "Scrim"),
+  4 game kia thêm `defaultFocusHighlightEnabled=false` vào `NormalTheme` như #58. Ghim 1.1.0 xong thì nhắn phiên website làm phần C.
   ! CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
   SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
   `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.

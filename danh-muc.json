@@ -47,15 +47,19 @@
         "mau": "#0B6E6E",
         "anh": [
           {
-            "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "tep": "1-man-chinh-choi-tiep.webp",
+            "mo_ta": "Màn chính, chơi tiếp ván đang dở"
           },
           {
-            "tep": "2-dang-ghep.webp",
+            "tep": "2-dang-choi.webp",
             "mo_ta": "Thả và ghép ô cùng loại"
           },
           {
-            "tep": "3-bo-suu-tap.webp",
+            "tep": "3-ghep-tuong-di-lac.webp",
+            "mo_ta": "Hai Chùa Phật Lớn ghép thành Tượng Di Lặc"
+          },
+          {
+            "tep": "4-bo-suu-tap.webp",
             "mo_ta": "Bộ sưu tập biểu tượng Núi Cấm"
           }
         ],
@@ -121,19 +125,19 @@
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính lúc hoàng hôn"
           },
           {
             "tep": "2-dang-bay.webp",
-            "mo_ta": "Bay qua Hồ Thủy Liêm - ban ngày"
+            "mo_ta": "Bay qua vách đá, nhặt trái thốt nốt"
           },
           {
-            "tep": "3-hoang-hon.webp",
-            "mo_ta": "Cảnh sắc hoàng hôn"
+            "tep": "4-bay-tap.webp",
+            "mo_ta": "Bay tập từng chặng đã mở"
           },
           {
-            "tep": "4-ban-dem.webp",
-            "mo_ta": "Cảnh sắc ban đêm"
+            "tep": "5-canh-sac.webp",
+            "mo_ta": "Chọn cảnh sắc: ban ngày, hoàng hôn, ban đêm hoặc theo giờ"
           }
         ],
         "tinh_nang": [
@@ -198,15 +202,19 @@
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính"
           },
           {
-            "tep": "2-dang-choi.webp",
-            "mo_ta": "Lật thẻ tìm cặp - chủ đề Con số"
+            "tep": "2-dang-choi-cap-1.webp",
+            "mo_ta": "Lật thẻ tìm cặp - chủ đề Động vật"
           },
           {
-            "tep": "3-chon-cap.webp",
-            "mo_ta": "Bảy cấp là bảy mảnh ghép, mở dần theo sao"
+            "tep": "3-hai-nguoi.webp",
+            "mo_ta": "Hai người thi nhau trên một máy"
+          },
+          {
+            "tep": "4-hai-nguoi-chon-ban.webp",
+            "mo_ta": "Bảy cỡ bàn cho hai người"
           }
         ],
         "tinh_nang": [
@@ -271,15 +279,19 @@
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính"
           },
           {
-            "tep": "2-dang-noi.webp",
-            "mo_ta": "Nối cặp - đường gấp khúc tối đa hai lần rẽ"
+            "tep": "2-dang-choi-cap-3.webp",
+            "mo_ta": "Nối cặp giống nhau, đường nối tối đa hai lần rẽ"
           },
           {
-            "tep": "3-chon-cap.webp",
-            "mo_ta": "Tám cấp là tám ga trên một tuyến"
+            "tep": "3-dang-choi-cap-2.webp",
+            "mo_ta": "Chủ đề Con số"
+          },
+          {
+            "tep": "4-chon-cap-thu-gian.webp",
+            "mo_ta": "Tám cấp, chơi Tính giờ hoặc Thư giãn"
           }
         ],
         "tinh_nang": [
@@ -345,15 +357,19 @@
         "anh": [
           {
             "tep": "1-man-chinh.webp",
-            "mo_ta": "Màn mở đầu"
+            "mo_ta": "Màn chính"
           },
           {
             "tep": "2-dang-go.webp",
             "mo_ta": "Hàng phím chỉ phím kế tiếp, tô đúng sai từng ký tự"
           },
           {
-            "tep": "3-tien-bo.webp",
-            "mo_ta": "Biểu đồ tiến bộ và bản đồ phím hay gõ sai"
+            "tep": "3-tien-bo-ban-do-phim.webp",
+            "mo_ta": "Biểu đồ tiến bộ và bản đồ phím"
+          },
+          {
+            "tep": "4-chon-bai.webp",
+            "mo_ta": "Sáu loại bài, bốn mức độ, ba thời lượng"
           }
         ],
         "tinh_nang": [
