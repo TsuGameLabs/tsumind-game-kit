@@ -111,4 +111,17 @@ Gộp vào `main` thì CI tải đúng các tệp đã ghim, đặt ở `game.ts
 Người dùng tải ngay trên website, không qua GitHub. Mỗi tệp không quá 25 MiB (giới hạn của Cloudflare Pages); vượt thì công cụ báo lỗi.
 Bản cũ rời khỏi website khi ghim bản mới.
 
+### 2.3. Khoá updater cho nút "Cập nhật ngay" (một lần mỗi game, TRƯỚC khi ký bản đầu có cổng cập nhật)
+
+App chỉ tự cài bản mới khi mô tả gói của bản đó có chữ ký của khoá updater riêng game, ghim trong app lúc dựng (APP_INTEGRITY 2.7.1).
+Chưa ghim thì app vẫn khoá bản cũ nhưng chỉ cho "Tải thủ công". Khoá này khác khoá ký APK và khác khoá bản kê.
+
+```bash
+bash tools/tao-khoa-updater.sh        # terminal riêng: tạo ~/.config/tsumind/ky-apk/<id>.updater.pem, tự sao lưu, in chuỗi công khai
+```
+
+Gửi 5 dòng công khai `<id>-updater-1:<khoá>` cho agent. Agent ghim vào `TSU_UPDATER_KEY` ở `android.yml` của từng game qua PR; gộp xong mới
+chạy `ky-phat-hanh-apk.sh`. Kịch bản ký tự tạo `tsumind-<id>_<bản>_update-android-<abi>.json` + `.sig`, đối chiếu khoá trên máy với khoá ghim
+trong app (lệch thì dừng) và đăng cùng APK; `tai-apk.mjs --cap-nhat` ghim chúng vào `app.mo_ta` để site phục vụ ở `/tai/`.
+
 Tăng phiên bản: sửa `version:` trong `app/pubspec.yaml` của repo game (`1.0.1+2`: tên + versionCode tăng dần) qua PR như mọi thay đổi.

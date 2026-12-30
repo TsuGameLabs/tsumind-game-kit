@@ -27,6 +27,9 @@
   Khoá bản kê `tsu-versions-2026b` ghim sẵn. CHỦ DỰ ÁN CÒN PHẢI: (1) tạo khoá ký mô tả gói RIÊNG từng game rồi ghim `TSU_UPDATER_KEY` (rỗng thì app chỉ có "Tải thủ công");
   (2) quyết định ADR-0056 phương án B (chặn trình gỡ lỗi/Frida/Xposed) - chuẩn hiện hành mục 0.1/I7 đang CẤM, nên 1.1.1 chưa làm; (3) ký + đăng 1.1.1 và mô tả gói `.json` + `.sig`.
   SAU ĐÓ nhắn phiên website đăng ký 5 mã vào bản kê và nâng `latest`.
+  31/12/2026 (LM): phần phát hành mô tả gói đã viết: chủ dự án chạy `tools/tao-khoa-updater.sh` (terminal riêng) và gửi 5 dòng công khai; agent ghim `TSU_UPDATER_KEY`
+  ở `android.yml` từng game; `ky-phat-hanh-apk.sh` tự ký + đăng `.json`/`.sig` (`docs/PHAT_HANH.md` 2.3). Đã thử trên máy ảo Android 16: rời app khi tải, HOME ở màn xác nhận,
+  hết 60 giây, bấm lại, cài xong, thông báo mở lại. CHƯA thử: máy thật, tải thật qua mạng. Sửa: trần gói 20 MiB (10 MiB cũ sẽ từ chối mọi APK thô thật).
   (đã xong) CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
   SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
   `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.

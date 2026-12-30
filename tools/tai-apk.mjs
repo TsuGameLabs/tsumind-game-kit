@@ -9,6 +9,7 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { tenMoTa } from './mo-ta-goi.mjs'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TEP_DM = join(GOC, 'danh-muc.json')
@@ -22,6 +23,11 @@ const bam = b => createHash('sha256').update(b).digest('hex')
 
 export function dsApk (dm) {
   return dm.games.filter(g => g.app?.apk).flatMap(g => g.app.apk.map(t => ({ id: g.id, phienBan: g.app.phien_ban, ...t })))
+}
+
+// Mọi tệp phục vụ ở /tai/: APK và mô tả gói có chữ ký (app.mo_ta, chỉ có từ bản đã ghim khoá updater).
+export function dsTep (dm) {
+  return [...dsApk(dm), ...dm.games.filter(g => g.app?.mo_ta).flatMap(g => g.app.mo_ta.map(t => ({ id: g.id, phienBan: g.app.phien_ban, ...t })))]
 }
 
 // Lỗi của một tệp so với bản ghim; mảng rỗng là khớp.
@@ -52,7 +58,7 @@ async function main () {
   if (che === '--tai' && a) {
     const dich = resolve(a)
     mkdirSync(dich, { recursive: true })
-    for (const t of dsApk(dm)) {
+    for (const t of dsTep(dm)) {
       const { noiDung } = await lay(nguon(dm.org, t.id, t.phienBan, t.tep))
       const loi = saiLech(t, noiDung)
       if (loi.length) throw new Error(`${t.tep}: ${loi.join('; ')}`)
@@ -63,14 +69,14 @@ async function main () {
   }
   if (che === '--kiem-site' && a) {
     let hong = 0
-    for (const t of dsApk(dm)) {
+    for (const t of dsTep(dm)) {
       let loi
       // Bản triển khai mới có thể cần ít giây mới tới tên miền: thử lại trước khi kết luận.
       for (let i = 1; i <= 5; i++) {
         try {
           const { noiDung, kieu } = await lay(`${a.replace(/\/$/, '')}/tai/${t.tep}`, 1)
           loi = saiLech(t, noiDung)
-          if (!kieu.startsWith(KIEU_APK)) loi.push(`kiểu tệp '${kieu}'`)
+          if (t.tep.endsWith('.apk') && !kieu.startsWith(KIEU_APK)) loi.push(`kiểu tệp '${kieu}'`)
         } catch (e) { loi = [e.message] }
         if (!loi.length) break
         if (i < 5) await new Promise(resolve => setTimeout(resolve, 10000))
@@ -95,11 +101,26 @@ async function main () {
       if (loi.length) throw new Error(`${tep}: ${loi.join('; ')}`)
       apk.push(t)
     }
-    Object.assign(g.app, { trang_thai: 'da-phat-hanh', phien_ban: b, apk })
+    // Bản phát hành có mô tả gói thì phải đủ cả hai ABI và trỏ đúng APK vừa đo; không có tệp nào thì app chỉ có "Tải thủ công".
+    const r = await fetch(`https://api.github.com/repos/${dm.org}/tsumind-${a}-releases/releases/tags/v${b}`, { signal: AbortSignal.timeout(60000) })
+    if (!r.ok) throw new Error(`đọc bản phát hành: HTTP ${r.status}`)
+    const moTa = []
+    if ((await r.json()).assets.some(x => x.name.includes('_update-'))) {
+      for (const t of apk) {
+        const tep = tenMoTa(a, b, t.abi)
+        const nd = (await lay(nguon(dm.org, a, b, tep))).noiDung
+        const m = JSON.parse(nd.toString('utf8'))
+        if (m.product !== a || m.version !== b || m.arch !== t.abi || m.asset !== t.tep || m.size !== t.byte || m.sha256 !== t.sha256) throw new Error(`${tep}: không khớp ${t.tep}`)
+        const ky = (await lay(nguon(dm.org, a, b, tep + '.sig'))).noiDung
+        for (const [ten, n] of [[tep, nd], [tep + '.sig', ky]]) moTa.push({ tep: ten, byte: n.length, sha256: bam(n) })
+      }
+    }
+    delete g.app.mo_ta
+    Object.assign(g.app, { trang_thai: 'da-phat-hanh', phien_ban: b, apk, ...(moTa.length && { mo_ta: moTa }) })
     delete g.app.apk_url
     delete g.app.dung_luong
     writeFileSync(TEP_DM, JSON.stringify(dm, null, 2) + '\n')
-    console.log(`đã ghi ${a} ${b} vào danh-muc.json`)
+    console.log(`đã ghi ${a} ${b} vào danh-muc.json${moTa.length ? '' : ' (KHÔNG có mô tả gói: app chỉ Tải thủ công)'}`)
     return
   }
   console.error('Dùng: --tai <thư mục> | --cap-nhat <id> <phiên bản x.y.z> | --kiem-site <https://...>')

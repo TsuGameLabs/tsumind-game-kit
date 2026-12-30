@@ -15,7 +15,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { dsApk, saiLech } from './tai-apk.mjs'
+import { dsTep, saiLech } from './tai-apk.mjs'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DM = JSON.parse(readFileSync(join(GOC, 'danh-muc.json'), 'utf8'))
@@ -313,7 +313,7 @@ export function dungSite (dich, thuMucApk) {
   writeFileSync(join(dich, '404.html'), sinh404())
   if (thuMucApk) {
     mkdirSync(join(dich, 'tai'), { recursive: true })
-    for (const t of dsApk(DM)) {
+    for (const t of dsTep(DM)) {
       const nguon = join(thuMucApk, t.tep)
       const lech = existsSync(nguon) ? saiLech(t, readFileSync(nguon)) : ['thiếu tệp']
       if (lech.length) loi.push(`tai/${t.tep}: ${lech.join('; ')}`)
