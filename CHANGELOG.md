@@ -6,10 +6,13 @@
 
 ### Thêm
 
+- Gói Flutter chung có bộ âm thanh riêng (7 tiếng, tự tổng hợp bằng `tools/sinh-am-thanh.py`, không lấy từ nguồn ngoài) phát qua `SoundPool` của Android:
+  `AmThanh`, `PhanHoi.tieng`. `moTamDung` nhận `ghiChu`; `moKetQua` nhận `sao: null` cho lượt không chấm sao.
 - Tải APK ngay trên `game.tsumind.com/tai/` thay cho liên kết GitHub; trang chọn tệp 64-bit hay 32-bit theo thiết bị, báo rõ khi thiết bị không cài
   được, kèm hướng dẫn cài và SHA-256. `tools/tai-apk.mjs` ghim, tải và kiểm tệp; CI kiểm lại tệp trên site sau khi triển khai. Thêm trang `404.html`.
 
 ### Sửa
+- Gói Flutter chung: lượt chơi 0 điểm không còn được báo "Kỷ lục mới!" và không vào bảng kỷ lục.
 - Gói Flutter chung: màu nhấn chế độ Tối đạt 4,5:1; hộp hướng dẫn, tạm dừng, kết quả không tràn ở cỡ chữ 2,0; biểu tượng thanh trạng thái
   đọc được trên AppBar trong suốt. `dong-bo-goi-flutter.mjs` thêm `--chi <id>`.
 
