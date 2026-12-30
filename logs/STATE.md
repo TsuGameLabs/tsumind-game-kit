@@ -21,7 +21,8 @@
   WEB-0055 (`tsumind-org/tsumind`): ảnh thật đã nhận và thay vào nhánh này (`--lay-anh --nguon ~/.local/state/tsumind/anh-game-1.1.0`). Sửa thêm trước khi ký:
   luyen-go-phim #58 (viền tiêu điểm bàn phím rời, mốc sao). Để bản sau: `moHuongDan` của gói chung thêm `barrierLabel` tiếng Việt (nay đọc "Scrim"),
   4 game kia thêm `defaultFocusHighlightEnabled=false` vào `NormalTheme` như #58. Ghim 1.1.0 xong thì nhắn phiên website làm phần C.
-  ! CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
+  30/12/2026 (LM): chủ dự án ĐÃ ĐĂNG 1.1.0 cả 5 game (mã băm + chứng chỉ khớp 1.0.0); ghim vào site ở PR #57. TIẾP: cổng cập nhật APP_INTEGRITY (INTERNET) làm thành 1.1.1.
+  (đã xong) CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
   SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
   `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
 - [ ] **Phase G (ADR-0002 + ADR-0003, chủ dự án 25/12/2026)**: app Android 5 game ĐÃ GỘP; còn G2 site `game.tsumind.com` (PR trang-gioi-thieu-app),
