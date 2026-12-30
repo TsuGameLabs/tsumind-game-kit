@@ -16,6 +16,9 @@
   Giả lập Android 7.0: 5 game chạy bản phát hành, 0 lỗi. AVD riêng `tsugame_a24`, `tsugame_a36`. Khởi động lạnh Chú Chim 2,8 giây trên giả lập
   (LM thiếu RAM, chưa kết luận): đo game này trước trên máy thật.
   Dọn build: ~5,3 GB (30/12/2026, 6 repo).
+  30/12/2026 (LM, chủ dự án giao rà sâu từng game): bản 1.1.0 nhận thêm tính năng và âm thanh TRƯỚC khi ký. PR: gói chung `lm/feat/am-thanh-va-nang-cap`;
+  xin-chao #27, lat #27, noi-hinh #27, chu-chim #27, luyen-go-phim #57. Ảnh thật + kiểm APK: đã gửi WEB-0055 (`tsumind-org/tsumind`), nhắn lại phiên đó khi 5 PR gộp.
+  CHƯA KÝ cho tới khi 5 PR trên gộp và `android.yml` trên `main` đạt.
   ! CHỦ DỰ ÁN: ký + đăng 1.1.0 (`bash tools/ky-phat-hanh-apk.sh <id> --thu`, rồi bỏ `--thu`); xoá 4 Pages `tsudev-<id>`; đo máy thật.
   SAU KHI ĐĂNG: ảnh và mô tả mới đã sẵn ở nhánh `lm/feat/anh-moi-1.1.0` (PR nháp, KHÔNG gộp trước); agent chạy thêm trên nhánh đó
   `node tools/tai-apk.mjs --cap-nhat <id> 1.1.0` cho 5 game rồi gộp. Không đổi ảnh trước khi APK 1.1.0 lên site: ảnh mới mà cho tải bản cũ là sai với người dùng.
