@@ -74,7 +74,7 @@
           ],
           [
             "Giữ và Hoàn tác",
-            "Ô Giữ để đổi ô sắp thả, ba lần Hoàn tác mỗi ván khi lỡ tay."
+            "Ô Giữ để đổi ô sắp thả, ba lần Hoàn tác mỗi ván. Ván dở tự lưu, mở lại là chơi tiếp."
           ]
         ],
         "apk": [
@@ -142,8 +142,8 @@
             "Chân núi, Hồ Thủy Liêm, Rừng thốt nốt, Vách đá, Mây mù, Vồ Bồ Hong - càng xa càng nhanh."
           ],
           [
-            "Cảnh vẽ thủ tục",
-            "Dãy Thất Sơn, tượng Phật trên đỉnh, hồ nước, vách đá phủ rêu và hoa - nhiều lớp cuộn thị sai."
+            "Bay tập từng chặng",
+            "Vào thẳng chặng đã từng bay tới để luyện, không ảnh hưởng kỷ lục. Tạm dừng xong có đếm 3-2-1 rồi mới bay tiếp."
           ],
           [
             "Mượt ở mọi màn hình",
@@ -215,8 +215,8 @@
             "Từ 3x2 tới 6x6; động vật, trái cây, con số, hình khối - vẽ sắc nét ở mọi màn hình."
           ],
           [
-            "Thẻ lật 3D mượt",
-            "Hiệu ứng lật, lắc khi sai, chuỗi đúng liên tiếp được thưởng điểm."
+            "Hai người một máy",
+            "Khớp thì lật tiếp, sai thì đổi lượt, ai nhiều cặp hơn thì thắng. Mọi cỡ bàn đều mở sẵn."
           ],
           [
             "Sao và kỷ lục",
@@ -297,7 +297,7 @@
           ],
           [
             "Gợi ý và Trộn",
-            "Ba gợi ý, hai lần trộn mỗi ván; bàn bế tắc sẽ tự xáo lại."
+            "Ba gợi ý, hai lần trộn mỗi ván; bàn bế tắc tự xáo lại. Thích chậm rãi thì chọn Thư giãn, không giới hạn giờ."
           ]
         ],
         "apk": [
@@ -353,7 +353,7 @@
           },
           {
             "tep": "3-tien-bo.webp",
-            "mo_ta": "Theo dõi tiến bộ qua từng phiên"
+            "mo_ta": "Biểu đồ tiến bộ và bản đồ phím hay gõ sai"
           }
         ],
         "tinh_nang": [
@@ -371,7 +371,7 @@
           ],
           [
             "Tiến bộ của bạn",
-            "Biểu đồ 50 phiên gần nhất và kỷ lục từng bài, lưu ngay trên máy."
+            "Biểu đồ các phiên gần nhất, bản đồ phím hay gõ sai và bài luyện riêng cho các phím đó. Lưu ngay trên máy."
           ]
         ],
         "apk": [
