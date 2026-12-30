@@ -18,7 +18,7 @@ export const KIEU_APK = 'application/vnd.android.package-archive'
 export const ABI = ['arm64-v8a', 'armeabi-v7a']
 
 export const tenApk = (id, phienBan, abi) => `tsumind-${id}-${phienBan}-${abi}.apk`
-const nguon = (org, id, phienBan, ten) => `https://github.com/${org}/tsumind-${id}-releases/releases/download/v${phienBan}/${ten}`
+const nguon = (org, id, phienBan, ten) => `https://github.com/${org}/tsumind-${id}-releases/releases/download/v${phienBan}/${ten}` // GHLINK-MAY: công cụ tải APK từ bản phát hành, người dùng không thấy
 const bam = b => createHash('sha256').update(b).digest('hex')
 
 export function dsApk (dm) {
