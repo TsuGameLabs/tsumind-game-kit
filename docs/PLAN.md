@@ -97,9 +97,10 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [ ] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
       - 30/12/2026: 5 giao diện và gói chung đã gộp. Còn: chủ dự án ký + đăng 1.1.0, đo máy thật; agent đổi ảnh và APK trên site sau khi đăng.
 - [ ] **G9** Luyện Gõ Phím phát triển SONG SONG Android và Windows (ADR-0005, chủ dự án 01/01/2027; thay "chỉ Windows" của ADR-0004), bản 1.2.0 chung.
-      Còn: khôi phục app Android ở repo game; chủ dự án ký + cài thử máy thật + đăng 1.2.0; agent ghim lên site, kênh `github` và `windows` tự nâng.
+      App Android đã khôi phục ở repo game (#65), `main` xanh. Còn: chủ dự án ký + cài thử máy thật + đăng 1.2.0; agent ghim lên site, kênh `github` và `windows` tự nâng.
 - [ ] **G10** Game thứ sáu **Hợp Nhất Hình Tròn** (tên cũ Giải Đố Núi Cấm, đổi theo yêu cầu chủ dự án 01/01/2027), id `hop-nhat-hinh-tron`.
-      Còn: đổi tên trong repo game; thêm vào `danh-muc.json` và trang giới thiệu (sắp ra mắt); chủ dự án đổi tên hai repo trên GitHub, tạo khoá ký
+      Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Còn: chủ dự án đổi tên hai repo trên GitHub, tạo khoá ký
       và khoá updater; agent ghim vân tay + khoá updater; chủ dự án ký, thử máy thật, đăng bản đầu.
+- [ ] **G11** Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; thêm test `phienBan` khớp `pubspec.yaml` cho Lật Mảnh Ghép.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.

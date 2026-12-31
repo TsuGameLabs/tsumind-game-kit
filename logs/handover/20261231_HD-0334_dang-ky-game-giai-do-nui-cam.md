@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0334
 - **Từ**: `TsuGameLabs/tsumind-giai-do-nui-cam` (phiên `hop-nhat-hinh-tron`) - **Đến**: `TsuGameLabs/tsumind-game-kit`
 - **Thời điểm**: 08:30 31/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Đổi tên 01/01/2027**: trò chơi trước đây là "Giải Đố Núi Cấm" (`giai-do-nui-cam`), nay là Hợp Nhất Hình Tròn (`hop-nhat-hinh-tron`) theo yêu cầu chủ dự án. Tên repo trong phiếu giữ tên cũ tới khi repo được đổi tên trên GitHub
 - **Ưu tiên / hạn**: vừa
 - **AKB**: không
@@ -41,6 +41,6 @@ game-kit dựng trang `game.tsumind.com/hop-nhat-hinh-tron/` (ADR-0003) và đ�
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
-- **Ghi chú cho phiên gửi**:
+- **Đã làm**: thêm `hop-nhat-hinh-tron` vào `danh-muc.json`, trang `game.tsumind.com/hop-nhat-hinh-tron/` ở trạng thái sắp ra mắt.
+- **Ngày**: 01/01/2027
+- **Ghi chú cho phiên gửi**: trạng thái trong danh mục là `sap-ra-mat`. Ảnh dựng bằng `app/tool/chup_anh_test.dart`.

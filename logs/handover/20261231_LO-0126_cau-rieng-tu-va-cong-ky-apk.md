@@ -3,7 +3,7 @@
 - **Mã phiếu**: LO-0126
 - **Từ**: `TsuGameLabs/tsumind-giai-do-nui-cam` - **Đến**: `TsuGameLabs/tsumind-game-kit`
 - **Thời điểm**: 31/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG
 - **Đổi tên 01/01/2027**: trò chơi trước đây là "Giải Đố Núi Cấm" (`giai-do-nui-cam`), nay là Hợp Nhất Hình Tròn (`hop-nhat-hinh-tron`) theo yêu cầu chủ dự án. Tên repo trong phiếu giữ tên cũ tới khi repo được đổi tên trên GitHub
 - **Liên quan**: gói `tsumind_game_kit` 0.3.0 (commit `e46c41e`), ADR-0002, HD-0334, HD-0335
 
@@ -37,5 +37,5 @@ Thêm quyền vào gói chung thì tìm mọi câu chữ hiện cho người dù
 
 ## 7. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: câu quyền riêng tư đã đúng từ gói 0.3.x; công cụ ký dừng khi vân tay trống hoặc lệch chứng chỉ (PR #70). Hoãn khoá giữa ván và test `phienBan` cho Lật Mảnh Ghép chuyển vào PLAN G11.
+- **Ngày**: 01/01/2027
