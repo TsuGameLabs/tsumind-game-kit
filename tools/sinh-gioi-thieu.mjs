@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dựng site trang giới thiệu trò chơi https://game.tsumind.com (ADR-0003): danh mục ở "/" + trang mỗi game ở "/<id>/",
-// sinh từ danh-muc.json (game có trường "app"). Không mã chơi; JS chỉ có chân trang TsuMIND dùng chung và chon-apk.js (chọn APK theo thiết bị).
+// sinh từ danh-muc.json (game có trường "app"). Không mã chơi; JS chỉ có chân trang TsuMIND dùng chung,
+// giao-dien.js (Sáng / Tối / Hệ thống) và chon-apk.js (chọn APK theo thiết bị).
 //
 // node tools/sinh-gioi-thieu.mjs --site <thư mục> [--apk <thư mục>] -> dựng site (xoá sạch thư mục đích trước); --apk chép APK đã
 //                                                        tải bằng tools/tai-apk.mjs --tai vào /tai/ (bắt buộc khi triển khai)
@@ -10,7 +11,7 @@
 // node tools/sinh-gioi-thieu.mjs --in id              -> in HTML trang một game ra stdout (xem thử)
 //
 // Ảnh app: <repo>/app/tool/anh/<tep>.png (sinh bằng `cd app && flutter test --update-goldens tool/chup_anh_test.dart`),
-// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP 540x1170 bằng Python Pillow (`python3 -I`).
+// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP 540x1170 (1170x540 khi app.huong là 'ngang') bằng Python Pillow (`python3 -I`).
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
@@ -29,6 +30,9 @@ const thoat = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function mienCua (g) {
   return `https://${SITE.mien}/${g.id}`
 }
+
+// Khổ ảnh chụp trên trang: trò chơi dọc hay ngang (app.huong: 'ngang').
+const khoAnh = a => a.huong === 'ngang' ? [1170, 540] : [540, 1170]
 
 const mb = byte => (byte / 1e6).toFixed(1).replace('.', ',') + ' MB'
 
@@ -95,10 +99,11 @@ export function sinhTrang (g) {
   if (a.windows_url) nut.push(`<a class="gt-nut gt-nut--phu" href="${thoat(a.windows_url)}" rel="noopener">Tải bản Windows</a>`)
   const ghiChu = daPhatHanh
     ? `Android ${thoat(a.android_toi_thieu)} trở lên · phiên bản ${thoat(a.phien_ban)}`
-    : 'Trò chơi chuyển sang app cài đặt gọn nhẹ, mượt và chơi không cần mạng. Bản chơi trên trình duyệt đã ngừng.'
+    : `App cài đặt cho Android ${thoat(a.android_toi_thieu)} trở lên, chơi không cần mạng. Nút tải sẽ có ở đây khi bản đầu tiên phát hành.`
+  const [rong, cao] = khoAnh(a)
   const anh = (a.anh || []).map((x, i) => `        <li>
           <figure>
-            <img src="./anh/${thoat(x.tep)}" alt="${thoat(x.mo_ta)}" width="540" height="1170" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
+            <img src="./anh/${thoat(x.tep)}" alt="${thoat(x.mo_ta)}" width="${rong}" height="${cao}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
             <figcaption>${thoat(x.mo_ta)}</figcaption>
           </figure>
         </li>`).join('\n')
@@ -121,14 +126,15 @@ export function sinhTrang (g) {
     url
   }).replace(/</g, '\\u003c')
   return `<!doctype html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- TỆP SINH từ danh-muc.json - sửa ở bộ sinh, không sửa tệp này. -->
   <title>${ten} | TsuMIND</title>
   <meta name="description" content="${moTa}" />
-  <meta name="theme-color" content="${thoat(a.mau)}" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <script src="../shared/giao-dien.js"></script>
   <link rel="canonical" href="${url}" />
   <meta property="og:site_name" content="TsuMIND" />
   <meta property="og:type" content="website" />
@@ -145,6 +151,7 @@ export function sinhTrang (g) {
   <link rel="stylesheet" href="../shared/tokens.css" />
   <link rel="stylesheet" href="../shared/tsumind-chan-trang.css" />
   <link rel="stylesheet" href="../shared/gioi-thieu.css" />
+  <link rel="stylesheet" href="../shared/site.css" />
   <script defer src="../shared/tsumind-chan-trang.js"></script>${coApk ? `
   <link rel="stylesheet" href="../shared/chon-apk.css" />
   <script defer src="../shared/chon-apk.js"></script>` : ''}
@@ -167,7 +174,7 @@ ${nut.length || !coApk ? `        <div class="gt-tai">
 ` : ''}      </div>
     </header>
 ${coApk ? huongDanCai(g) : ''}${anh ? `
-    <section class="gt-anh" aria-label="Ảnh chụp app">
+    <section class="gt-anh${a.huong === 'ngang' ? ' gt-anh--ngang' : ''}" aria-label="Ảnh chụp app">
       <h2>Ảnh chụp app</h2>
       <ul>
 ${anh}
@@ -187,13 +194,13 @@ ${tinhNang}
         <dl>
           <dt>Nền tảng</dt><dd>${thoat(nenTang)}</dd>
 ${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
-          <dt>Mạng</dt><dd>Không cần - chơi hoàn toàn ngoại tuyến</dd>
+          <dt>Mạng</dt><dd>${thoat(a.mang || 'Không cần - chơi hoàn toàn ngoại tuyến')}</dd>
           <dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd>
         </dl>
       </section>
       <section>
         <h2>Quyền riêng tư</h2>
-        <p>App không xin quyền truy cập mạng, không có tài khoản, không quảng cáo và không thu thập dữ liệu cá nhân.</p>
+        <p>${thoat(a.rieng_tu || 'App không xin quyền truy cập mạng, không có tài khoản, không quảng cáo và không thu thập dữ liệu cá nhân.')}</p>
         <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; gỡ app là xoá hết.</p>
       </section>
     </div>
@@ -217,14 +224,15 @@ export function sinhDanhMuc () {
         </li>`).join('\n')
   const moTa = thoat(SITE.mo_ta)
   return `<!doctype html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <!-- TỆP SINH từ danh-muc.json - sửa ở bộ sinh, không sửa tệp này. -->
   <title>${thoat(SITE.ten)} | TsuMIND</title>
   <meta name="description" content="${moTa}" />
-  <meta name="theme-color" content="#1F4E8C" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <script src="./shared/giao-dien.js"></script>
   <link rel="canonical" href="${url}" />
   <meta property="og:site_name" content="TsuMIND" />
   <meta property="og:type" content="website" />
@@ -241,6 +249,7 @@ export function sinhDanhMuc () {
   <link rel="stylesheet" href="./shared/tokens.css" />
   <link rel="stylesheet" href="./shared/tsumind-chan-trang.css" />
   <link rel="stylesheet" href="./shared/gioi-thieu.css" />
+  <link rel="stylesheet" href="./shared/site.css" />
   <script defer src="./shared/tsumind-chan-trang.js"></script>
 </head>
 <body data-platform="web">
@@ -266,16 +275,19 @@ ${the}
 // Pages trả trang chủ kèm mã 200 cho đường dẫn lạ khi site không có 404.html: liên kết /tai/ cũ sẽ tải về một tệp HTML đội tên .apk.
 function sinh404 () {
   return `<!doctype html>
-<html lang="vi" data-theme="light">
+<html lang="vi" data-theme="dark">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex" />
   <title>Không tìm thấy trang | TsuMIND</title>
+  <meta name="theme-color" content="#0A0A0A" />
+  <script src="/shared/giao-dien.js"></script>
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="stylesheet" href="/shared/tokens.css" />
   <link rel="stylesheet" href="/shared/tsumind-chan-trang.css" />
   <link rel="stylesheet" href="/shared/gioi-thieu.css" />
+  <link rel="stylesheet" href="/shared/site.css" />
   <script defer src="/shared/tsumind-chan-trang.js"></script>
 </head>
 <body data-platform="web">
@@ -309,7 +321,7 @@ export function dungSite (dich, thuMucApk) {
     if (existsSync(nguon)) cpSync(nguon, join(dich, t))
     else loi.push(`trang/_chung/${t}: thiếu`)
   }
-  for (const t of ['chon-apk.js', 'chon-apk.css']) cpSync(join(TRANG, '_chung', t), join(dich, 'shared', t))
+  for (const t of ['chon-apk.js', 'chon-apk.css', 'giao-dien.js', 'site.css']) cpSync(join(TRANG, '_chung', t), join(dich, 'shared', t))
   writeFileSync(join(dich, '404.html'), sinh404())
   if (thuMucApk) {
     mkdirSync(join(dich, 'tai'), { recursive: true })
@@ -333,7 +345,7 @@ export function dungSite (dich, thuMucApk) {
   return loi
 }
 
-// Chép ảnh app (PNG -> WebP 540x1170), logo 512 và og-image từ repo game về trang/<id>/.
+// Chép ảnh app (PNG -> WebP), logo 512 và og-image từ repo game về trang/<id>/.
 function layAnh (g, nguonThat) {
   const repo = join(THU_MUC_ORG, g.thu_muc)
   const dich = join(TRANG, g.id)
@@ -342,12 +354,12 @@ function layAnh (g, nguonThat) {
   for (const x of g.app.anh || []) {
     const png = join(nguonAnh, x.tep.replace(/\.webp$/, '.png'))
     if (!existsSync(png)) { console.error(`${g.id}: thiếu ${png}` + (nguonThat ? '' : ' - chạy chup_anh_test.dart ở app/ của repo đó')); process.exitCode = 1; continue }
-    execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((540,1170),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep)])
+    execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((int(sys.argv[3]),int(sys.argv[4])),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep), ...khoAnh(g.app).map(String)])
   }
   for (const t of readdirSync(join(dich, 'anh'))) if (!(g.app.anh || []).some(x => x.tep === t)) rmSync(join(dich, 'anh', t))
-  // Logo + og-image: repo còn web/ ⇒ web/; spa-vite ⇒ client/public/. Repo đã gỡ web/ (ADR-0003 mục 4.4) mà không còn nguồn nào ⇒
+  // Logo + og-image: repo còn web/ ⇒ web/; spa-vite ⇒ client/public/; nuicam3d ⇒ public/. Repo đã gỡ web/ (ADR-0003 mục 4.4) mà không còn nguồn nào ⇒
   // giữ bản đã có ở trang/<id>/ và BÁO (không lặng lẽ bỏ qua); chưa có bản nào ⇒ lỗi, thoát 1.
-  const tim = t => ['web', 'client/public'].map(d => join(repo, d, t)).find(f => existsSync(f))
+  const tim = t => ['web', 'client/public', 'public'].map(d => join(repo, d, t)).find(f => existsSync(f))
   const tai = [
     ['android-chrome-512x512.png', 'logo.png', (nguon, dichTep) => execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGBA").resize((256,256),Image.LANCZOS).save(sys.argv[2],optimize=True)', nguon, dichTep])],
     ['og-image.png', 'og-image.png', (nguon, dichTep) => cpSync(nguon, dichTep)]
@@ -357,8 +369,8 @@ function layAnh (g, nguonThat) {
     const dichTep = join(dich, tenDich)
     // Logo hiển thị 128 px: thu về 256 px (đủ cho màn mật độ cao), nhẹ hơn ~5 lần bản 512.
     if (nguon) chep(nguon, dichTep)
-    else if (existsSync(dichTep)) console.warn(`${g.id}: không thấy ${tenNguon} ở web/ hay client/public/ của repo - GIỮ trang/${g.id}/${tenDich} đã có`)
-    else { console.error(`${g.id}: thiếu ${tenNguon} (web/ hoặc client/public/ của repo) và chưa có trang/${g.id}/${tenDich}`); process.exitCode = 1 }
+    else if (existsSync(dichTep)) console.warn(`${g.id}: không thấy ${tenNguon} ở web/, client/public/ hay public/ của repo - GIỮ trang/${g.id}/${tenDich} đã có`)
+    else { console.error(`${g.id}: thiếu ${tenNguon} (web/, client/public/ hoặc public/ của repo) và chưa có trang/${g.id}/${tenDich}`); process.exitCode = 1 }
   }
   console.log(`${g.id}: đã lấy ảnh về trang/${g.id}/`)
 }

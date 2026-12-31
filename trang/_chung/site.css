@@ -1,0 +1,17 @@
+/* Phần chỉ của site game.tsumind.com, không thuộc khung đồng bộ: bộ chọn giao diện và ảnh chụp nằm ngang. */
+.gt-giao-dien { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--bg-subtle); }
+.gt-giao-dien button {
+  display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+  border: 0; border-radius: 999px; background: transparent; color: var(--text-secondary); cursor: pointer;
+}
+.gt-giao-dien button:hover { background: var(--bg-hover); }
+.gt-giao-dien button[aria-checked='true'] { background: var(--primary); color: var(--on-primary); }
+.gt-giao-dien button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.gt-giao-dien svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Trò chơi nằm ngang: ảnh rộng, mỗi lượt cuộn thấy gần hai ảnh. */
+.gt-anh--ngang ul { grid-auto-columns: minmax(18rem, 34rem); }
+.gt-anh--ngang img { aspect-ratio: 1170 / 540; border-radius: var(--radius-md); }
+@media (max-width: 40rem) {
+  .gt-anh--ngang ul { grid-auto-columns: 88%; }
+}

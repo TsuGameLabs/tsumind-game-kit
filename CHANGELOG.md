@@ -6,6 +6,9 @@
 
 ### Thêm
 
+- Trang `game.tsumind.com/nuicam3d/` cho app Núi Cấm 3D (sắp ra mắt). Bộ sinh trang nhận trò chơi nằm ngang (`app.huong`) và app có dùng mạng
+  (`app.mang`, `app.rieng_tu`).
+- Site trò chơi có bộ chọn giao diện Sáng / Tối / Hệ thống ở chân trang, mặc định theo hệ thống.
 - Gói Flutter chung có bộ âm thanh riêng (7 tiếng, tự tổng hợp bằng `tools/sinh-am-thanh.py`, không lấy từ nguồn ngoài) phát qua `SoundPool` của Android:
   `AmThanh`, `PhanHoi.tieng`. `moTamDung` nhận `ghiChu`; `moKetQua` nhận `sao: null` cho lượt không chấm sao.
 - Tải APK ngay trên `game.tsumind.com/tai/` thay cho liên kết GitHub; trang chọn tệp 64-bit hay 32-bit theo thiết bị, báo rõ khi thiết bị không cài
