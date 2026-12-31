@@ -34,9 +34,9 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Gọi https://tsumind.com/api/versions/raise-oidc/<mã>/github, rồi đọc lại bản kê công khai.
       - name: Kiểm tệp đã tải được rồi nâng
         env:
           INPUT_VERSION: ${{ inputs.version }}
+          DIEM_NANG: https://tsumind.com/api/versions/raise-oidc/ # script nối thêm <mã sản phẩm>/github
         run: bash tools/nang-latest.sh "$INPUT_VERSION" | tee -a "$GITHUB_STEP_SUMMARY"
         shell: bash

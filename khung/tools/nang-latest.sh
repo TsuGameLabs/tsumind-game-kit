@@ -27,6 +27,7 @@ done
 if [ "$thu" = 1 ]; then echo "THỬ: $SP $V đủ tệp, không nâng."; exit 0; fi
 
 [ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || { echo "Chỉ nâng được trong GitHub Actions (id-token: write)." >&2; exit 2; }
+[ "${DIEM_NANG:-}" = https://tsumind.com/api/versions/raise-oidc/ ] || { echo "DIEM_NANG thiếu hoặc khác địa chỉ đã định." >&2; exit 2; }
 # Token và header đi qua stdin của curl (-H @-), không nằm trong tham số tiến trình.
 jwt=$(printf 'Authorization: bearer %s\n' "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
   | curl -sSf --retry 3 --max-time 30 -H @- "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https%3A%2F%2Ftsumind.com%2Fapi%2Fversions%2Fraise-oidc" \
@@ -37,7 +38,7 @@ ra=$(mktemp); trap 'rm -f "$ra"' EXIT
 # Không theo chuyển hướng (APP_INTEGRITY.md 2.1.2): token không được đi sang địa chỉ khác.
 ma=$(printf 'x-versions-oidc: %s\n' "$jwt" \
   | curl -sS -o "$ra" -w '%{http_code}' --max-time 120 -X POST -H @- -H 'content-type: application/json' --data "$than" \
-      "https://tsumind.com/api/versions/raise-oidc/$SP/github")
+      "${DIEM_NANG}$SP/github")
 case "$ma" in
   2??) echo "ĐÃ NÂNG $SP github -> $V" ;;
   409) grep -q '"version_not_newer"' "$ra" || { echo "Máy chủ từ chối (409): $(head -c 300 "$ra")" >&2; exit 1; }
