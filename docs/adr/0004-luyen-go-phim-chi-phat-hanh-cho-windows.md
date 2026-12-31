@@ -1,6 +1,7 @@
 # ADR-0004: Luyện Gõ Phím chỉ phát hành cho Windows, dừng bản Android
 
-- **Trạng thái**: ĐÃ CHẤP NHẬN
+- **Trạng thái**: ĐÃ THAY MỘT PHẦN bởi [ADR-0005](0005-luyen-go-phim-song-song-windows-va-android.md) (01/01/2027): mục 2.1, 2.3 và mọi chỗ nói
+  dừng Android hết hiệu lực; phần kỹ thuật của bản Windows (2.2, 2.4-2.6) vẫn dùng
 - **Ngày**: 31/12/2026
 - **Người quyết định**: chủ dự án TsuMIND (yêu cầu trực tiếp 31/12/2026: trò chơi này chỉ xây dựng và phát triển thành phần mềm cài
   đặt trên Windows, loại bỏ bản Android); chi tiết kỹ thuật do agent chọn theo uỷ quyền

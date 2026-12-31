@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Đăng bộ cài Windows của một game (ADR-0004). CI (windows.yml của repo game) đã dựng, cài thử, gỡ thử bộ cài trên máy Windows của
+# Đăng bộ cài Windows của một game (ADR-0004, ADR-0005). CI (windows.yml của repo game) đã dựng, cài thử, gỡ thử bộ cài trên máy Windows của
 # GitHub; kịch bản này tải đúng bộ cài của commit đang ở main, ký mô tả gói bằng khoá updater trên máy chủ dự án rồi đăng.
 # Bộ cài CHƯA có chữ ký Authenticode (trang tải nói rõ điều này); chữ ký ở đây là của mô tả gói, app kiểm trước khi tự cập nhật.
 #
@@ -15,6 +15,8 @@ for co in "${@:2}"; do case "$co" in --nhap) nhap="--draft" ;; --thu) thu=1 ;; *
 [[ "$id" =~ ^[a-z0-9-]+$ ]] || { echo "Dùng: bash tools/phat-hanh-windows.sh <id> [--nhap] [--thu]" >&2; exit 2; }
 ORG=TsuGameLabs; REPO="$ORG/tsumind-$id"; PH="$ORG/tsumind-$id-releases"
 GOC="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=tools/dang-ban.sh
+. "$GOC/tools/dang-ban.sh"
 pem="$HOME/.config/tsumind/ky-apk/$id.updater.pem"
 [ -r "$pem" ] || { echo "Chưa có khoá $pem - chạy: bash tools/tao-khoa-updater.sh $id" >&2; exit 2; }
 
@@ -27,7 +29,6 @@ ghim=$(gh api "repos/$REPO/contents/.github/workflows/windows.yml?ref=$sha" --jq
 run=$(gh run list -R "$REPO" --workflow windows.yml --branch main --status success --limit 20 --json databaseId,headSha \
   --jq "map(select(.headSha==\"$sha\"))[0].databaseId // empty")
 [ -n "$run" ] || { echo "Chưa có lượt windows.yml thành công cho main@${sha:0:7} - chạy workflow đó trên main trước." >&2; exit 1; }
-if gh release view "v$v" -R "$PH" >/dev/null 2>&1; then echo "v$v đã có ở $PH - nâng version trước khi đăng bản mới." >&2; exit 1; fi
 
 tam=$(mktemp -d); trap 'rm -rf "$tam"' EXIT
 gh run download "$run" -R "$REPO" -n "$id-windows-thu" -D "$tam"
@@ -46,7 +47,7 @@ ghi=$(printf '%s\n' "Bản Windows $v của TsuMIND - $id." "" \
   "- Windows 10 hoặc 11, 64-bit; cài theo người dùng, không cần quyền quản trị." \
   "- Bộ cài chưa có chữ ký số của nhà phát hành nên Windows SmartScreen có thể cảnh báo. Kiểm tệp: so SHA-256 với SHA256SUMS.txt." "" \
   "Dựng từ $REPO@${sha:0:7} (CI run $run).")
-gh release create "v$v" -R "$PH" $nhap --title "$id $v" --notes "$ghi" \
-  "$tam/$exe" "$tam/tsumind-${id}_${v}_update-windows-x64.json" "$tam/tsumind-${id}_${v}_update-windows-x64.json.sig" "$tam/SHA256SUMS.txt"
+dang_ban "$PH" "$v" "$nhap" "$id $v" "$ghi" "$tam" \
+  "$tam/$exe" "$tam/tsumind-${id}_${v}_update-windows-x64.json" "$tam/tsumind-${id}_${v}_update-windows-x64.json.sig"
 echo
 echo "XONG. Đưa lên website: node tools/tai-apk.mjs --cap-nhat $id $v, rồi mở PR (docs/PHAT_HANH.md)"

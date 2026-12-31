@@ -47,9 +47,8 @@ secret trước khi gọi Cloudflare (mẫu app-lich) và báo đúng lỗi này
 
 ## 2. Khoá ký APK và phát hành (ký ngoại tuyến)
 
-Vì sao không ký trong CI: org TsuGameLabs ở gói GitHub miễn phí, repo riêng tư không đặt được người duyệt bắt buộc cho Environment
-(HTTP 422, đo 25/12/2026). Khoá trong secret không có người duyệt thì workflow nào chạy trên `main` cũng ký được - trái ADR-0022 mục
-2.2.1. Nên khoá chỉ nằm trên máy chủ dự án; CI dựng và kiểm APK, kịch bản ký lại rồi đăng.
+Vì sao không ký trong CI: repo game công khai (ADR-0005 mục 2.5), khoá để trong secret thì một workflow bị sửa hay một action bị chiếm
+là lộ khoá, mà khoá ký APK mất hoặc lộ thì không thay được cho người đã cài. Nên khoá chỉ nằm trên máy chủ dự án; CI dựng và kiểm APK, kịch bản ký lại rồi đăng.
 
 ### 2.0. Sao lưu mã hoá khoá ký + token (BẮT BUỘC trước khi tạo khoá mới - cài một lần mỗi máy)
 
@@ -124,7 +123,19 @@ Gửi 5 dòng công khai `<id>-updater-1:<khoá>` cho agent. Agent ghim vào `TS
 chạy `ky-phat-hanh-apk.sh`. Kịch bản ký tự tạo `tsumind-<id>_<bản>_update-android-<abi>.json` + `.sig`, đối chiếu khoá trên máy với khoá ghim
 trong app (lệch thì dừng) và đăng cùng APK; `tai-apk.mjs --cap-nhat` ghim chúng vào `app.mo_ta` để site phục vụ ở `/tai/`.
 
-### 2.4. Phát hành bản Windows (Luyện Gõ Phím, ADR-0004)
+### 2.4. Phát hành game có cả Android và Windows (Luyện Gõ Phím, ADR-0005)
+
+Một phiên bản là MỘT bản phát hành `v<phiên bản>` chứa cả APK và bộ cài. Hai kịch bản chạy thứ tự nào cũng được: cái đầu tạo bản phát hành,
+cái sau thêm tệp của mình và gộp `SHA256SUMS.txt`. Terminal riêng, sau khi `android.yml` và `windows.yml` trên `main` của repo game đều xanh:
+
+```bash
+bash tools/ky-phat-hanh-apk.sh luyen-go-phim --nhap && bash tools/phat-hanh-windows.sh luyen-go-phim --nhap
+```
+
+Cuối lệnh in ra địa chỉ bản nháp. Cài thử APK và bộ cài từ đó, đạt thì bấm bút chì (Edit) rồi **Publish release**. Vá riêng một nền tảng: vẫn
+tăng số phiên bản chung, chỉ đăng tệp nền tảng đó; `tai-apk.mjs --cap-nhat` và `nang-latest.sh` giữ nguyên nền tảng không có tệp.
+
+Riêng bản Windows:
 
 Không cần khoá ký APK; dùng khoá updater đã có ở mục 2.3. Terminal riêng, sau khi `windows.yml` trên `main` của repo game đã xanh:
 

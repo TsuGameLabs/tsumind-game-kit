@@ -1,13 +1,12 @@
 #!/usr/bin/env bash
 # Ký NGOẠI TUYẾN và đăng bản phát hành APK của một game (ADR-0003 mục 2.4).
 #
-# Vì sao ký ngoại tuyến: org TsuGameLabs ở gói GitHub miễn phí, repo riêng tư không đặt được "người duyệt bắt buộc" cho
-# Environment (HTTP 422, đo 25/12/2026). Khoá để trong secret không có người duyệt thì workflow nào chạy trên main cũng ký
-# được - trái ADR-0022 mục 2.2.1 (chỉ nguyentrangtinhsu duyệt ký). Nên khoá KHÔNG lên GitHub: CI dựng APK (đã kiểm quyền,
+# Vì sao ký ngoại tuyến: repo game công khai từ 12/2026 (ADR-0005), khoá để trong secret thì một workflow bị sửa hay một action bị
+# chiếm là lộ, mà khoá ký APK không thay được. Nên khoá KHÔNG lên GitHub: CI dựng APK (đã kiểm quyền,
 # kích thước, test), kịch bản này tải đúng APK của commit đang ở main, ký lại bằng khoá trên máy chủ dự án, rồi đăng.
 #
 # Chạy ở TERMINAL RIÊNG của chủ dự án:  bash tools/ky-phat-hanh-apk.sh <id> [--nhap]
-#   --nhap : tạo bản phát hành ở dạng nháp (xem lại trên GitHub rồi mới công bố)
+#   --nhap : tạo bản phát hành ở dạng nháp (xem lại trên GitHub rồi mới công bố). Game có cả Windows: xem tools/dang-ban.sh
 #   --thu  : chỉ tải, ký, kiểm chữ ký và in SHA256SUMS - KHÔNG tạo repo, KHÔNG đăng
 # Cần: gh (đăng nhập tài khoản có quyền ghi TsuGameLabs), Android SDK build-tools (apksigner), JDK, khoá từ tao-khoa-ky-apk.sh.
 set -euo pipefail
@@ -18,6 +17,8 @@ for co in "${@:2}"; do case "$co" in --nhap) nhap="--draft" ;; --thu) thu=1 ;; *
 [[ "$id" =~ ^[a-z0-9-]+$ ]] || { echo "Dùng: bash tools/ky-phat-hanh-apk.sh <id> [--nhap] [--thu]" >&2; exit 2; }
 ORG=TsuGameLabs; REPO="$ORG/tsumind-$id"; PH="$ORG/tsumind-$id-releases"
 GOC="$(cd "$(dirname "$0")/.." && pwd)"
+# shellcheck source=tools/dang-ban.sh
+. "$GOC/tools/dang-ban.sh"
 KHO="$HOME/.config/tsumind/ky-apk"; jks="$KHO/$id.jks"; mk="$KHO/$id.matkhau"
 [ -r "$jks" ] && [ -r "$mk" ] || { echo "Chưa có khoá $jks - chạy: bash tools/tao-khoa-ky-apk.sh $id" >&2; exit 2; }
 export PATH="$HOME/tools/jdk-21/bin:$PATH"
@@ -34,7 +35,9 @@ run=$(gh run list -R "$REPO" --workflow android.yml --branch main --status succe
 
 # Khoá updater ghim trong app của đúng commit sắp phát hành. Ghim rồi mà máy thiếu khoá riêng thì dừng: đăng lên là người chơi bấm cập
 # nhật sẽ lỗi. Chưa ghim thì vẫn phát hành được, app chỉ có "Tải thủ công".
-ghim=$(gh api "repos/$REPO/contents/.github/workflows/android.yml?ref=$sha" --jq .content | base64 -d | awk '/^  TSU_UPDATER_KEY:/{print $2; exit}' | tr -d "'\"")
+wf=$(gh api "repos/$REPO/contents/.github/workflows/android.yml?ref=$sha" --jq .content | base64 -d)
+ghim=$(awk '/^  TSU_UPDATER_KEY:/{print $2; exit}' <<<"$wf" | tr -d "'\"")
+van=$(awk '/^  TSU_APK_CERT_SHA256:/{print tolower($2); exit}' <<<"$wf" | tr -d "'\":")
 pem="$KHO/$id.updater.pem"
 if [ -n "$ghim" ]; then
   [ -r "$pem" ] || { echo "App đã ghim khoá updater nhưng máy này không có $pem." >&2; exit 1; }
@@ -46,6 +49,8 @@ tam=$(mktemp -d); trap 'rm -rf "$tam"' EXIT
 gh run download "$run" -R "$REPO" -n "$id-apk-thu" -D "$tam/vao"
 mkdir -p "$tam/ra"
 fp_khoa=$(keytool -list -v -keystore "$jks" -storepass:file "$mk" -alias "$id" 2>/dev/null | awk -F': ' '/SHA256:/{gsub(":","",$2); print tolower($2); exit}')
+# App tự so chữ ký của mình với vân tay ghim lúc dựng: trống thì không nhận ra bản bị ký lại, lệch thì chính bản thật bị coi là giả (LO-0126).
+[ -n "$fp_khoa" ] && [ "$van" = "$fp_khoa" ] || { echo "TSU_APK_CERT_SHA256 trong android.yml ('$van') khác vân tay khoá ($fp_khoa) - ghim đúng rồi dựng lại." >&2; exit 1; }
 for apk in "$tam"/vao/app-*-release.apk; do
   abi=$(basename "$apk" | sed -E 's/^app-(.+)-release\.apk$/\1/')
   ra="$tam/ra/tsumind-$id-$ten_ver-$abi.apk"
@@ -79,6 +84,6 @@ ghi=$(printf '%s\n' "Bản Android $ten_ver của TsuMIND - $id." "" \
   "- Kiểm tệp: so SHA-256 với SHA256SUMS.txt." \
   "- Dấu vân tay chứng chỉ ký (SHA-256): $fp_khoa" "" \
   "Dựng từ $REPO@${sha:0:7} (CI run $run), ký ngoại tuyến bằng khoá của chủ dự án.")
-gh release create "v$ten_ver" -R "$PH" $nhap --title "$id $ten_ver" --notes "$ghi" "$tam"/ra/*.apk "${mota[@]}" "$tam/ra/SHA256SUMS.txt"
+dang_ban "$PH" "$ten_ver" "$nhap" "$id $ten_ver" "$ghi" "$tam/ra" "$tam"/ra/*.apk "${mota[@]}"
 echo
 echo "XONG. Đưa lên website: node tools/tai-apk.mjs --cap-nhat $id $ten_ver, rồi mở PR (docs/PHAT_HANH.md)"

@@ -114,7 +114,7 @@ Một sản phẩm của [TsuMIND](https://{MIEN}).
 - **Hạng sản phẩm**: C - ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1): mở ra là chơi, không tài khoản, không máy chủ.
 - **Thể loại**: {g['the_loai']}
 - **Tên miền dự kiến**: `{ten_mien}` (chưa trỏ DNS - xem `logs/STATE.md`)
-- **Repo**: `{g['repo']}` (private) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
+- **Repo**: `{g['repo']}` (công khai) - danh mục chung ở `TsuGameLabs/tsumind-game-kit`.
 
 ## Chạy trong 5 phút
 
@@ -270,7 +270,7 @@ phiếu MỞ mới nhất trong `logs/handover/`. Khoá file vào `logs/LOCKS.md
 > Quyết định kiến trúc lớn thì viết ADR riêng theo `docs/templates/ADR.md` và chỉ
 > ghi một dòng tham chiếu ở đây.
 
-- {HOM_NAY} - Game thuộc hệ sinh thái TsuMIND, repo private ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
+- {HOM_NAY} - Game thuộc hệ sinh thái TsuMIND, repo công khai ở org `TsuGameLabs`; hạng C, dữ liệu D0; nơi khác tích hợp
   bằng liên kết. Khung dùng chung đồng bộ một chiều từ `TsuGameLabs/tsumind-game-kit`.
 
 ## Sự cố bảo mật

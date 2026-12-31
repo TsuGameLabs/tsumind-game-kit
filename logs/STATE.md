@@ -10,7 +10,8 @@
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
-  01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. Luyện Gõ Phím chuyển sang CHỈ WINDOWS (ADR-0004): repo game #64, gói chung 0.4.0,
+  01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. CHỦ DỰ ÁN ĐỔI HƯỚNG 01/01/2027: Luyện Gõ Phím SONG SONG Android + Windows (ADR-0005),
+  repo công khai là chủ ý, game mới tên Hợp Nhất Hình Tròn (PLAN G9, G10). Bản Windows: repo game #64, gói chung 0.4.0,
   `tools/phat-hanh-windows.sh`, bản kê kênh `windows`. CI Windows cài, mở, cập nhật, gỡ đạt. CHỦ DỰ ÁN CÒN PHẢI: đăng 1.2.0 (`docs/PHAT_HANH.md` 2.4), cài thử máy thật.
   Sau đó agent chạy `node tools/tai-apk.mjs --cap-nhat luyen-go-phim 1.2.0`. Runner `dell` ngừng nhận việc: đã xoá biến `CI_RUNNER` (trước là `tsu-ci`) ở game-kit,
   noi-hinh-giong-nhau, luyen-go-phim; ba game kia vẫn `tsu-ci`.
@@ -191,7 +192,7 @@
 - 12/11/2026 - ADR-0001 (`docs/adr/0001-web-truoc-san-sang-dong-goi.md`): web trước, đóng gói Tauri 2 / Capacitor.
 - 12/11/2026 - Chủ project: mỗi dự án / game có đặc trưng, phong cách, giao diện riêng (chân thực, chuyên nghiệp).
 - 12/11/2026 - Chủ project: chấp nhận báo cáo CSP do Cloudflare JS Detections chèn script trên `*.tsudev.com`.
-- 12/11/2026 - Mảng game thuộc hệ sinh thái tsudev, repo private ở org `TsuGameLabs` (không ở `tsudev-org`), tên
+- 12/11/2026 - Mảng game thuộc hệ sinh thái tsudev, repo ở org `TsuGameLabs` (công khai từ 12/2026) (không ở `tsudev-org`), tên
   `tsudev-<id>`; mỗi game một repo; khung chung đồng bộ một chiều từ repo này.
 - 12/11/2026 - Lịch sử git của các repo game bắt đầu lại từ một commit sạch (không mang lịch sử, mã hay tài liệu của
   nguồn cũ).
