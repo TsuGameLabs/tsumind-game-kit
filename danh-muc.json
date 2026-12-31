@@ -539,6 +539,65 @@
       }
     },
     {
+      "id": "hop-nhat-hinh-tron",
+      "ten": "Hợp Nhất Hình Tròn",
+      "the_loai": "Trò chơi giải đố",
+      "mo_ta": "Thả vật phẩm tròn, ghép hai vật giống nhau thành vật lớn hơn - từ Giọt Sương tới Đỉnh Núi Cấm - và đừng để chồng vật chạm vạch đỏ.",
+      "repo": "TsuGameLabs/tsumind-giai-do-nui-cam",
+      "thu_muc": "tsumind-giai-do-nui-cam",
+      "kieu": "tinh",
+      "khung_dong_bo": true,
+      "ghi_chu": "Tên cũ Giải Đố Núi Cấm (`giai-do-nui-cam`), đổi 01/01/2027 trước bản phát hành đầu. Repo và thư mục còn tên cũ tới khi chủ dự án đổi trên GitHub; đổi xong thì sửa `repo`, `thu_muc`.",
+      "nhan_mien": "hop-nhat-hinh-tron",
+      "hang": "C",
+      "nen_tang": [
+        "android"
+      ],
+      "app": {
+        "android_id": "com.tsumind.hopnhathinhtron",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.0.0",
+        "android_toi_thieu": "7.0",
+        "mau": "#2F77B5",
+        "anh": [
+          {
+            "tep": "1-man-chinh.webp",
+            "mo_ta": "Màn chính"
+          },
+          {
+            "tep": "2-dang-choi.webp",
+            "mo_ta": "Thả vật và ghép hai vật giống nhau"
+          },
+          {
+            "tep": "3-lo-trinh.webp",
+            "mo_ta": "Lộ trình 10 cấp vật phẩm"
+          },
+          {
+            "tep": "4-dang-choi-toi.webp",
+            "mo_ta": "Chơi ở chế độ Tối"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "10 cấp vật phẩm",
+            "Từ Giọt Sương, Trái Trâm, Mãng Cầu tới Đỉnh Núi Cấm; tạo ra vật mới là mở thêm một mục trong bộ sưu tập."
+          ],
+          [
+            "Hợp nhất liên hoàn",
+            "Vật lăn, xoay và va chạm tự nhiên. Một lần ghép khéo có thể kéo theo cả chuỗi."
+          ],
+          [
+            "Ba vật hỗ trợ",
+            "Nước Suối Núi Cấm, Gió Bảy Núi và Gậy Tre, đổi bằng Hoa Núi nhận khi chơi. Mỗi ván dùng tối đa 3 lần."
+          ],
+          [
+            "Kỷ lục và chia sẻ",
+            "Lưu 10 ván tốt nhất trên máy, tạo ảnh kết quả để gửi bạn bè."
+          ]
+        ]
+      }
+    },
+    {
       "id": "nuicam3d",
       "ten": "Núi Cấm 3D",
       "the_loai": "Trò chơi thế giới mở 3D",
