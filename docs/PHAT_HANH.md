@@ -124,4 +124,16 @@ Gửi 5 dòng công khai `<id>-updater-1:<khoá>` cho agent. Agent ghim vào `TS
 chạy `ky-phat-hanh-apk.sh`. Kịch bản ký tự tạo `tsumind-<id>_<bản>_update-android-<abi>.json` + `.sig`, đối chiếu khoá trên máy với khoá ghim
 trong app (lệch thì dừng) và đăng cùng APK; `tai-apk.mjs --cap-nhat` ghim chúng vào `app.mo_ta` để site phục vụ ở `/tai/`.
 
+### 2.4. Phát hành bản Windows (Luyện Gõ Phím, ADR-0004)
+
+Không cần khoá ký APK; dùng khoá updater đã có ở mục 2.3. Terminal riêng, sau khi `windows.yml` trên `main` của repo game đã xanh:
+
+```bash
+bash tools/phat-hanh-windows.sh luyen-go-phim --thu    # thử: tải bộ cài của main, ký mô tả gói, tự kiểm - không đăng
+bash tools/phat-hanh-windows.sh luyen-go-phim --nhap   # đăng bản NHÁP: tải về một máy Windows thật, cài và chạy thử
+```
+
+Cài thử đạt thì bấm **Publish release** ở bản nháp trên GitHub, rồi báo agent chạy `node tools/tai-apk.mjs --cap-nhat luyen-go-phim <bản>` và mở PR.
+Muốn đăng thẳng không qua nháp: chạy lệnh trên không kèm cờ nào. Bộ cài chưa có chữ ký Authenticode nên SmartScreen có thể cảnh báo.
+
 Tăng phiên bản: sửa `version:` trong `app/pubspec.yaml` của repo game (`1.0.1+2`: tên + versionCode tăng dần) qua PR như mọi thay đổi.

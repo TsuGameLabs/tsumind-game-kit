@@ -1,5 +1,5 @@
 {
-  "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/TsuGameLabs/, trùng tên repo (ADR-0049). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'. 'nen_tang' = nơi phát hành (android/windows/web); 'app' = trang giới thiệu app (tools/sinh-gioi-thieu.mjs, ADR-0002 G2): trang_thai 'sap-ra-mat' | 'da-phat-hanh' (kèm play_url và/hoặc apk[] ghim SHA-256, ghi bằng tools/tai-apk.mjs).",
+  "$mo_ta": "Danh mục trò chơi TsuMIND (org GitHub TsuGameLabs) - nguồn sự thật cho dong-bo-khung, sinh-thuong-hieu, chuan-hoa-tsumind và trang danh mục ở trang chủ hệ sinh thái. 'mien' là MỘT chỗ cấu hình tên miền (phiếu TM7 B9): trang của game là https://<nhan_mien>.<mien.hien_hanh>; đổi 'hien_hanh' sang 'dich' khi https://<nhan_mien>.<mien.dich> trả 200. 'thu_muc' tính từ ~/projects/TsuGameLabs/, trùng tên repo (ADR-0049). 'trien_khai' chỉ có khi game đã chạy; 'trien_khai.project' là tên Pages project đang chạy (hạ tầng, giữ - D-07). Mô tả trường: README.md mục 'Danh mục game'. 'nen_tang' = nơi phát hành (android/windows/web); 'app' = trang giới thiệu app (tools/sinh-gioi-thieu.mjs, ADR-0002 G2): trang_thai 'sap-ra-mat' | 'da-phat-hanh' (kèm play_url và/hoặc apk[] ghim SHA-256, ghi bằng tools/tai-apk.mjs). Game chỉ Windows (nen_tang ['windows'], ADR-0004) dùng app.windows[] thay apk[]; app.luu_tru = tệp bản cuối của nền tảng đã dừng, vẫn phục vụ ở /tai/ nhưng không hiện trên trang.",
   "org": "TsuGameLabs",
   "mien": {
     "hien_hanh": "tsumind.com",
@@ -9,7 +9,7 @@
   "site": {
     "mien": "game.tsumind.com",
     "ten": "Trò chơi TsuMIND",
-    "mo_ta": "Trò chơi Việt của TsuMIND (TsuGameLabs): app Android gọn nhẹ, mượt, chơi không cần mạng, không quảng cáo, không thu thập dữ liệu.",
+    "mo_ta": "Trò chơi Việt của TsuMIND (TsuGameLabs) cho Android và Windows: gọn nhẹ, mượt, chơi không cần mạng, không quảng cáo, không thu thập dữ liệu.",
     "adr": "docs/adr/0003-mot-ten-mien-game-tsumind-com-va-phat-hanh-apk.md"
   },
   "khung_tep_bo": [
@@ -420,7 +420,7 @@
       "id": "luyen-go-phim",
       "ten": "Luyện Gõ Phím",
       "the_loai": "Công cụ luyện tập",
-      "mo_ta": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ một dự án theo giấy phép MIT.",
+      "mo_ta": "Luyện gõ mười ngón trên máy tính Windows: đo WPM, độ chính xác, chỉ ra phím hay gõ sai. Chạy ngoại tuyến. Phát triển từ một dự án theo giấy phép MIT.",
       "repo": "TsuGameLabs/tsumind-luyen-go-phim",
       "thu_muc": "tsumind-luyen-go-phim",
       "kieu": "spa-vite",
@@ -433,15 +433,13 @@
       },
       "hang": "C",
       "nen_tang": [
-        "android",
         "windows"
       ],
       "app": {
-        "android_id": "com.tsumind.luyengophim",
-        "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.1",
-        "android_toi_thieu": "7.0",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "1.2.0",
         "mau": "#1B4F8F",
+        "huong": "cua-so",
         "anh": [
           {
             "tep": "1-man-chinh.webp",
@@ -462,8 +460,8 @@
         ],
         "tinh_nang": [
           [
-            "Bàn phím ảo hay bàn phím rời",
-            "Chấm theo từ đã gõ xong nên bộ gõ Telex/VNI sửa dấu không bị tính lỗi oan."
+            "Bàn phím thật, đủ mười ngón",
+            "Bàn phím mẫu trên màn hình chỉ phím kế tiếp. Chấm theo từ đã gõ xong nên bộ gõ Telex/VNI sửa dấu không bị tính lỗi oan."
           ],
           [
             "Từ, câu, đoạn văn, code, sách",
@@ -478,42 +476,42 @@
             "Biểu đồ các phiên gần nhất, bản đồ phím hay gõ sai và bài luyện riêng cho các phím đó. Lưu ngay trên máy."
           ]
         ],
-        "apk": [
-          {
-            "abi": "arm64-v8a",
-            "tep": "tsumind-luyen-go-phim-1.1.1-arm64-v8a.apk",
-            "byte": 18129741,
-            "sha256": "af44b8ee03db6b513af62ca5b37528f34f0fcb72acfbb70ca162c7390afe9082"
-          },
-          {
-            "abi": "armeabi-v7a",
-            "tep": "tsumind-luyen-go-phim-1.1.1-armeabi-v7a.apk",
-            "byte": 15668053,
-            "sha256": "4922a238b8d134b8cc13b7d7f3927ab93fc4f75d9e5831ba5db45947aff2d1f7"
-          }
-        ],
-        "mo_ta": [
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-arm64-v8a.json",
-            "byte": 236,
-            "sha256": "8aa6f8377065fe995b74274383dc0d79e366caef6bfe1fefb48c29b3e985840a"
-          },
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-arm64-v8a.json.sig",
-            "byte": 151,
-            "sha256": "f1ffac298c1dac6b5bd615c6ff07dd360dc9f7ca4cfbe016dc26bcee30b2c742"
-          },
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-armeabi-v7a.json",
-            "byte": 240,
-            "sha256": "5435539deefc0545a6086e8c557bcf96ac97105a23ed8f981bf5b5ea93fcd343"
-          },
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-armeabi-v7a.json.sig",
-            "byte": 151,
-            "sha256": "9f15e0fb1ff03e05f80f057005f0bc268e3661cab5ea77f09f1b5bac3d6d4fe2"
-          }
-        ]
+        "luu_tru": {
+          "nen_tang": "android",
+          "phien_ban": "1.1.1",
+          "tep": [
+            {
+              "tep": "tsumind-luyen-go-phim-1.1.1-arm64-v8a.apk",
+              "byte": 18129741,
+              "sha256": "af44b8ee03db6b513af62ca5b37528f34f0fcb72acfbb70ca162c7390afe9082"
+            },
+            {
+              "tep": "tsumind-luyen-go-phim-1.1.1-armeabi-v7a.apk",
+              "byte": 15668053,
+              "sha256": "4922a238b8d134b8cc13b7d7f3927ab93fc4f75d9e5831ba5db45947aff2d1f7"
+            },
+            {
+              "tep": "tsumind-luyen-go-phim_1.1.1_update-android-arm64-v8a.json",
+              "byte": 236,
+              "sha256": "8aa6f8377065fe995b74274383dc0d79e366caef6bfe1fefb48c29b3e985840a"
+            },
+            {
+              "tep": "tsumind-luyen-go-phim_1.1.1_update-android-arm64-v8a.json.sig",
+              "byte": 151,
+              "sha256": "f1ffac298c1dac6b5bd615c6ff07dd360dc9f7ca4cfbe016dc26bcee30b2c742"
+            },
+            {
+              "tep": "tsumind-luyen-go-phim_1.1.1_update-android-armeabi-v7a.json",
+              "byte": 240,
+              "sha256": "5435539deefc0545a6086e8c557bcf96ac97105a23ed8f981bf5b5ea93fcd343"
+            },
+            {
+              "tep": "tsumind-luyen-go-phim_1.1.1_update-android-armeabi-v7a.json.sig",
+              "byte": 151,
+              "sha256": "9f15e0fb1ff03e05f80f057005f0bc268e3661cab5ea77f09f1b5bac3d6d4fe2"
+            }
+          ]
+        }
       }
     },
     {

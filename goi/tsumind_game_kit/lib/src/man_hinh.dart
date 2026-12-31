@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'cai_dat.dart';
 import 'chu_de.dart';
+import 'nen_tang.dart';
 import 'ung_dung.dart';
 
 /// Màn mở đầu: logo, tên, mô tả ngắn, nút chính lớn + các nút phụ. [nutChinh] thường là "Chơi tiếp" hoặc "Chơi".
@@ -236,7 +237,7 @@ class ManCaiDat extends StatelessWidget {
               value: cd.amThanh,
               onChanged: (v) => cd.amThanh = v,
             ),
-            SwitchListTile(
+            if (!laWindows) SwitchListTile(
               title: const Text('Rung khi chạm'),
               secondary: const Icon(Icons.vibration),
               value: cd.rung,
@@ -318,8 +319,9 @@ class ManGioiThieu extends StatelessWidget {
           Text('Quyền riêng tư', style: tt.titleMedium?.copyWith(fontWeight: FontWeight.w700)),
           const SizedBox(height: 8),
           Text(
-            'Trò chơi không cần mạng và không có quyền truy cập Internet. Không quảng cáo, không thu thập dữ liệu, '
-            'không tài khoản. Tiến độ và kỷ lục chỉ lưu trên máy của bạn; gỡ trò chơi là xoá hết.',
+            'Chơi không cần mạng. Ứng dụng chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật. '
+            'Không quảng cáo, không thu thập dữ liệu, không tài khoản. Tiến độ và kỷ lục chỉ lưu trên máy của bạn; '
+            '${laWindows ? 'gỡ trò chơi vẫn giữ lại, muốn xoá thì vào Cài đặt, chọn Xoá tiến độ và kỷ lục trước khi gỡ.' : 'gỡ trò chơi là xoá hết.'}',
             style: tt.bodyMedium,
           ),
           const SizedBox(height: 24),

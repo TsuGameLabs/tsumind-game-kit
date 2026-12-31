@@ -3,7 +3,7 @@
 // sinh từ danh-muc.json (game có trường "app"). Không mã chơi; JS chỉ có chân trang TsuMIND dùng chung,
 // giao-dien.js (Sáng / Tối / Hệ thống) và chon-apk.js (chọn APK theo thiết bị).
 //
-// node tools/sinh-gioi-thieu.mjs --site <thư mục> [--apk <thư mục>] -> dựng site (xoá sạch thư mục đích trước); --apk chép APK đã
+// node tools/sinh-gioi-thieu.mjs --site <thư mục> [--apk <thư mục>] -> dựng site (xoá sạch thư mục đích trước); --apk chép tệp cài đã
 //                                                        tải bằng tools/tai-apk.mjs --tai vào /tai/ (bắt buộc khi triển khai)
 // node tools/sinh-gioi-thieu.mjs --lay-anh [--chi id] [--nguon <thư mục>] -> chép ảnh app + logo + og-image về trang/<id>/; bỏ ảnh
 //                                                        không còn trong danh-muc.json
@@ -11,12 +11,12 @@
 // node tools/sinh-gioi-thieu.mjs --in id              -> in HTML trang một game ra stdout (xem thử)
 //
 // Ảnh app: <repo>/app/tool/anh/<tep>.png (sinh bằng `cd app && flutter test --update-goldens tool/chup_anh_test.dart`),
-// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP 540x1170 (1170x540 khi app.huong là 'ngang') bằng Python Pillow (`python3 -I`).
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP đúng khổ của app.huong bằng Python Pillow (`python3 -I`).
+import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { dsTep, saiLech } from './tai-apk.mjs'
+import { KIEU_APK, chiWindows, dsTep, saiLech } from './tai-apk.mjs'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DM = JSON.parse(readFileSync(join(GOC, 'danh-muc.json'), 'utf8'))
@@ -31,8 +31,8 @@ export function mienCua (g) {
   return `https://${SITE.mien}/${g.id}`
 }
 
-// Khổ ảnh chụp trên trang: trò chơi dọc hay ngang (app.huong: 'ngang').
-const khoAnh = a => a.huong === 'ngang' ? [1170, 540] : [540, 1170]
+// Khổ ảnh chụp trên trang theo app.huong: điện thoại dọc (mặc định), điện thoại 'ngang', cửa sổ máy tính 'cua-so'.
+const khoAnh = a => ({ ngang: [1170, 540], 'cua-so': [1200, 800] })[a.huong] ?? [540, 1170]
 
 const mb = byte => (byte / 1e6).toFixed(1).replace('.', ',') + ' MB'
 
@@ -86,18 +86,62 @@ ${g.app.apk.map(t => `          <li>${thoat(t.tep)}<br /><code>${thoat(t.sha256)
 `
 }
 
+// Khối tải và hướng dẫn cài bản Windows (ADR-0004). Bộ cài chưa có chữ ký Authenticode nên nói thẳng cảnh báo SmartScreen
+// (DISTRIBUTION_TRUST 1.1); không hướng dẫn tắt lớp bảo vệ nào của Windows.
+const WINDOWS_TOI_THIEU = 'Windows 10 hoặc 11, 64-bit'
+
+function khoiTaiWindows (g) {
+  const [t] = g.app.windows
+  return `<div class="gt-tai">
+          <a class="gt-nut" href="/tai/${thoat(t.tep)}" download>Tải bản cài cho Windows</a>
+          <p class="gt-ghi-chu">${WINDOWS_TOI_THIEU} · phiên bản ${thoat(g.app.phien_ban)} · ${mb(t.byte)}</p>
+        </div>`
+}
+
+function huongDanCaiWindows (g) {
+  const [t] = g.app.windows
+  return `
+    <section class="gt-cai" id="cach-cai">
+      <h2>Cách cài trên Windows</h2>
+      <ol>
+        <li>Bấm <strong>Tải bản cài cho Windows</strong>.</li>
+        <li>Mở tệp vừa tải trong thư mục <strong>Tải xuống</strong> rồi làm theo hướng dẫn. Không cần quyền quản trị.</li>
+        <li>Mở ${thoat(g.ten)} từ menu Start.</li>
+      </ol>
+      <details>
+        <summary>Windows hiện cảnh báo khi mở tệp</summary>
+        <p>Bộ cài chưa có chữ ký số của nhà phát hành nên Windows SmartScreen có thể báo ứng dụng không xác định. Chỉ mở tệp tải từ
+          ${SITE.mien} và có mã SHA-256 trùng với mã ở mục dưới; mã khác thì xoá tệp, đừng mở.</p>
+      </details>
+      <details>
+        <summary>Kiểm tra tệp (SHA-256)</summary>
+        <p>Mở PowerShell ở thư mục chứa tệp, chạy <code>Get-FileHash ${thoat(t.tep)}</code> rồi so với mã này:</p>
+        <p><code>${thoat(t.sha256)}</code></p>
+      </details>
+      <details>
+        <summary>Gỡ cài đặt</summary>
+        <p>Vào Cài đặt của Windows, mục Ứng dụng, chọn ${thoat(g.ten)} rồi Gỡ cài đặt. Tiến độ luyện tập được giữ lại cho lần cài sau;
+          muốn xoá thì vào Cài đặt trong ứng dụng, chọn Xoá tiến độ và kỷ lục trước khi gỡ.</p>
+      </details>
+    </section>
+`
+}
+
 export function sinhTrang (g) {
   const a = g.app
   const url = mienCua(g) + '/'
   const ten = thoat(g.ten)
   const moTa = thoat(g.mo_ta)
   const daPhatHanh = a.trang_thai === 'da-phat-hanh'
+  const win = chiWindows(g)
+  const coWin = win && daPhatHanh && a.windows?.length > 0
   const nut = []
   if (daPhatHanh && a.play_url) nut.push(`<a class="gt-nut" href="${thoat(a.play_url)}" rel="noopener">Tải trên Google Play</a>`)
   const coApk = daPhatHanh && a.apk?.length > 0
-  if (!daPhatHanh) nut.push('<span class="gt-sap">Bản Android sắp ra mắt</span>')
-  if (a.windows_url) nut.push(`<a class="gt-nut gt-nut--phu" href="${thoat(a.windows_url)}" rel="noopener">Tải bản Windows</a>`)
-  const ghiChu = daPhatHanh
+  if (!daPhatHanh) nut.push(`<span class="gt-sap">Bản ${win ? 'Windows' : 'Android'} sắp ra mắt</span>`)
+  const ghiChu = win
+    ? `Phần mềm cài đặt cho ${WINDOWS_TOI_THIEU}, chạy không cần mạng. Nút tải sẽ có ở đây khi bản đầu tiên phát hành.`
+    : daPhatHanh
     ? `Android ${thoat(a.android_toi_thieu)} trở lên · phiên bản ${thoat(a.phien_ban)}`
     : `App cài đặt cho Android ${thoat(a.android_toi_thieu)} trở lên, chơi không cần mạng. Nút tải sẽ có ở đây khi bản đầu tiên phát hành.`
   const [rong, cao] = khoAnh(a)
@@ -111,7 +155,7 @@ export function sinhTrang (g) {
           <h3>${thoat(t)}</h3>
           <p>${thoat(m)}</p>
         </li>`).join('\n')
-  const nenTang = (g.nen_tang || ['android']).map(n => ({ android: `Android ${a.android_toi_thieu}+`, windows: a.windows_url ? 'Windows 10/11' : '' })[n] ?? n).filter(Boolean).join(' · ')
+  const nenTang = (g.nen_tang || ['android']).map(n => ({ android: `Android ${a.android_toi_thieu}+`, windows: 'Windows 10/11' })[n] ?? n).filter(Boolean).join(' · ')
   const ld = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
@@ -122,6 +166,7 @@ export function sinhTrang (g) {
     inLanguage: 'vi',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
     publisher: { '@type': 'Organization', name: 'TsuMIND' },
+    ...(coWin && { softwareVersion: a.phien_ban, fileSize: mb(a.windows[0].byte), downloadUrl: `https://${SITE.mien}/tai/${a.windows[0].tep}` }),
     ...(coApk && { softwareVersion: a.phien_ban, fileSize: mb(a.apk[0].byte), downloadUrl: `https://${SITE.mien}/tai/${a.apk[0].tep}` }),
     url
   }).replace(/</g, '\\u003c')
@@ -152,8 +197,8 @@ export function sinhTrang (g) {
   <link rel="stylesheet" href="../shared/tsumind-chan-trang.css" />
   <link rel="stylesheet" href="../shared/gioi-thieu.css" />
   <link rel="stylesheet" href="../shared/site.css" />
-  <script defer src="../shared/tsumind-chan-trang.js"></script>${coApk ? `
-  <link rel="stylesheet" href="../shared/chon-apk.css" />
+  <script defer src="../shared/tsumind-chan-trang.js"></script>${coApk || coWin ? `
+  <link rel="stylesheet" href="../shared/chon-apk.css" />` : ''}${coApk ? `
   <script defer src="../shared/chon-apk.js"></script>` : ''}
   <script type="application/ld+json">${ld}</script>
 </head>
@@ -166,15 +211,15 @@ export function sinhTrang (g) {
         <p class="gt-the-loai">${thoat(g.the_loai)} · TsuGameLabs</p>
         <h1>${ten}</h1>
         <p class="gt-mo-ta">${moTa}</p>
-${nut.length || !coApk ? `        <div class="gt-tai">
-          ${nut.join('\n          ')}${coApk ? '' : `
+${nut.length || !(coApk || coWin) ? `        <div class="gt-tai">
+          ${nut.join('\n          ')}${coApk || coWin ? '' : `
           <p class="gt-ghi-chu">${ghiChu}</p>`}
         </div>
-` : ''}${coApk ? `        ${khoiTai(g)}
+` : ''}${coApk || coWin ? `        ${coWin ? khoiTaiWindows(g) : khoiTai(g)}
 ` : ''}      </div>
     </header>
-${coApk ? huongDanCai(g) : ''}${anh ? `
-    <section class="gt-anh${a.huong === 'ngang' ? ' gt-anh--ngang' : ''}" aria-label="Ảnh chụp app">
+${coApk ? huongDanCai(g) : coWin ? huongDanCaiWindows(g) : ''}${anh ? `
+    <section class="gt-anh${a.huong === 'ngang' ? ' gt-anh--ngang' : a.huong === 'cua-so' ? ' gt-anh--ngang gt-anh--cua-so' : ''}" aria-label="Ảnh chụp app">
       <h2>Ảnh chụp app</h2>
       <ul>
 ${anh}
@@ -193,15 +238,15 @@ ${tinhNang}
         <h2>Thông tin</h2>
         <dl>
           <dt>Nền tảng</dt><dd>${thoat(nenTang)}</dd>
-${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
-          <dt>Mạng</dt><dd>${thoat(a.mang || 'Không cần - chơi hoàn toàn ngoại tuyến')}</dd>
+${coWin ? `          <dt>Dung lượng tải</dt><dd>${mb(a.windows[0].byte)}</dd>\n` : ''}${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
+          <dt>Mạng</dt><dd>${thoat(a.mang || 'Chơi không cần mạng; chỉ dùng mạng để kiểm tra và tải bản cập nhật')}</dd>
           <dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd>
         </dl>
       </section>
       <section>
         <h2>Quyền riêng tư</h2>
-        <p>${thoat(a.rieng_tu || 'App không xin quyền truy cập mạng, không có tài khoản, không quảng cáo và không thu thập dữ liệu cá nhân.')}</p>
-        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; gỡ app là xoá hết.</p>
+        <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật. Không có tài khoản, không quảng cáo, không thu thập dữ liệu cá nhân.')}</p>
+        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${win ? 'gỡ ứng dụng vẫn giữ lại, xoá được trong Cài đặt của ứng dụng' : 'gỡ app là xoá hết'}.</p>
       </section>
     </div>
   </main>
@@ -219,7 +264,7 @@ export function sinhDanhMuc () {
             <span class="gt-the-ten">${thoat(g.ten)}</span>
             <span class="gt-the-loai">${thoat(g.the_loai)}</span>
             <span class="gt-the-mo-ta">${thoat(g.mo_ta)}</span>
-            <span class="gt-the-nen-tang">${thoat((g.nen_tang || []).map(n => ({ android: 'Android', windows: g.app.windows_url ? 'Windows' : '', web: 'Web' })[n] ?? n).filter(Boolean).join(' · '))}</span>
+            <span class="gt-the-nen-tang">${thoat((g.nen_tang || []).map(n => ({ android: 'Android', windows: 'Windows', web: 'Web' })[n] ?? n).filter(Boolean).join(' · '))}</span>
           </a>
         </li>`).join('\n')
   const moTa = thoat(SITE.mo_ta)
@@ -331,6 +376,8 @@ export function dungSite (dich, thuMucApk) {
       if (lech.length) loi.push(`tai/${t.tep}: ${lech.join('; ')}`)
       else cpSync(nguon, join(dich, 'tai', t.tep))
     }
+    // Pages nối các giá trị khi nhiều luật trùng một đường dẫn, nên kiểu tệp ghi riêng cho từng APK thay vì đặt ở /tai/*.
+    appendFileSync(join(dich, '_headers'), dsTep(DM).filter(t => t.tep.endsWith('.apk')).map(t => `/tai/${t.tep}\n  Content-Type: ${KIEU_APK}\n`).join(''))
   }
   writeFileSync(join(dich, 'index.html'), sinhDanhMuc())
   for (const g of DM.games.filter(x => x.app)) {

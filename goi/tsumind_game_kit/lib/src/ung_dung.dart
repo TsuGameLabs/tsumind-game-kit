@@ -10,6 +10,7 @@ import 'cap_nhat/man_khoa.dart';
 import 'chu_de.dart';
 import 'kho_luu.dart';
 import 'ky_luc.dart';
+import 'nen_tang.dart';
 
 /// Thông tin cố định của một game, dùng cho màn mở đầu, giới thiệu, hướng dẫn.
 class ThongTinGame {
@@ -62,7 +63,7 @@ class DichVuGame extends InheritedWidget {
   bool updateShouldNotify(DichVuGame old) => false;
 }
 
-/// Khởi động một app game: mở kho lưu, khoá hướng dọc mặc định, dựng MaterialApp theo chủ đề TsuMIND.
+/// Khởi động một app game: mở kho lưu, khoá hướng dọc mặc định (trên điện thoại), dựng MaterialApp theo chủ đề TsuMIND.
 Future<void> chayGame({
   required ThongTinGame thongTin,
   required Widget Function(BuildContext) manDau,
@@ -71,8 +72,10 @@ Future<void> chayGame({
   CongCapNhat? cong,
 }) async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setPreferredOrientations(huong);
-  unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+  if (!laWindows) {
+    await SystemChrome.setPreferredOrientations(huong);
+    unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+  }
   AmThanh.nap();
   final n = noi ?? await NoiLuuSharedPreferences.mo();
   // Cổng cập nhật chỉ chạy ở app thật (chayGame); test dựng UngDungGame thẳng nên không gọi mạng.

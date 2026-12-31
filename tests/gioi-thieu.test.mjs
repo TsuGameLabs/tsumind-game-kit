@@ -2,11 +2,13 @@
 // mọi tham chiếu cục bộ trỏ tới tệp có thật trong bản dựng.
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { spawnSync } from 'node:child_process'
+import { createHash, generateKeyPairSync } from 'node:crypto'
 import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { ABI, TRAN_BYTE, dsTep, saiLech, tenApk } from '../tools/tai-apk.mjs'
+import { ABI, KIEU_APK, TRAN_BYTE, chiWindows, dsTep, saiLech, tenApk } from '../tools/tai-apk.mjs'
 import { dungSite, mienCua, sinhDanhMuc, sinhTrang } from '../tools/sinh-gioi-thieu.mjs'
 
 const DM = JSON.parse(readFileSync(new URL('../danh-muc.json', import.meta.url), 'utf8'))
@@ -42,7 +44,7 @@ for (const g of coApp) {
     kiemHtml(h)
     assert.equal(mienCua(g), `https://game.tsumind.com/${g.id}`)
     assert.ok(h.includes(`<link rel="canonical" href="https://game.tsumind.com/${g.id}/" />`))
-    assert.equal(g.app.trang_thai === 'sap-ra-mat', h.includes('Bản Android sắp ra mắt'))
+    assert.equal(g.app.trang_thai === 'sap-ra-mat', h.includes(`Bản ${chiWindows(g) ? 'Windows' : 'Android'} sắp ra mắt`))
     for (const x of g.app.anh) assert.ok(h.includes(`./anh/${x.tep}`))
   })
 }
@@ -51,7 +53,9 @@ test('ảnh chụp đúng khổ theo hướng màn hình của app', () => {
   for (const g of coApp) {
     const ngang = g.app.huong === 'ngang'
     const h = sinhTrang(g)
-    assert.equal(h.includes('gt-anh--ngang'), ngang, g.id)
+    const cuaSo = g.app.huong === 'cua-so'
+    assert.equal(h.includes('gt-anh--ngang'), ngang || cuaSo, g.id)
+    assert.equal(h.includes('width="1200" height="800"'), cuaSo, g.id)
     assert.equal(h.includes('width="1170" height="540"'), ngang, g.id)
   }
 })
@@ -115,7 +119,7 @@ test('không trang nào có liên kết hay địa chỉ dạng chữ tới GitH
 })
 
 test('APK: ghim đủ hai kiến trúc, đúng tên, dưới 25 MiB; nút tải trỏ /tai/ cùng tên miền', () => {
-  for (const g of coApp.filter(x => x.app.trang_thai === 'da-phat-hanh')) {
+  for (const g of coApp.filter(x => x.app.trang_thai === 'da-phat-hanh' && !chiWindows(x))) {
     assert.deepEqual(g.app.apk.map(t => t.abi), ABI, g.id)
     const h = sinhTrang(g)
     for (const t of g.app.apk) {
@@ -138,6 +142,57 @@ test('dựng site có --apk: thiếu tệp hoặc sai SHA-256 thì báo lỗi, k
   assert.match(loi[0], /SHA-256/)
   assert.deepEqual(readdirSync(join(dich, 'tai')), [])
   assert.equal(saiLech(dau, Buffer.alloc(3)).length, 2)
+})
+
+// Game chỉ Windows (ADR-0004): thử bằng bản ghim giả để không phụ thuộc đã phát hành hay chưa.
+const luyenGo = coApp.find(x => x.id === 'luyen-go-phim')
+const TEP_WIN = 'tsumind-luyen-go-phim_1.2.0_windows-x64-setup.exe'
+const daCoWindows = { ...luyenGo, app: { ...luyenGo.app, trang_thai: 'da-phat-hanh', phien_ban: '1.2.0', windows: [{ abi: 'x64', tep: TEP_WIN, byte: 12_300_000, sha256: 'a'.repeat(64) }] } }
+
+test('Luyện Gõ Phím chỉ Windows: trang và danh mục không còn chữ Android hay liên kết APK, bản Android cuối vẫn được phục vụ', () => {
+  assert.deepEqual(luyenGo.nen_tang, ['windows'])
+  for (const g of [luyenGo, daCoWindows]) assert.doesNotMatch(sinhTrang(g), /android(?!-chrome)|\.apk|chon-apk\.js/i)
+  const the = sinhDanhMuc().split('<li>').find(x => x.includes('./luyen-go-phim/'))
+  assert.match(the, /gt-the-nen-tang">Windows</)
+  const luuTru = dsTep(DM).filter(t => t.id === 'luyen-go-phim' && t.phienBan === '1.1.1')
+  assert.equal(luuTru.length, 6)
+  assert.ok(luuTru.some(t => t.tep === tenApk('luyen-go-phim', '1.1.1', 'arm64-v8a')))
+})
+
+test('trang Windows: nút tải cùng tên miền, có SHA-256 và nói rõ SmartScreen, không hướng dẫn tắt bảo vệ', () => {
+  const h = sinhTrang(daCoWindows)
+  kiemHtml(h)
+  assert.ok(h.includes(`href="/tai/${TEP_WIN}" download`))
+  assert.ok(h.includes('a'.repeat(64)))
+  assert.match(h, /SmartScreen/)
+  assert.doesNotMatch(h, /tắt SmartScreen|tắt Defender|sắp ra mắt|Vẫn chạy/i)
+})
+
+test('_headers: chỉ APK mang kiểu tệp Android, không đặt kiểu chung cho /tai/*', () => {
+  const nguon = mkdtempSync(join(tmpdir(), 'apk-'))
+  const dich = mkdtempSync(join(tmpdir(), 'site-game-'))
+  dungSite(dich, nguon)
+  const khoi = readFileSync(join(dich, '_headers'), 'utf8').split(/\n(?=\/)/).filter(k => k.includes(KIEU_APK))
+  assert.equal(khoi.length, dsTep(DM).filter(t => t.tep.endsWith('.apk')).length)
+  for (const k of khoi) assert.match(k, /^\/tai\/[^*\s]+\.apk\n/)
+})
+
+test('ký mô tả gói Windows: đúng tên, nền tảng, dung lượng, SHA-256; chạy lại bằng khoá khác khoá ghim thì dừng', () => {
+  const d = mkdtempSync(join(tmpdir(), 'ky-win-'))
+  const { privateKey, publicKey } = generateKeyPairSync('ed25519')
+  const pem = join(d, 'k.pem')
+  writeFileSync(pem, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600 })
+  const ghim = 'luyen-go-phim-updater-1:' + publicKey.export({ type: 'spki', format: 'der' }).subarray(-32).toString('base64url')
+  const goi = Buffer.from('MZ thử')
+  writeFileSync(join(d, TEP_WIN), goi)
+  const ky = g => spawnSync(process.execPath, [new URL('../tools/mo-ta-goi.mjs', import.meta.url).pathname, '--ky-windows', 'luyen-go-phim', '1.2.0', d, pem, g], { encoding: 'utf8' })
+  const r = ky(ghim)
+  assert.equal(r.status, 0, r.stderr)
+  const m = JSON.parse(readFileSync(join(d, 'tsumind-luyen-go-phim_1.2.0_update-windows-x64.json'), 'utf8'))
+  assert.equal(`${m.product} ${m.version} ${m.platform} ${m.arch} ${m.asset} ${m.size}`, `luyen-go-phim 1.2.0 windows x64 ${TEP_WIN} ${goi.length}`)
+  assert.equal(m.sha256, createHash('sha256').update(goi).digest('hex'))
+  assert.ok(existsSync(join(d, 'tsumind-luyen-go-phim_1.2.0_update-windows-x64.json.sig')))
+  assert.notEqual(ky('luyen-go-phim-updater-1:' + 'A'.repeat(43)).status, 0)
 })
 
 const nguCanh = {}
