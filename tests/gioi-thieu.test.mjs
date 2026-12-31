@@ -19,6 +19,10 @@ const NHAN_DIEN = [/<title>[^<]*\| TsuMIND<\/title>/, /<meta name="description" 
 
 function kiemHtml (h) {
   for (const mau of NHAN_DIEN) assert.match(h, mau)
+  // Chế độ nền (ECOSYSTEM_IDENTITY.md 4.1): HTML gốc Tối, script đồng bộ nằm sau theme-color và trước stylesheet đầu tiên.
+  assert.match(h, /<html[^>]*data-theme="dark"/)
+  assert.match(h, /<meta name="theme-color" content="#0A0A0A" \/>\s*<script src="[^"]*shared\/giao-dien\.js"><\/script>/)
+  assert.ok(h.indexOf('shared/giao-dien.js') < h.indexOf('rel="stylesheet"'))
   for (const m of h.matchAll(/<script\b([^>]*)>/gi)) assert.ok(/\ssrc=/i.test(m[1]) || /application\/ld\+json/.test(m[1]), 'script nội tuyến')
   assert.doesNotMatch(h, /<style\b|\sstyle=["']|\son[a-z]+=["']/i)
   assert.doesNotMatch(h, /type="module"|app\.js|game\.js/, 'còn mã chơi trên trình duyệt')
@@ -42,6 +46,46 @@ for (const g of coApp) {
     for (const x of g.app.anh) assert.ok(h.includes(`./anh/${x.tep}`))
   })
 }
+
+test('ảnh chụp đúng khổ theo hướng màn hình của app', () => {
+  for (const g of coApp) {
+    const ngang = g.app.huong === 'ngang'
+    const h = sinhTrang(g)
+    assert.equal(h.includes('gt-anh--ngang'), ngang, g.id)
+    assert.equal(h.includes('width="1170" height="540"'), ngang, g.id)
+  }
+})
+
+test('app có quyền mạng thì trang không được nói là không xin quyền mạng', () => {
+  const g = coApp.find(x => x.id === 'nuicam3d')
+  const h = sinhTrang(g)
+  assert.doesNotMatch(h, /không xin quyền truy cập mạng|hoàn toàn ngoại tuyến/)
+  assert.match(h, /kiểm tra và tải bản cập nhật/)
+})
+
+function moGiaoDien (luu, mayToi) {
+  const goc = {}; const meta = {}; const kho = new Map(luu ? [['tsudev-theme', luu]] : []) // TMNC-EXCEPTION: khoá chung, ECOSYSTEM_IDENTITY.md 4.1
+  const nghe = []
+  const may = { matches: mayToi, addEventListener: (_, f) => nghe.push(f) }
+  runInNewContext(readFileSync(new URL('../trang/_chung/giao-dien.js', import.meta.url), 'utf8'), {
+    window: { matchMedia: () => may, addEventListener () {} },
+    localStorage: { getItem: k => kho.get(k) ?? null, setItem: (k, v) => kho.set(k, v) },
+    document: { documentElement: { setAttribute: (k, v) => { goc[k] = v } }, querySelector: () => ({ setAttribute: (k, v) => { meta[k] = v } }), addEventListener () {} }
+  })
+  return { goc, meta, doiMay: v => { may.matches = v; nghe.forEach(f => f()) } }
+}
+
+test('chế độ giao diện: mặc định theo hệ thống và đổi ngay, lựa chọn đã lưu thắng, warm cũ thành Sáng', () => {
+  const he = moGiaoDien(null, true)
+  assert.equal(he.goc['data-theme'], 'dark')
+  assert.equal(he.meta.content, '#0A0A0A')
+  he.doiMay(false)
+  assert.equal(he.goc['data-theme'], 'light')
+  assert.equal(he.meta.content, '#EEF1F5')
+  assert.equal(moGiaoDien('dark', false).goc['data-theme'], 'dark')
+  assert.equal(moGiaoDien('light', true).goc['data-theme'], 'light')
+  assert.equal(moGiaoDien('warm', true).goc['data-theme'], 'light')
+})
 
 test('dựng site: đủ tài sản, mọi tham chiếu cục bộ trong HTML trỏ tới tệp có thật', () => {
   const dich = mkdtempSync(join(tmpdir(), 'site-game-'))

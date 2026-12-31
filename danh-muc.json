@@ -332,7 +332,7 @@
       "id": "luyen-go-phim",
       "ten": "Luyện Gõ Phím",
       "the_loai": "Công cụ luyện tập",
-      "mo_ta": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ dự án mã nguồn mở giấy phép MIT.",
+      "mo_ta": "Luyện gõ phím ngoại tuyến: đo WPM, độ chính xác, theo dõi tiến bộ cục bộ. Phát triển từ một dự án theo giấy phép MIT.",
       "repo": "TsuGameLabs/tsumind-luyen-go-phim",
       "thu_muc": "tsumind-luyen-go-phim",
       "kieu": "spa-vite",
@@ -410,7 +410,7 @@
       "id": "nuicam3d",
       "ten": "Núi Cấm 3D",
       "the_loai": "Trò chơi thế giới mở 3D",
-      "mo_ta": "Tham quan xã Núi Cấm trong thế giới 3D (three.js + Rapier), có studio World Editor riêng.",
+      "mo_ta": "Khám phá Núi Cấm trong thế giới 3D dựng từ địa hình thật: đi bộ, lái xe, đi cáp treo, ghé hồ Thủy Liêm và những ngôi chùa quanh núi.",
       "repo": "TsuGameLabs/tsumind-nuicam3d",
       "thu_muc": "tsumind-nuicam3d",
       "kieu": "vite-three-workers",
@@ -424,8 +424,50 @@
       },
       "hang": "A",
       "nen_tang": [
-        "web"
-      ]
+        "android"
+      ],
+      "app": {
+        "android_id": "com.tsumind.nuicam3d",
+        "trang_thai": "sap-ra-mat",
+        "phien_ban": "0.94.0",
+        "android_toi_thieu": "7.0",
+        "mau": "#0f172a",
+        "huong": "ngang",
+        "mang": "Chơi không cần mạng; chỉ dùng mạng để kiểm tra và tải bản cập nhật",
+        "rieng_tu": "App chỉ dùng mạng để kiểm tra và tải bản cập nhật từ TsuMIND. Không có tài khoản, không quảng cáo và không thu thập dữ liệu cá nhân.",
+        "anh": [
+          {
+            "tep": "1-chua-khmer.webp",
+            "mo_ta": "Ngôi chùa Khmer giữa ruộng lúa dưới chân núi"
+          },
+          {
+            "tep": "2-ho-thuy-liem.webp",
+            "mo_ta": "Bên hồ Thủy Liêm trên núi Cấm"
+          },
+          {
+            "tep": "3-lai-xe.webp",
+            "mo_ta": "Lái xe trên đường tỉnh 948"
+          }
+        ],
+        "tinh_nang": [
+          [
+            "Địa hình thật",
+            "Núi, đường và hồ nước dựng từ dữ liệu độ cao và bản đồ của vùng Núi Cấm, An Giang."
+          ],
+          [
+            "Đi bộ, lái xe, cáp treo",
+            "Tự do đi khắp nơi, hoặc chọn một địa danh để tới ngay."
+          ],
+          [
+            "Ngày, đêm và thời tiết",
+            "Đổi giờ trong ngày và thời tiết để ngắm cùng một nơi theo nhiều vẻ."
+          ],
+          [
+            "Vừa với máy của bạn",
+            "Tự chọn mức đồ hoạ theo sức máy; có thể đổi lại trong phần cài đặt."
+          ]
+        ]
+      }
     }
   ]
 }
