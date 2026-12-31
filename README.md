@@ -8,7 +8,7 @@ sản thương hiệu và chèn nhận diện TsuMIND.
 Một sản phẩm của [TsuMIND](https://tsumind.com) (thương hiệu trò chơi: TsuGameLabs).
 
 - **Hạng sản phẩm**: C - công cụ nội bộ, ngoại tuyến (`AUTH_AND_ACCOUNT.md` mục 1). Không phát hành ra người dùng.
-- **Repo**: `TsuGameLabs/tsumind-game-kit` (private).
+- **Repo**: `TsuGameLabs/tsumind-game-kit` (công khai, xem ADR-0005 mục 2.5).
 
 ## Kiến trúc
 
@@ -25,16 +25,16 @@ Một sản phẩm của [TsuMIND](https://tsumind.com) (thương hiệu trò ch
 
 Thư mục máy trùng tên repo trên GitHub (`~/projects/<owner>/<repo>`, ADR-0049) - công cụ luôn đọc `thu_muc`.
 
-1. **Mỗi game một repo private**, vòng đời riêng (phiên bản, phát hành, tên miền `<nhan_mien>.<mien.hien_hanh>`).
-   Không monorepo: quyền truy cập, lịch sử, rủi ro rò rỉ cô lập theo từng game.
+1. **Mỗi game một repo công khai**, vòng đời riêng (phiên bản, phát hành, tên miền `<nhan_mien>.<mien.hien_hanh>`).
+   Không monorepo: quyền truy cập, lịch sử, phát hành cô lập theo từng game.
 2. **Độc lập**: game không gọi API, không dùng chung DB / phiên / build với hệ thống nào khác; nơi khác tích hợp bằng
    LIÊN KẾT. Cổng kiểm `kiem-tra` chặn dấu vết hệ thống cũ quay lại.
 3. **Webapp tĩnh, hạng C, dữ liệu D0** cho tới khi một game thật sự cần máy chủ (khi đó máy chủ thuộc repo game đó và
    game lên hạng A theo `AUTH_AND_ACCOUNT.md`).
 4. **Hai tầng quy ước, đều đồng bộ một chiều**: bộ quy ước TsuMIND (`.standards/`, từ `tsumind-org/tsumind-standards`,
    ghim nhãn) và khung game (`khung/` của repo này, qua `tools/dong-bo-khung.mjs`).
-5. **Bảo mật nhiều lớp**: org gói Free nên repo private KHÔNG có secret scanning, push protection, ruleset. Lớp chặn:
-   hook pre-commit (gitleaks + `check-standards.sh` + `kiem-tra`) + CI (gitleaks binary ghim sha256) + CSP nghiêm.
+5. **Bảo mật nhiều lớp**: repo công khai nên mọi thứ đã đẩy lên coi như ai cũng đọc được; secret scanning và push protection của
+   GitHub đã bật. Lớp chặn trước khi đẩy: hook pre-commit (gitleaks + `check-standards.sh` + `kiem-tra`) + CI (gitleaks binary ghim sha256) + CSP nghiêm.
 
 ## Nội dung
 
@@ -59,7 +59,7 @@ Thư mục máy trùng tên repo trên GitHub (`~/projects/<owner>/<repo>`, ADR-
 cd ~/projects/TsuGameLabs
 KIT=<thu_muc game-kit>; ID=<id>; DIR=<thu_muc game mới>
 # 1. thêm mục vào $KIT/danh-muc.json ("thu_muc", "nhan_mien", "khung_dong_bo": true)
-git clone --filter=blob:none https://github.com/TsuGameLabs/$DIR.git && mkdir -p $DIR/web   # repo Private tạo trên GitHub trước; đặt game vào web/
+git clone --filter=blob:none https://github.com/TsuGameLabs/$DIR.git && mkdir -p $DIR/web   # repo Public tạo trên GitHub trước; đặt game vào web/
 python3 -I $KIT/tools/tao-tep-repo.py $ID                     # CSP chặt: không mã / kiểu nội tuyến
 node $KIT/tools/dong-bo-khung.mjs --apply
 python3 -I $KIT/tools/chuan-hoa-tsumind.py $ID
@@ -69,7 +69,7 @@ SHARP_DIR=<node_modules có sharp> node $KIT/tools/sinh-thuong-hieu.mjs nuicam3d
 cd $DIR && mkdir -p scripts && cp ../$KIT/.standards/scripts/sync-standards.sh scripts/ \
   && ./scripts/sync-standards.sh --ref <nhãn mới nhất>
 npm run prepare && npm run kiem-tra && npm run check-standards
-gh repo create TsuGameLabs/tsumind-$ID --private --source . --push \
+gh repo create TsuGameLabs/tsumind-$ID --public --source . --push \
   --description "<một câu tiếng Việt> | <mien.hien_hanh>" --homepage https://<mien.hien_hanh>
 gh repo edit TsuGameLabs/tsumind-$ID --add-topic tsumind,game
 ```
@@ -127,15 +127,14 @@ node tools/sinh-gioi-thieu.mjs --site dist/game --apk dist/apk   # dựng site; 
 | --- | --- |
 | `site` | `mien` (`game.tsumind.com`), `ten`, `mo_ta` của trang danh mục |
 | `nen_tang` | nơi phát hành: `android`, `windows`, `web` |
-| `app.trang_thai` | `sap-ra-mat` (hiện "Bản Android/Windows sắp ra mắt") hoặc `da-phat-hanh` (cần `apk`, `windows` hoặc `play_url`) |
+| `app.trang_thai` | `sap-ra-mat` (hiện "Bản Android sắp ra mắt") hoặc `da-phat-hanh` (cần `apk` hoặc `play_url`) |
 | `app.android_id`, `phien_ban`, `android_toi_thieu`, `mau` | thông tin app, màu nhận diện (trùng `mauNhan` trong `main.dart`) |
 | `app.apk[]` | `{abi, tep, byte, sha256}`, đủ `arm64-v8a` và `armeabi-v7a`; ghi bằng `tools/tai-apk.mjs --cap-nhat`, không gõ tay. Trang tải từ `/tai/<tep>` cùng tên miền; `trang/_chung/chon-apk.js` chọn tệp theo thiết bị |
 | `app.mo_ta[]` | `{tep, byte, sha256}` - mô tả gói có chữ ký cho nút "Cập nhật ngay" (`docs/PHAT_HANH.md` 2.3); do `--cap-nhat` ghi, chỉ có từ bản đã ghim khoá updater |
 | `app.anh[]` | `{tep, mo_ta}` - ảnh ở `trang/<id>/anh/` |
 | `app.tinh_nang[]` | `[tiêu đề, mô tả]` |
-| `app.windows[]` | như `app.apk[]` cho game chỉ Windows (ADR-0004): một bộ cài `x64` |
-| `app.luu_tru` | bản cuối của nền tảng đã dừng: vẫn phục vụ ở `/tai/`, không hiện trên trang |
-| `app.huong` | khổ ảnh: bỏ trống (điện thoại dọc), `ngang`, `cua-so` (cửa sổ máy tính 1200x800) |
+| `app.windows` | bản Windows của game (ADR-0005), có `trang_thai`, `phien_ban` riêng; `tep[]` (một bộ cài `x64`) và `mo_ta[]` như của Android, `anh[]` khổ 1200x800 tên `windows-*`. Các trường còn lại của `app` là của Android |
+| `app.huong` | khổ ảnh Android: bỏ trống (điện thoại dọc) hoặc `ngang` |
 
 ## Triển khai (Cloudflare Pages)
 

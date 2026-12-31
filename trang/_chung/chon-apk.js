@@ -53,7 +53,18 @@
   }
 
   // Đổi kết quả nhận diện thành trạng thái trang. Tách khỏi DOM để kiểm thử được.
-  function noiDung (kq, toiThieu, diaChi) {
+  // windows: 'da-co' | 'sap-co' khi trò chơi có cả bản Windows, bỏ trống khi chỉ có Android.
+  function noiDung (kq, toiThieu, diaChi, windows) {
+    if (kq.he === 'Windows' && windows) {
+      return {
+        kieu: windows === 'da-co' ? 'ho-tro' : 'khong-ho-tro',
+        tin: (windows === 'da-co' ? 'Bạn đang dùng Windows: hãy chọn bản cài cho Windows ở ngay bên dưới.' : 'Bạn đang dùng Windows. Bản cài cho Windows sắp ra mắt.') +
+          ' Bản Android dành cho điện thoại, máy tính bảng chạy Android ' + toiThieu + ' trở lên.',
+        tep: '64',
+        chepSang: true,
+        anNut: true
+      }
+    }
     if (kq.he !== 'android') {
       var tin = kq.he === 'thiết bị này'
         ? 'Trò chơi hiện chỉ có bản cho điện thoại, máy tính bảng Android. Tệp cài đặt chưa được phổ biến đến thiết bị bạn đang dùng.'
@@ -76,7 +87,7 @@
   }
 
   function ve (khoi, kq) {
-    var nd = noiDung(kq, khoi.getAttribute('data-android-toi-thieu'), khoi.getAttribute('data-dia-chi'))
+    var nd = noiDung(kq, khoi.getAttribute('data-android-toi-thieu'), khoi.getAttribute('data-dia-chi'), khoi.getAttribute('data-windows'))
     var chon = function (t) { return khoi.querySelector('[data-tai="' + t + '"]') }
     var chinh = chon('chinh')
     var khac = chon('khac')
@@ -90,7 +101,7 @@
     tin.textContent = nd.tin
     tin.hidden = false
     khoi.setAttribute('data-kieu', nd.kieu)
-    var khong = nd.kieu === 'khong-ho-tro'
+    var khong = nd.kieu === 'khong-ho-tro' || nd.anNut === true
     chinh.hidden = khong
     khac.hidden = khong
     chon('chep').hidden = !(khong && nd.chepSang)

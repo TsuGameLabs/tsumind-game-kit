@@ -11,12 +11,12 @@
 // node tools/sinh-gioi-thieu.mjs --in id              -> in HTML trang một game ra stdout (xem thử)
 //
 // Ảnh app: <repo>/app/tool/anh/<tep>.png (sinh bằng `cd app && flutter test --update-goldens tool/chup_anh_test.dart`),
-// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP đúng khổ của app.huong bằng Python Pillow (`python3 -I`).
+// hoặc ảnh chụp màn hình thật <thư mục>/<id>/<tep>.png khi có --nguon. --lay-anh thu về WebP đúng khổ (app.huong, app.windows.anh) bằng Python Pillow (`python3 -I`).
 import { appendFileSync, cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { execFileSync } from 'node:child_process'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { KIEU_APK, chiWindows, dsTep, saiLech } from './tai-apk.mjs'
+import { KIEU_APK, dsTep, saiLech } from './tai-apk.mjs'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const DM = JSON.parse(readFileSync(join(GOC, 'danh-muc.json'), 'utf8'))
@@ -31,8 +31,13 @@ export function mienCua (g) {
   return `https://${SITE.mien}/${g.id}`
 }
 
-// Khổ ảnh chụp trên trang theo app.huong: điện thoại dọc (mặc định), điện thoại 'ngang', cửa sổ máy tính 'cua-so'.
-const khoAnh = a => ({ ngang: [1170, 540], 'cua-so': [1200, 800] })[a.huong] ?? [540, 1170]
+// Khổ ảnh chụp: điện thoại dọc (mặc định), điện thoại 'ngang' (app.huong), cửa sổ máy tính 'cua-so' (app.windows.anh).
+const KHO = { doc: [540, 1170], ngang: [1170, 540], 'cua-so': [1200, 800] }
+const boAnh = a => [
+  { huong: a.huong ?? 'doc', anh: a.anh || [], ten: a.windows?.anh ? 'Ảnh chụp trên Android' : 'Ảnh chụp app' },
+  { huong: 'cua-so', anh: a.windows?.anh || [], ten: 'Ảnh chụp trên Windows' }
+].filter(b => b.anh.length)
+const tepAnh = a => boAnh(a).flatMap(b => b.anh.map(x => ({ ...x, kho: KHO[b.huong] })))
 
 const mb = byte => (byte / 1e6).toFixed(1).replace('.', ',') + ' MB'
 
@@ -48,7 +53,7 @@ function khoiTai (g) {
   const t32 = tep('armeabi-v7a')
   const toiThieu = thoat(a.android_toi_thieu)
   const diaChi = `${SITE.mien}/${g.id}`
-  return `<div class="gt-tai" data-tai-app data-android-toi-thieu="${toiThieu}" data-dia-chi="${diaChi}" data-tep-64="${thoat(t64.url)}" data-mb-64="${mb(t64.byte)}" data-tep-32="${thoat(t32.url)}" data-mb-32="${mb(t32.byte)}">
+  return `<div class="gt-tai" data-tai-app data-android-toi-thieu="${toiThieu}" data-dia-chi="${diaChi}"${a.windows ? ` data-windows="${a.windows.tep ? 'da-co' : 'sap-co'}"` : ''} data-tep-64="${thoat(t64.url)}" data-mb-64="${mb(t64.byte)}" data-tep-32="${thoat(t32.url)}" data-mb-32="${mb(t32.byte)}">
           <a class="gt-nut" data-tai="chinh" href="${thoat(t64.url)}" download>Tải tệp APK</a>
           <p class="gt-ghi-chu">Android ${toiThieu} trở lên · phiên bản ${thoat(a.phien_ban)} · <span data-tai="mb">${mb(t64.byte)}</span></p>
           <p class="gt-tin" data-tai="tin" role="status" hidden></p>
@@ -86,22 +91,22 @@ ${g.app.apk.map(t => `          <li>${thoat(t.tep)}<br /><code>${thoat(t.sha256)
 `
 }
 
-// Khối tải và hướng dẫn cài bản Windows (ADR-0004). Bộ cài chưa có chữ ký Authenticode nên nói thẳng cảnh báo SmartScreen
+// Khối tải và hướng dẫn cài bản Windows (ADR-0004, ADR-0005). Bộ cài chưa có chữ ký Authenticode nên nói thẳng cảnh báo SmartScreen
 // (DISTRIBUTION_TRUST 1.1); không hướng dẫn tắt lớp bảo vệ nào của Windows.
 const WINDOWS_TOI_THIEU = 'Windows 10 hoặc 11, 64-bit'
 
 function khoiTaiWindows (g) {
-  const [t] = g.app.windows
+  const [t] = g.app.windows.tep
   return `<div class="gt-tai">
           <a class="gt-nut" href="/tai/${thoat(t.tep)}" download>Tải bản cài cho Windows</a>
-          <p class="gt-ghi-chu">${WINDOWS_TOI_THIEU} · phiên bản ${thoat(g.app.phien_ban)} · ${mb(t.byte)}</p>
+          <p class="gt-ghi-chu">${WINDOWS_TOI_THIEU} · phiên bản ${thoat(g.app.windows.phien_ban)} · ${mb(t.byte)}</p>
         </div>`
 }
 
 function huongDanCaiWindows (g) {
-  const [t] = g.app.windows
+  const [t] = g.app.windows.tep
   return `
-    <section class="gt-cai" id="cach-cai">
+    <section class="gt-cai" id="cach-cai-windows">
       <h2>Cách cài trên Windows</h2>
       <ol>
         <li>Bấm <strong>Tải bản cài cho Windows</strong>.</li>
@@ -133,24 +138,27 @@ export function sinhTrang (g) {
   const ten = thoat(g.ten)
   const moTa = thoat(g.mo_ta)
   const daPhatHanh = a.trang_thai === 'da-phat-hanh'
-  const win = chiWindows(g)
-  const coWin = win && daPhatHanh && a.windows?.length > 0
+  const coWin = a.windows?.trang_thai === 'da-phat-hanh' && a.windows.tep?.length > 0
   const nut = []
   if (daPhatHanh && a.play_url) nut.push(`<a class="gt-nut" href="${thoat(a.play_url)}" rel="noopener">Tải trên Google Play</a>`)
   const coApk = daPhatHanh && a.apk?.length > 0
-  if (!daPhatHanh) nut.push(`<span class="gt-sap">Bản ${win ? 'Windows' : 'Android'} sắp ra mắt</span>`)
-  const ghiChu = win
-    ? `Phần mềm cài đặt cho ${WINDOWS_TOI_THIEU}, chạy không cần mạng. Nút tải sẽ có ở đây khi bản đầu tiên phát hành.`
-    : daPhatHanh
+  if (!daPhatHanh) nut.push(`<span class="gt-sap">Bản Android sắp ra mắt</span>`)
+  const ghiChu = daPhatHanh
     ? `Android ${thoat(a.android_toi_thieu)} trở lên · phiên bản ${thoat(a.phien_ban)}`
     : `App cài đặt cho Android ${thoat(a.android_toi_thieu)} trở lên, chơi không cần mạng. Nút tải sẽ có ở đây khi bản đầu tiên phát hành.`
-  const [rong, cao] = khoAnh(a)
-  const anh = (a.anh || []).map((x, i) => `        <li>
+  const anh = boAnh(a).map((b, k) => `
+    <section class="gt-anh${{ ngang: ' gt-anh--ngang', 'cua-so': ' gt-anh--ngang gt-anh--cua-so' }[b.huong] ?? ''}" aria-label="${b.ten}">
+      <h2>${b.ten}</h2>
+      <ul>
+${b.anh.map((x, i) => `        <li>
           <figure>
-            <img src="./anh/${thoat(x.tep)}" alt="${thoat(x.mo_ta)}" width="${rong}" height="${cao}" loading="${i < 2 ? 'eager' : 'lazy'}" decoding="async" />
+            <img src="./anh/${thoat(x.tep)}" alt="${thoat(x.mo_ta)}" width="${KHO[b.huong][0]}" height="${KHO[b.huong][1]}" loading="${k === 0 && i < 2 ? 'eager' : 'lazy'}" decoding="async" />
             <figcaption>${thoat(x.mo_ta)}</figcaption>
           </figure>
-        </li>`).join('\n')
+        </li>`).join('\n')}
+      </ul>
+    </section>
+`).join('')
   const tinhNang = (a.tinh_nang || []).map(([t, m]) => `        <li>
           <h3>${thoat(t)}</h3>
           <p>${thoat(m)}</p>
@@ -166,7 +174,6 @@ export function sinhTrang (g) {
     inLanguage: 'vi',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
     publisher: { '@type': 'Organization', name: 'TsuMIND' },
-    ...(coWin && { softwareVersion: a.phien_ban, fileSize: mb(a.windows[0].byte), downloadUrl: `https://${SITE.mien}/tai/${a.windows[0].tep}` }),
     ...(coApk && { softwareVersion: a.phien_ban, fileSize: mb(a.apk[0].byte), downloadUrl: `https://${SITE.mien}/tai/${a.apk[0].tep}` }),
     url
   }).replace(/</g, '\\u003c')
@@ -211,21 +218,19 @@ export function sinhTrang (g) {
         <p class="gt-the-loai">${thoat(g.the_loai)} · TsuGameLabs</p>
         <h1>${ten}</h1>
         <p class="gt-mo-ta">${moTa}</p>
-${nut.length || !(coApk || coWin) ? `        <div class="gt-tai">
-          ${nut.join('\n          ')}${coApk || coWin ? '' : `
+${nut.length || !coApk ? `        <div class="gt-tai">
+          ${nut.join('\n          ')}${coApk ? '' : `
           <p class="gt-ghi-chu">${ghiChu}</p>`}
         </div>
-` : ''}${coApk || coWin ? `        ${coWin ? khoiTaiWindows(g) : khoiTai(g)}
+` : ''}${coApk ? `        ${khoiTai(g)}
+` : ''}${coWin ? `        ${khoiTaiWindows(g)}
+` : a.windows ? `        <div class="gt-tai">
+          <span class="gt-sap">Bản Windows sắp ra mắt</span>
+          <p class="gt-ghi-chu">Phần mềm cài đặt cho ${WINDOWS_TOI_THIEU}, chạy không cần mạng.</p>
+        </div>
 ` : ''}      </div>
     </header>
-${coApk ? huongDanCai(g) : coWin ? huongDanCaiWindows(g) : ''}${anh ? `
-    <section class="gt-anh${a.huong === 'ngang' ? ' gt-anh--ngang' : a.huong === 'cua-so' ? ' gt-anh--ngang gt-anh--cua-so' : ''}" aria-label="Ảnh chụp app">
-      <h2>Ảnh chụp app</h2>
-      <ul>
-${anh}
-      </ul>
-    </section>
-` : ''}
+${coApk ? huongDanCai(g) : ''}${coWin ? huongDanCaiWindows(g) : ''}${anh}
     <section class="gt-tinh-nang">
       <h2>Có gì trong app</h2>
       <ul>
@@ -238,7 +243,7 @@ ${tinhNang}
         <h2>Thông tin</h2>
         <dl>
           <dt>Nền tảng</dt><dd>${thoat(nenTang)}</dd>
-${coWin ? `          <dt>Dung lượng tải</dt><dd>${mb(a.windows[0].byte)}</dd>\n` : ''}${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
+${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}${coWin ? `          <dt>Dung lượng bản Windows</dt><dd>${mb(a.windows.tep[0].byte)}</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
           <dt>Mạng</dt><dd>${thoat(a.mang || 'Chơi không cần mạng; chỉ dùng mạng để kiểm tra và tải bản cập nhật')}</dd>
           <dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd>
         </dl>
@@ -246,7 +251,7 @@ ${coWin ? `          <dt>Dung lượng tải</dt><dd>${mb(a.windows[0].byte)}</d
       <section>
         <h2>Quyền riêng tư</h2>
         <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật. Không có tài khoản, không quảng cáo, không thu thập dữ liệu cá nhân.')}</p>
-        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${win ? 'gỡ ứng dụng vẫn giữ lại, xoá được trong Cài đặt của ứng dụng' : 'gỡ app là xoá hết'}.</p>
+        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>
       </section>
     </div>
   </main>
@@ -382,7 +387,7 @@ export function dungSite (dich, thuMucApk) {
   writeFileSync(join(dich, 'index.html'), sinhDanhMuc())
   for (const g of DM.games.filter(x => x.app)) {
     const nguon = join(TRANG, g.id)
-    for (const t of ['logo.png', 'og-image.png', ...(g.app.anh || []).map(x => `anh/${x.tep}`)]) {
+    for (const t of ['logo.png', 'og-image.png', ...tepAnh(g.app).map(x => `anh/${x.tep}`)]) {
       if (!existsSync(join(nguon, t))) loi.push(`trang/${g.id}/${t}: thiếu (node tools/sinh-gioi-thieu.mjs --lay-anh --chi ${g.id})`)
     }
     mkdirSync(join(dich, g.id), { recursive: true })
@@ -398,12 +403,13 @@ function layAnh (g, nguonThat) {
   const dich = join(TRANG, g.id)
   mkdirSync(join(dich, 'anh'), { recursive: true })
   const nguonAnh = nguonThat ? join(nguonThat, g.id) : join(repo, 'app/tool/anh')
-  for (const x of g.app.anh || []) {
+  const ds = tepAnh(g.app)
+  for (const x of ds) {
     const png = join(nguonAnh, x.tep.replace(/\.webp$/, '.png'))
     if (!existsSync(png)) { console.error(`${g.id}: thiếu ${png}` + (nguonThat ? '' : ' - chạy chup_anh_test.dart ở app/ của repo đó')); process.exitCode = 1; continue }
-    execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((int(sys.argv[3]),int(sys.argv[4])),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep), ...khoAnh(g.app).map(String)])
+    execFileSync('python3', ['-I', '-c', 'import sys\nfrom PIL import Image\nImage.open(sys.argv[1]).convert("RGB").resize((int(sys.argv[3]),int(sys.argv[4])),Image.LANCZOS).save(sys.argv[2],"WEBP",quality=80,method=6)', png, join(dich, 'anh', x.tep), ...x.kho.map(String)])
   }
-  for (const t of readdirSync(join(dich, 'anh'))) if (!(g.app.anh || []).some(x => x.tep === t)) rmSync(join(dich, 'anh', t))
+  for (const t of readdirSync(join(dich, 'anh'))) if (!ds.some(x => x.tep === t)) rmSync(join(dich, 'anh', t))
   // Logo + og-image: repo còn web/ ⇒ web/; spa-vite ⇒ client/public/; nuicam3d ⇒ public/. Repo đã gỡ web/ (ADR-0003 mục 4.4) mà không còn nguồn nào ⇒
   // giữ bản đã có ở trang/<id>/ và BÁO (không lặng lẽ bỏ qua); chưa có bản nào ⇒ lỗi, thoát 1.
   const tim = t => ['web', 'client/public', 'public'].map(d => join(repo, d, t)).find(f => existsSync(f))
@@ -448,8 +454,9 @@ function main () {
   if (thamSo.includes('--check-anh')) {
     let lech = 0
     for (const g of DM.games.filter(x => x.app)) {
-      for (const x of g.app.anh || []) if (!existsSync(join(TRANG, g.id, 'anh', x.tep))) { console.log(`${g.id}: thiếu trang/${g.id}/anh/${x.tep}`); lech++ }
-      const thua = existsSync(join(TRANG, g.id, 'anh')) ? readdirSync(join(TRANG, g.id, 'anh')).filter(t => !(g.app.anh || []).some(x => x.tep === t)) : []
+      const ds = tepAnh(g.app)
+      for (const x of ds) if (!existsSync(join(TRANG, g.id, 'anh', x.tep))) { console.log(`${g.id}: thiếu trang/${g.id}/anh/${x.tep}`); lech++ }
+      const thua = existsSync(join(TRANG, g.id, 'anh')) ? readdirSync(join(TRANG, g.id, 'anh')).filter(t => !ds.some(x => x.tep === t)) : []
       for (const t of thua) { console.log(`${g.id}: ảnh thừa trang/${g.id}/anh/${t} (không có trong danh-muc.json)`); lech++ }
     }
     if (lech) process.exit(1)

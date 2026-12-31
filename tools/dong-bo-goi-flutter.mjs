@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Đồng bộ gói Flutter dùng chung goi/tsumind_game_kit/ sang app/goi/tsumind_game_kit/ của mọi repo game đã có app/pubspec.yaml
-// (ADR-0002). Repo game riêng tư nên không dùng git dependency chéo repo trong CI: chép một chiều như khung web.
+// (ADR-0002). Không dùng git dependency chéo repo: mỗi repo game tự dựng được đúng bản đã ghim, chép một chiều như khung web.
 // node tools/dong-bo-goi-flutter.mjs --check   -> liệt kê tệp lệch/thừa, thoát 1 nếu lệch
 // node tools/dong-bo-goi-flutter.mjs --apply   -> ghi đè + gỡ tệp thừa trong bản sao (sau đó commit ở từng repo game)
 // Bỏ qua tệp sinh ra (.dart_tool/, build/, pubspec.lock, .flutter-plugins*). Ghi NGUON.txt = commit game-kit đã chép.

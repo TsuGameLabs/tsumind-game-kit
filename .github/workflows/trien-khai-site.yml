@@ -37,8 +37,8 @@ jobs:
   # ==========================================================================
   # CỔNG 1: không triển khai mã chưa qua CI.
   #
-  # Ở repo này job này là cổng THẬT, không phải lớp phòng xa: org TsuGameLabs ở gói GitHub Free, repo riêng tư nên KHÔNG có ruleset
-  # hay branch protection (API trả 403 "Upgrade to GitHub Pro", đo 25/12/2026). Hai ngã vào workflow:
+  # Ở repo này job này là cổng THẬT, không phải lớp phòng xa: repo chưa đặt ruleset nào cho `main` (đo 01/01/2027; repo đã công khai
+  # nên đặt được miễn phí). Hai ngã vào workflow:
   #
   # - `push` vào `main`: CI và lượt deploy khởi động CÙNG LÚC, nên không chờ thì deploy gần như luôn về đích trước CI; và không có
   #   ruleset nào bảo đảm cây mã vào `main` đã qua CI.

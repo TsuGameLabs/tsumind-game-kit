@@ -8,7 +8,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFile
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { ABI, KIEU_APK, TRAN_BYTE, chiWindows, dsTep, saiLech, tenApk } from '../tools/tai-apk.mjs'
+import { ABI, KIEU_APK, TRAN_BYTE, dsTep, ghimNenTang, saiLech, tenApk } from '../tools/tai-apk.mjs'
 import { dungSite, mienCua, sinhDanhMuc, sinhTrang } from '../tools/sinh-gioi-thieu.mjs'
 
 const DM = JSON.parse(readFileSync(new URL('../danh-muc.json', import.meta.url), 'utf8'))
@@ -44,7 +44,7 @@ for (const g of coApp) {
     kiemHtml(h)
     assert.equal(mienCua(g), `https://game.tsumind.com/${g.id}`)
     assert.ok(h.includes(`<link rel="canonical" href="https://game.tsumind.com/${g.id}/" />`))
-    assert.equal(g.app.trang_thai === 'sap-ra-mat', h.includes(`Bản ${chiWindows(g) ? 'Windows' : 'Android'} sắp ra mắt`))
+    assert.equal(g.app.trang_thai === 'sap-ra-mat', h.includes('Bản Android sắp ra mắt'))
     for (const x of g.app.anh) assert.ok(h.includes(`./anh/${x.tep}`))
   })
 }
@@ -53,7 +53,7 @@ test('ảnh chụp đúng khổ theo hướng màn hình của app', () => {
   for (const g of coApp) {
     const ngang = g.app.huong === 'ngang'
     const h = sinhTrang(g)
-    const cuaSo = g.app.huong === 'cua-so'
+    const cuaSo = Boolean(g.app.windows?.anh)
     assert.equal(h.includes('gt-anh--ngang'), ngang || cuaSo, g.id)
     assert.equal(h.includes('width="1200" height="800"'), cuaSo, g.id)
     assert.equal(h.includes('width="1170" height="540"'), ngang, g.id)
@@ -119,7 +119,7 @@ test('không trang nào có liên kết hay địa chỉ dạng chữ tới GitH
 })
 
 test('APK: ghim đủ hai kiến trúc, đúng tên, dưới 25 MiB; nút tải trỏ /tai/ cùng tên miền', () => {
-  for (const g of coApp.filter(x => x.app.trang_thai === 'da-phat-hanh' && !chiWindows(x))) {
+  for (const g of coApp.filter(x => x.app.trang_thai === 'da-phat-hanh')) {
     assert.deepEqual(g.app.apk.map(t => t.abi), ABI, g.id)
     const h = sinhTrang(g)
     for (const t of g.app.apk) {
@@ -144,28 +144,51 @@ test('dựng site có --apk: thiếu tệp hoặc sai SHA-256 thì báo lỗi, k
   assert.equal(saiLech(dau, Buffer.alloc(3)).length, 2)
 })
 
-// Game chỉ Windows (ADR-0004): thử bằng bản ghim giả để không phụ thuộc đã phát hành hay chưa.
+// Game có cả Android và Windows (ADR-0005): thử bằng bản ghim giả để không phụ thuộc đã phát hành hay chưa.
 const luyenGo = coApp.find(x => x.id === 'luyen-go-phim')
 const TEP_WIN = 'tsumind-luyen-go-phim_1.2.0_windows-x64-setup.exe'
-const daCoWindows = { ...luyenGo, app: { ...luyenGo.app, trang_thai: 'da-phat-hanh', phien_ban: '1.2.0', windows: [{ abi: 'x64', tep: TEP_WIN, byte: 12_300_000, sha256: 'a'.repeat(64) }] } }
+const winApp = w => ({ ...luyenGo, app: { ...luyenGo.app, windows: { ...luyenGo.app.windows, ...w } } })
+const daCoWindows = winApp({ trang_thai: 'da-phat-hanh', phien_ban: '1.2.0', tep: [{ abi: 'x64', tep: TEP_WIN, byte: 12_300_000, sha256: 'a'.repeat(64) }] })
+const chuaCoWindows = winApp({ trang_thai: 'sap-ra-mat', tep: undefined, mo_ta: undefined })
 
-test('Luyện Gõ Phím chỉ Windows: trang và danh mục không còn chữ Android hay liên kết APK, bản Android cuối vẫn được phục vụ', () => {
-  assert.deepEqual(luyenGo.nen_tang, ['windows'])
-  for (const g of [luyenGo, daCoWindows]) assert.doesNotMatch(sinhTrang(g), /android(?!-chrome)|\.apk|chon-apk\.js/i)
+test('Luyện Gõ Phím song song hai nền tảng: thẻ ghi cả hai, trang luôn có APK và hai bộ ảnh', () => {
+  assert.deepEqual(luyenGo.nen_tang, ['android', 'windows'])
   const the = sinhDanhMuc().split('<li>').find(x => x.includes('./luyen-go-phim/'))
-  assert.match(the, /gt-the-nen-tang">Windows</)
-  const luuTru = dsTep(DM).filter(t => t.id === 'luyen-go-phim' && t.phienBan === '1.1.1')
-  assert.equal(luuTru.length, 6)
-  assert.ok(luuTru.some(t => t.tep === tenApk('luyen-go-phim', '1.1.1', 'arm64-v8a')))
+  assert.match(the, /gt-the-nen-tang">Android[^<]*Windows</)
+  for (const g of [chuaCoWindows, daCoWindows]) {
+    const h = sinhTrang(g)
+    kiemHtml(h)
+    for (const t of g.app.apk) assert.ok(h.includes(`href="/tai/${t.tep}" download`), t.tep)
+    assert.ok(h.includes('Ảnh chụp trên Android') && h.includes('Ảnh chụp trên Windows'))
+    for (const x of g.app.windows.anh) assert.ok(h.includes(`./anh/${x.tep}`), x.tep)
+    const id = [...h.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])
+    assert.equal(new Set(id).size, id.length, 'id trùng')
+  }
+  assert.match(sinhTrang(chuaCoWindows), /Bản Windows sắp ra mắt/)
+  assert.match(sinhTrang(chuaCoWindows), /data-windows="sap-co"/)
 })
 
-test('trang Windows: nút tải cùng tên miền, có SHA-256 và nói rõ SmartScreen, không hướng dẫn tắt bảo vệ', () => {
+test('bản Windows: nút tải cùng tên miền, có SHA-256 và nói rõ SmartScreen, không hướng dẫn tắt bảo vệ', () => {
   const h = sinhTrang(daCoWindows)
-  kiemHtml(h)
   assert.ok(h.includes(`href="/tai/${TEP_WIN}" download`))
   assert.ok(h.includes('a'.repeat(64)))
   assert.match(h, /SmartScreen/)
+  assert.match(h, /data-windows="da-co"/)
   assert.doesNotMatch(h, /tắt SmartScreen|tắt Defender|sắp ra mắt|Vẫn chạy/i)
+})
+
+test('ghim từng nền tảng: ghim Windows không đụng bản Android và ngược lại; dsTep mang đúng số phiên bản của từng nền tảng', () => {
+  const app = structuredClone(chuaCoWindows.app)
+  const truoc = structuredClone({ v: app.phien_ban, apk: app.apk, mo_ta: app.mo_ta })
+  const tep = [{ abi: 'x64', tep: TEP_WIN, byte: 1, sha256: 'b'.repeat(64) }]
+  ghimNenTang(app, 'windows', '9.0.0', tep, [{ tep: 'm.json', byte: 1, sha256: 'c'.repeat(64) }])
+  assert.deepEqual({ v: app.phien_ban, apk: app.apk, mo_ta: app.mo_ta }, truoc)
+  assert.equal(app.windows.trang_thai, 'da-phat-hanh')
+  assert.equal(app.windows.anh.length, luyenGo.app.windows.anh.length)
+  const ds = dsTep({ games: [{ ...luyenGo, app }] })
+  assert.deepEqual([...new Set(ds.filter(t => /windows|^m\.json/.test(t.tep)).map(t => t.phienBan))], ['9.0.0'])
+  ghimNenTang(app, 'android', '9.1.0', [], [])
+  assert.deepEqual([app.phien_ban, app.mo_ta, app.windows.phien_ban], ['9.1.0', undefined, '9.0.0'])
 })
 
 test('_headers: chỉ APK mang kiểu tệp Android, không đặt kiểu chung cho /tai/*', () => {
