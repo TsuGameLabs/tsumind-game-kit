@@ -1,22 +1,23 @@
-# PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - Đăng ký game Giải Đố Núi Cấm vào danh mục game-kit
+# PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - Đăng ký game Hợp Nhất Hình Tròn vào danh mục game-kit
 
 - **Mã phiếu**: HD-0334
-- **Từ**: `TsuGameLabs/tsumind-giai-do-nui-cam` (phiên `giai-do-nui-cam`) - **Đến**: `TsuGameLabs/tsumind-game-kit`
+- **Từ**: `TsuGameLabs/tsumind-giai-do-nui-cam` (phiên `hop-nhat-hinh-tron`) - **Đến**: `TsuGameLabs/tsumind-game-kit`
 - **Thời điểm**: 08:30 31/12/2026
 - **Trạng thái**: MỞ
+- **Đổi tên 01/01/2027**: trò chơi trước đây là "Giải Đố Núi Cấm" (`giai-do-nui-cam`), nay là Hợp Nhất Hình Tròn (`hop-nhat-hinh-tron`) theo yêu cầu chủ dự án. Tên repo trong phiếu giữ tên cũ tới khi repo được đổi tên trên GitHub
 - **Ưu tiên / hạn**: vừa
 - **AKB**: không
 
 ## 1. Bối cảnh
 
-Game thứ 7 của TsuGameLabs, "Giải Đố Núi Cấm" (Suika kiểu hợp nhất vật lý, 10 cấp vật phẩm Núi Cấm), đã có mã Flutter đầy đủ ở nhánh
+Game thứ 7 của TsuGameLabs, "Hợp Nhất Hình Tròn" (Suika kiểu hợp nhất vật lý, 10 cấp vật phẩm Núi Cấm), đã có mã Flutter đầy đủ ở nhánh
 `main` của repo `TsuGameLabs/tsumind-giai-do-nui-cam` (Private; kho phát hành Public `tsumind-giai-do-nui-cam-releases`). Cần đăng ký để
-game-kit dựng trang `game.tsumind.com/giai-do-nui-cam/` (ADR-0003) và đồng bộ gói khung.
+game-kit dựng trang `game.tsumind.com/hop-nhat-hinh-tron/` (ADR-0003) và đồng bộ gói khung.
 
 ## 2. Việc / đề xuất cụ thể
 
-- [ ] Thêm mục `giai-do-nui-cam` vào `danh-muc.json`: ten `Giải Đố Núi Cấm`, the_loai `Trò chơi giải đố`, repo `TsuGameLabs/tsumind-giai-do-nui-cam`,
-      thu_muc `tsumind-giai-do-nui-cam`, nhan_mien `giai-do-nui-cam`, hang `C`, nen_tang `["android"]`, `app.android_id` `com.tsumind.giaidonuicam`,
+- [ ] Thêm mục `hop-nhat-hinh-tron` vào `danh-muc.json`: ten `Hợp Nhất Hình Tròn`, the_loai `Trò chơi giải đố`, repo `TsuGameLabs/tsumind-giai-do-nui-cam`,
+      thu_muc `tsumind-giai-do-nui-cam`, nhan_mien `hop-nhat-hinh-tron`, hang `C`, nen_tang `["android"]`, `app.android_id` `com.tsumind.hopnhathinhtron`,
       `app.mau` `#2F77B5`, `app.trang_thai` `sap-co` (chưa phát hành; chưa có APK ký).
 - [ ] Mô tả ngắn: "Thả vật phẩm Núi Cấm, ghép hai vật giống nhau thành vật lớn hơn - từ Giọt Sương tới Nóc Nhà Miền Tây - và đừng để chồng vật chạm vạch đỏ."
 - [ ] Tính năng gợi ý: 10 cấp vật phẩm; vật lý mượt, hợp nhất liên hoàn; 3 vật hỗ trợ mua bằng Hoa Núi; kỷ lục ngoại tuyến, không quyền mạng.
@@ -36,7 +37,7 @@ game-kit dựng trang `game.tsumind.com/giai-do-nui-cam/` (ADR-0003) và đồng
 
 ## 6. Tiêu chí xong
 
-- `danh-muc.json` có mục game, CI game-kit xanh, trang `game.tsumind.com/giai-do-nui-cam/` dựng được (trạng thái "sắp có").
+- `danh-muc.json` có mục game, CI game-kit xanh, trang `game.tsumind.com/hop-nhat-hinh-tron/` dựng được (trạng thái "sắp có").
 
 ## 7. Kết quả (phiên nhận điền)
 

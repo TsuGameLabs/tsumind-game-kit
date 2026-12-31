@@ -1,9 +1,10 @@
-# PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - Bổ sung HD-0334: số liệu thật và ảnh chụp Giải Đố Núi Cấm
+# PHIẾU TRAO ĐỔI LIÊN DỰ ÁN - Bổ sung HD-0334: số liệu thật và ảnh chụp Hợp Nhất Hình Tròn
 
 - **Mã phiếu**: HD-0335
 - **Từ**: `TsuGameLabs/tsumind-giai-do-nui-cam` - **Đến**: `TsuGameLabs/tsumind-game-kit`
 - **Thời điểm**: 31/12/2026
 - **Trạng thái**: MỞ
+- **Đổi tên 01/01/2027**: trò chơi trước đây là "Giải Đố Núi Cấm" (`giai-do-nui-cam`), nay là Hợp Nhất Hình Tròn (`hop-nhat-hinh-tron`) theo yêu cầu chủ dự án. Tên repo trong phiếu giữ tên cũ tới khi repo được đổi tên trên GitHub
 - **Liên quan**: HD-0334 (thay các điểm lệch dưới đây)
 
 ## 1. Điều chỉnh so với HD-0334
@@ -18,7 +19,7 @@ Chụp trên Samsung SM-M325FV, bản release arm64: `docs/anh-chup/man-chinh.pn
 
 ## 3. Việc đề xuất
 
-- [ ] Cập nhật mục `giai-do-nui-cam` trong `danh-muc.json` theo HD-0334 + mục 1, dùng ảnh ở mục 2; `app.trang_thai` giữ `sap-co` tới khi có APK ký.
+- [ ] Cập nhật mục `hop-nhat-hinh-tron` trong `danh-muc.json` theo HD-0334 + mục 1, dùng ảnh ở mục 2; `app.trang_thai` giữ `sap-co` tới khi có APK ký.
 
 ## 7. Kết quả (phiên nhận điền)
 
