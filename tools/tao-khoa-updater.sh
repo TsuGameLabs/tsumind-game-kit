@@ -6,7 +6,7 @@
 #
 # Mỗi game sinh ~/.config/tsumind/ky-apk/<id>.updater.pem (Ed25519, tệp 600; agent bị chặn đọc vùng này), cùng chỗ khoá ký APK nên
 # được sao lưu mã hoá chung. Không bao giờ ghi đè khoá đã có. Cuối cùng in chuỗi CÔNG KHAI "<kid>:<khoá>": gửi cho agent để ghim vào
-# app (TSU_UPDATER_KEY trong .github/workflows/android.yml của game) TRƯỚC khi ký bản phát hành.
+# app (TSU_UPDATER_KEY trong .github/workflows/android.yml hoặc windows.yml của game) TRƯỚC khi ký bản phát hành.
 set -euo pipefail
 umask 077
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Tệp APK của site game.tsumind.com (ADR-0003 mục 2.4). Trang phục vụ APK ngay trên tên miền của mình ở /tai/<tệp>; danh-muc.json
+// Tệp cài (APK, bộ cài Windows) của site game.tsumind.com (ADR-0003 mục 2.4). Trang phục vụ tệp cài ngay trên tên miền của mình ở /tai/<tệp>; danh-muc.json
 // ghim tên, dung lượng và SHA-256 của từng tệp nên tệp lạ hay tệp bị thay không lên được site.
 //
 // node tools/tai-apk.mjs --tai <thư mục>             -> tải mọi APK trong danh-muc.json về, kiểm dung lượng + SHA-256 (CI dùng)
@@ -9,15 +9,17 @@ import { createHash } from 'node:crypto'
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { tenMoTa } from './mo-ta-goi.mjs'
+import { GOI, tenMoTa } from './mo-ta-goi.mjs'
 
 const GOC = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const TEP_DM = join(GOC, 'danh-muc.json')
 export const TRAN_BYTE = 25 * 1024 * 1024 // giới hạn mỗi tệp của Cloudflare Pages
 export const KIEU_APK = 'application/vnd.android.package-archive'
-export const ABI = ['arm64-v8a', 'armeabi-v7a']
+export const ABI = GOI.android.abi
+export const tenApk = GOI.android.ten
+// Game chỉ phát hành cho Windows (ADR-0004).
+export const chiWindows = g => g.nen_tang?.length === 1 && g.nen_tang[0] === 'windows'
 
-export const tenApk = (id, phienBan, abi) => `tsumind-${id}-${phienBan}-${abi}.apk`
 const nguon = (org, id, phienBan, ten) => `https://github.com/${org}/tsumind-${id}-releases/releases/download/v${phienBan}/${ten}` // GHLINK-MAY: công cụ tải APK từ bản phát hành, người dùng không thấy
 const bam = b => createHash('sha256').update(b).digest('hex')
 
@@ -25,9 +27,14 @@ export function dsApk (dm) {
   return dm.games.filter(g => g.app?.apk).flatMap(g => g.app.apk.map(t => ({ id: g.id, phienBan: g.app.phien_ban, ...t })))
 }
 
-// Mọi tệp phục vụ ở /tai/: APK và mô tả gói có chữ ký (app.mo_ta, chỉ có từ bản đã ghim khoá updater).
+// Mọi tệp phục vụ ở /tai/: tệp cài, mô tả gói có chữ ký (app.mo_ta, chỉ có từ bản đã ghim khoá updater) và bản cuối của nền tảng đã dừng
+// (app.luu_tru: không hiện trên trang, giữ vì bản kê phiên bản còn trỏ tới).
 export function dsTep (dm) {
-  return [...dsApk(dm), ...dm.games.filter(g => g.app?.mo_ta).flatMap(g => g.app.mo_ta.map(t => ({ id: g.id, phienBan: g.app.phien_ban, ...t })))]
+  const them = g => [
+    ...[...(g.app.windows || []), ...(g.app.mo_ta || [])].map(t => ({ id: g.id, phienBan: g.app.phien_ban, ...t })),
+    ...(g.app.luu_tru?.tep || []).map(t => ({ id: g.id, phienBan: g.app.luu_tru.phien_ban, ...t }))
+  ]
+  return [...dsApk(dm), ...dm.games.filter(g => g.app).flatMap(them)]
 }
 
 // Lỗi của một tệp so với bản ghim; mảng rỗng là khớp.
@@ -91,9 +98,10 @@ async function main () {
     const g = dm.games.find(x => x.id === a && x.app)
     if (!g) throw new Error(`không có game '${a}' có trường app`)
     const tong = (await lay(nguon(dm.org, a, b, 'SHA256SUMS.txt'))).noiDung.toString('utf8')
+    const nenTang = chiWindows(g) ? 'windows' : 'android'
     const apk = []
-    for (const abi of ABI) {
-      const tep = tenApk(a, b, abi)
+    for (const abi of GOI[nenTang].abi) {
+      const tep = GOI[nenTang].ten(a, b, abi)
       const { noiDung } = await lay(nguon(dm.org, a, b, tep))
       const t = { abi, tep, byte: noiDung.length, sha256: bam(noiDung) }
       if (!tong.split('\n').some(d => d.trim().split(/\s+\*?/).join(' ') === `${t.sha256} ${tep}`)) throw new Error(`${tep}: không khớp SHA256SUMS.txt`)
@@ -101,22 +109,22 @@ async function main () {
       if (loi.length) throw new Error(`${tep}: ${loi.join('; ')}`)
       apk.push(t)
     }
-    // Bản phát hành có mô tả gói thì phải đủ cả hai ABI và trỏ đúng APK vừa đo; không có tệp nào thì app chỉ có "Tải thủ công".
+    // Bản phát hành có mô tả gói thì phải đủ mọi ABI và trỏ đúng tệp cài vừa đo; không có tệp nào thì app chỉ có "Tải thủ công".
     const r = await fetch(`https://api.github.com/repos/${dm.org}/tsumind-${a}-releases/releases/tags/v${b}`, { signal: AbortSignal.timeout(60000) })
     if (!r.ok) throw new Error(`đọc bản phát hành: HTTP ${r.status}`)
     const moTa = []
     if ((await r.json()).assets.some(x => x.name.includes('_update-'))) {
       for (const t of apk) {
-        const tep = tenMoTa(a, b, t.abi)
+        const tep = tenMoTa(a, b, t.abi, nenTang)
         const nd = (await lay(nguon(dm.org, a, b, tep))).noiDung
         const m = JSON.parse(nd.toString('utf8'))
-        if (m.product !== a || m.version !== b || m.arch !== t.abi || m.asset !== t.tep || m.size !== t.byte || m.sha256 !== t.sha256) throw new Error(`${tep}: không khớp ${t.tep}`)
+        if (m.product !== a || m.version !== b || m.platform !== nenTang || m.arch !== t.abi || m.asset !== t.tep || m.size !== t.byte || m.sha256 !== t.sha256) throw new Error(`${tep}: không khớp ${t.tep}`)
         const ky = (await lay(nguon(dm.org, a, b, tep + '.sig'))).noiDung
         for (const [ten, n] of [[tep, nd], [tep + '.sig', ky]]) moTa.push({ tep: ten, byte: n.length, sha256: bam(n) })
       }
     }
     delete g.app.mo_ta
-    Object.assign(g.app, { trang_thai: 'da-phat-hanh', phien_ban: b, apk, ...(moTa.length && { mo_ta: moTa }) })
+    Object.assign(g.app, { trang_thai: 'da-phat-hanh', phien_ban: b, [nenTang === 'windows' ? 'windows' : 'apk']: apk, ...(moTa.length && { mo_ta: moTa }) })
     delete g.app.apk_url
     delete g.app.dung_luong
     writeFileSync(TEP_DM, JSON.stringify(dm, null, 2) + '\n')

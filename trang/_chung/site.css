@@ -12,6 +12,10 @@
 /* Trò chơi nằm ngang: ảnh rộng, mỗi lượt cuộn thấy gần hai ảnh. */
 .gt-anh--ngang ul { grid-auto-columns: minmax(18rem, 34rem); }
 .gt-anh--ngang img { aspect-ratio: 1170 / 540; border-radius: var(--radius-md); }
+.gt-anh--cua-so img { aspect-ratio: 1200 / 800; }
+/* Ảnh cửa sổ máy tính có chữ nhỏ: cột cố định (minmax co về mức nhỏ nhất khi có nhiều ảnh) và bỏ lề mặc định của figure. */
+.gt-anh--cua-so ul { grid-auto-columns: min(34rem, 88%); }
+.gt-anh--cua-so figure { margin: 0; }
 @media (max-width: 40rem) {
   .gt-anh--ngang ul { grid-auto-columns: 88%; }
 }

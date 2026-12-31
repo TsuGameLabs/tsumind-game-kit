@@ -10,6 +10,10 @@
 ## Hàng đợi task (làm từ trên xuống)
 
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
+  01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. Luyện Gõ Phím chuyển sang CHỈ WINDOWS (ADR-0004): repo game #64, gói chung 0.4.0,
+  `tools/phat-hanh-windows.sh`, bản kê kênh `windows`. CI Windows cài, mở, cập nhật, gỡ đạt. CHỦ DỰ ÁN CÒN PHẢI: đăng 1.2.0 (`docs/PHAT_HANH.md` 2.4), cài thử máy thật.
+  Sau đó agent chạy `node tools/tai-apk.mjs --cap-nhat luyen-go-phim 1.2.0`. Runner `dell` ngừng nhận việc: đã xoá biến `CI_RUNNER` (trước là `tsu-ci`) ở game-kit,
+  noi-hinh-giong-nhau, luyen-go-phim; ba game kia vẫn `tsu-ci`.
   Đọc `logs/handover/20261227_BG-0043_hoan-thien-giao-dien-5-game-va-go-pages.md`.
   30/12/2026 (LM): phần A (A0-A4), B1, B2, C1-C6 XONG. 5 giao diện 1.1.0 đã gộp vào `main` từng repo; gói chung #53. 4 game đã gỡ khỏi Pages,
   DNS `AAAA 100::` proxied, 301 đạt 3 lượt 4/4. APK 1.1.0: quyền và kích thước đạt, versionCode 1002/2002 > 1001/2001 (đọc từ APK 1.0.0 trên site).
