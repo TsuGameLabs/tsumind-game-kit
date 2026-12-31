@@ -5,4 +5,4 @@
 > Sửa xong file thì XÓA NGAY dòng khóa của mình, không đợi cuối phiên.
 > File đang bị người khác khóa: TUYỆT ĐỐI không sửa - gửi phiếu bàn giao thay thế.
 
-goi/ khung/ tools/ trang/ danh-muc.json docs/ | BG-0043 hỗ trợ Windows (lm/feat/ho-tro-windows) | 17:00 31/12/2026
+(trống - không file nào đang khóa)

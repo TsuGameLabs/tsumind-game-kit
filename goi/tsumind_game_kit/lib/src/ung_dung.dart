@@ -103,6 +103,19 @@ class UngDungGame extends StatefulWidget {
 class _UngDungGameState extends State<UngDungGame> {
   late final CaiDat _caiDat = CaiDat(widget.noi, widget.thongTin.id);
   late final SoKyLuc _kyLuc = SoKyLuc(widget.noi, widget.thongTin.id);
+  final _dieuHuong = GlobalKey<NavigatorState>();
+
+  /// Trên Windows, Esc có đúng nghĩa của nút Quay lại trên điện thoại: đóng hộp thoại, về màn trước, hoặc tạm dừng khi đang chơi.
+  Widget _vo(Widget con) {
+    final cong = widget.cong;
+    final trong = laWindows
+        ? CallbackShortcuts(
+            bindings: {const SingleActivator(LogicalKeyboardKey.escape, includeRepeats: false): () => unawaited(_dieuHuong.currentState?.maybePop())},
+            child: con,
+          )
+        : con;
+    return cong == null ? trong : LopCongCapNhat(cong: cong, child: trong);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +141,8 @@ class _UngDungGameState extends State<UngDungGame> {
           // Một locale duy nhất, không dò ngôn ngữ máy (ADR-0021). `GlobalMaterialLocalizations.delegates` của material_ui
           // đã gồm chuỗi Material, Cupertino, Widgets.
           localizationsDelegates: GlobalMaterialLocalizations.delegates,
-          builder: widget.cong == null ? null : (context, child) => LopCongCapNhat(cong: widget.cong!, child: child!),
+          navigatorKey: _dieuHuong,
+          builder: (context, child) => _vo(child!),
           home: Builder(builder: widget.manDau),
         ),
       ),

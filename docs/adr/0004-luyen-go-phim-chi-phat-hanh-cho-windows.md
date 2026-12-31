@@ -35,4 +35,4 @@ Luyện gõ mười ngón cần bàn phím thật. Trên điện thoại, bàn p
 
 - Gói `goi/tsumind_game_kit` 0.4.0 và khung chạy được cho cả Android và Windows; `platforms` trong `app-integrity.json` quyết định kênh.
 - Người đang dùng bản Android 1.1.1 vẫn chơi được nhưng không có bản mới. Thẻ và bản phát hành Android cũ giữ nguyên.
-- Chưa thử trên máy Windows thật: lần đầu phát hành, chủ dự án cài thử trước khi công bố (`docs/PHAT_HANH.md` mục 2.4).
+- CI đã chạy bộ cài thật trên Windows Server 2025; chưa thử trên máy người dùng: lần đầu phát hành, chủ dự án cài thử trước khi công bố (`docs/PHAT_HANH.md` mục 2.4).

@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'cai_dat.dart';
@@ -201,6 +202,7 @@ class _HuongDanState extends State<_HuongDan> {
             SizedBox(
               width: double.infinity,
               child: FilledButton(
+                autofocus: laWindows,
                 onPressed: () => cuoi
                     ? Navigator.of(context).pop()
                     : _trang.nextPage(duration: const Duration(milliseconds: 250), curve: Curves.easeOut),
@@ -212,6 +214,12 @@ class _HuongDanState extends State<_HuongDan> {
       ),
     );
   }
+}
+
+/// Lề để nội dung danh sách không rộng quá 720 dp và nằm giữa cửa sổ (máy tính, máy tính bảng ngang).
+EdgeInsets _leGiua(BuildContext context, double doc, {double ngang = 0}) {
+  final du = (MediaQuery.sizeOf(context).width - 720) / 2;
+  return EdgeInsets.symmetric(vertical: doc, horizontal: du > ngang ? du : ngang);
 }
 
 class ManCaiDat extends StatelessWidget {
@@ -229,7 +237,7 @@ class ManCaiDat extends StatelessWidget {
       body: ListenableBuilder(
         listenable: cd,
         builder: (context, _) => ListView(
-          padding: const EdgeInsets.symmetric(vertical: 8),
+          padding: _leGiua(context, 8),
           children: [
             SwitchListTile(
               title: const Text('Âm thanh'),
@@ -302,7 +310,7 @@ class ManGioiThieu extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Giới thiệu')),
       body: ListView(
-        padding: const EdgeInsets.all(24),
+        padding: _leGiua(context, 24, ngang: 24),
         children: [
           Center(
             child: ClipRRect(
@@ -431,6 +439,7 @@ Future<LuaChonTamDung> moTamDung(BuildContext context, {String? ghiChu}) async {
           SizedBox(
             width: double.infinity,
             child: FilledButton.icon(
+              autofocus: laWindows,
               onPressed: () => Navigator.pop(c, LuaChonTamDung.tiepTuc),
               icon: const Icon(Icons.play_arrow_rounded),
               label: const Text('Tiếp tục'),
@@ -464,6 +473,7 @@ Future<LuaChonTamDung> moTamDung(BuildContext context, {String? ghiChu}) async {
 /// Kết quả một lượt: sao, số liệu, kỷ lục mới; nút Chơi lại / Cấp tiếp (nếu có) / Về. [sao] null: lượt không chấm sao.
 enum LuaChonKetQua { choiLai, capTiep, veManChinh }
 
+/// Trên Windows, F5 hoặc Ctrl+R là Chơi lại. Không đặt tiêu điểm sẵn vào nút nào: người đang gõ dở sẽ lỡ tay bấm mất hộp kết quả.
 Future<LuaChonKetQua> moKetQua(
   BuildContext context, {
   required String tieuDe,
@@ -480,7 +490,7 @@ Future<LuaChonKetQua> moKetQua(
       return AlertDialog(
         scrollable: true,
         title: Text(tieuDe, textAlign: TextAlign.center),
-        content: Column(
+        content: PhimChoiLai(khiChoiLai: () => Navigator.pop(c, LuaChonKetQua.choiLai), tuTieuDiem: true, child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             if (sao != null) HangSao(sao: sao, co: 44),
@@ -523,11 +533,33 @@ Future<LuaChonKetQua> moKetQua(
               child: TextButton(onPressed: () => Navigator.pop(c, LuaChonKetQua.veManChinh), child: const Text('Về màn chính')),
             ),
           ],
-        ),
+        )),
       );
     },
   );
   return r ?? LuaChonKetQua.veManChinh;
+}
+
+/// Phím tắt chơi lại trên Windows (F5, Ctrl+R) cho phần cây [child]; nền tảng khác thì trả nguyên [child].
+class PhimChoiLai extends StatelessWidget {
+  const PhimChoiLai({super.key, required this.khiChoiLai, required this.child, this.tuTieuDiem = false});
+  final VoidCallback khiChoiLai;
+  final Widget child;
+
+  /// Nhận phím ngay cả khi chưa nút nào trong [child] có tiêu điểm (hộp thoại).
+  final bool tuTieuDiem;
+
+  @override
+  Widget build(BuildContext context) {
+    if (!laWindows) return child;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.f5, includeRepeats: false): khiChoiLai,
+        const SingleActivator(LogicalKeyboardKey.keyR, control: true, includeRepeats: false): khiChoiLai,
+      },
+      child: tuTieuDiem ? Focus(autofocus: true, skipTraversal: true, child: child) : child,
+    );
+  }
 }
 
 /// Định dạng giây thành `m:ss`.
