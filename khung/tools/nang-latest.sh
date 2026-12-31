@@ -47,8 +47,9 @@ case "$ma" in
 esac
 # Đọc lại bản kê công khai: máy chủ nhận chưa đủ, người chơi phải thấy được. Không dùng nang-ban-ke.py --kiem-sau vì script đó
 # chỉ nhận số bản YY.M.DDNN, game dùng a.b.c.
+BAN_KE=https://tsumind.com/.well-known/tsudev/versions.json # TMNC-EXCEPTION: XD-0062, đường dẫn cố định
 for lan in 1 2 3 4 5 6; do
-  if curl -sSf --max-time 30 https://tsumind.com/.well-known/tsudev/versions.json | python3 -I -c '
+  if curl -sSf --max-time 30 "$BAN_KE" | python3 -I -c '
 import json, sys
 sp, v = sys.argv[1:]
 c = json.load(sys.stdin).get("products", {}).get(sp, {}).get("channels", {}).get("github", {}).get("latest")
