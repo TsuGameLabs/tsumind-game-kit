@@ -141,7 +141,7 @@
       "app": {
         "android_id": "com.tsumind.chuchimvocanh",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.0",
+        "phien_ban": "1.1.1",
         "android_toi_thieu": "7.0",
         "mau": "#2E6E8E",
         "anh": [
@@ -183,15 +183,37 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-chu-chim-vo-canh-1.1.0-arm64-v8a.apk",
-            "byte": 16970573,
-            "sha256": "861c0f1a5563485bf8470ccb96c447107ef96fc51fbcfd8788049becb1aae081"
+            "tep": "tsumind-chu-chim-vo-canh-1.1.1-arm64-v8a.apk",
+            "byte": 17367885,
+            "sha256": "1ff7308670b1fdc039438969f02ef0c101164b5107d3c8e14c36cf29f55a9b55"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-chu-chim-vo-canh-1.1.0-armeabi-v7a.apk",
-            "byte": 14426965,
-            "sha256": "1e9e1756de397ddc4627957606d6ea3629a882cbf8a3c5ff105e967a823fdd6c"
+            "tep": "tsumind-chu-chim-vo-canh-1.1.1-armeabi-v7a.apk",
+            "byte": 14836565,
+            "sha256": "640fc09d82c643741b72126179e13b83ae5637e069bfe11512c6973f6832b1cf"
+          }
+        ],
+        "mo_ta": [
+          {
+            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-arm64-v8a.json",
+            "byte": 242,
+            "sha256": "f26091e95b26d7da6974cd9ab55927ed672838433629f6d85ebcceace851bcf8"
+          },
+          {
+            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-arm64-v8a.json.sig",
+            "byte": 155,
+            "sha256": "4407b9b4ecd905650a53af1b3a03fe3c6811128215b55a6dd1f1e6738e9a9817"
+          },
+          {
+            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-armeabi-v7a.json",
+            "byte": 246,
+            "sha256": "4890c8b62c233d6e971050e61f20a3aab2ec1517cb69e2f4a4793ea01de85661"
+          },
+          {
+            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-armeabi-v7a.json.sig",
+            "byte": 155,
+            "sha256": "3390e8f001159a12fb7711eb608f9ebcba6dc554400f61fbebda2b3adf48bf98"
           }
         ]
       }
