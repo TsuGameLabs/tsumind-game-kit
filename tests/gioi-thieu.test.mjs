@@ -6,7 +6,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, statSync, writeFile
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
-import { ABI, TRAN_BYTE, dsApk, saiLech, tenApk } from '../tools/tai-apk.mjs'
+import { ABI, TRAN_BYTE, dsTep, saiLech, tenApk } from '../tools/tai-apk.mjs'
 import { dungSite, mienCua, sinhDanhMuc, sinhTrang } from '../tools/sinh-gioi-thieu.mjs'
 
 const DM = JSON.parse(readFileSync(new URL('../danh-muc.json', import.meta.url), 'utf8'))
@@ -131,7 +131,7 @@ test('APK: ghim đủ hai kiến trúc, đúng tên, dưới 25 MiB; nút tải 
 test('dựng site có --apk: thiếu tệp hoặc sai SHA-256 thì báo lỗi, không chép vào site', () => {
   const nguon = mkdtempSync(join(tmpdir(), 'apk-'))
   const dich = mkdtempSync(join(tmpdir(), 'site-game-'))
-  const [dau, ...conLai] = dsApk(DM)
+  const [dau, ...conLai] = dsTep(DM)
   writeFileSync(join(nguon, dau.tep), Buffer.alloc(dau.byte))
   const loi = dungSite(dich, nguon)
   assert.equal(loi.length, 1 + conLai.length)
