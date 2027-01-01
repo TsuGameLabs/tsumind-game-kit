@@ -9,7 +9,7 @@
   "site": {
     "mien": "game.tsumind.com",
     "ten": "Trò chơi TsuMIND",
-    "mo_ta": "Trò chơi Việt của TsuMIND (TsuGameLabs) cho Android và Windows: gọn nhẹ, mượt, chơi không cần mạng, không thu thập dữ liệu.",
+    "mo_ta": "Trò chơi Việt của TsuMIND (TsuGameLabs) cho Android và Windows: gọn nhẹ, mượt, chơi không cần mạng.",
     "adr": "docs/adr/0003-mot-ten-mien-game-tsumind-com-va-phat-hanh-apk.md"
   },
   "khung_tep_bo": [
@@ -681,7 +681,7 @@
         "mau": "#0f172a",
         "huong": "ngang",
         "mang": "Chơi không cần mạng; chỉ dùng mạng để kiểm tra và tải bản cập nhật",
-        "rieng_tu": "App chỉ dùng mạng để kiểm tra và tải bản cập nhật từ TsuMIND. Không có tài khoản và không thu thập dữ liệu cá nhân.",
+        "rieng_tu": "App chỉ dùng mạng để kiểm tra và tải bản cập nhật từ TsuMIND.",
         "anh": [
           {
             "tep": "1-chua-khmer.webp",
