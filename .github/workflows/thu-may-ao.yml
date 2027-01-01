@@ -16,18 +16,19 @@ permissions:
 
 jobs:
   thu:
-    name: ${{ matrix.id }}
+    name: ${{ matrix.id }}${{ matrix.hau_to }}
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        id:
-          - luyen-go-phim
-          - lat-manh-ghep
-          - noi-hinh-giong-nhau
-          - xin-chao-nui-cam
-          - chu-chim-vo-canh
+        # Máy ảo không màn hình của GitHub hay sập khi Impeller vẽ hai game nhiều hình động. Hai lượt thêm cho mỗi game đó:
+        # "-skia" chạy đúng mã đang xét với bộ dựng hình Skia; "-doi-chung" chạy bản 1.1.1 đã phát hành, sập cả ở đây thì lỗi do máy ảo.
+        include:
+          - { id: xin-chao-nui-cam, hau_to: -skia, ref: main }
+          - { id: chu-chim-vo-canh, hau_to: -skia, ref: main }
+          - { id: xin-chao-nui-cam, hau_to: -doi-chung, ref: a46618944465c2bdd881ea65d9815d75464a56d1 }
+          - { id: chu-chim-vo-canh, hau_to: -doi-chung, ref: cbb110fbdc79fa976033082263ae3055408a6b2c }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,6 +37,7 @@ jobs:
         with:
           repository: TsuGameLabs/tsumind-${{ matrix.id }}
           path: game
+          ref: ${{ matrix.ref }}
           persist-credentials: false
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
@@ -49,7 +51,13 @@ jobs:
           "$RUNNER_TEMP/flutter/bin/flutter" --disable-analytics
       - name: Dựng hai APK x86_64
         working-directory: game/app
+        env:
+          HAU_TO: ${{ matrix.hau_to }}
         run: |
+          if [ "$HAU_TO" = -skia ]; then
+            sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false" /></application>|' android/app/src/main/AndroidManifest.xml
+            grep -q EnableImpeller android/app/src/main/AndroidManifest.xml
+          fi
           flutter pub get --enforce-lockfile
           flutter build apk --release --target-platform android-x64
           cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/moi.apk"
@@ -65,6 +73,6 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: thu-may-ao-${{ matrix.id }}
+          name: thu-may-ao-${{ matrix.id }}${{ matrix.hau_to }}
           path: ${{ runner.temp }}/anh
           retention-days: 7
