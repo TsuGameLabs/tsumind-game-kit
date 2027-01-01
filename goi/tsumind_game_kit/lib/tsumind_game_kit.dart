@@ -2,6 +2,7 @@
 library;
 
 export 'src/am_thanh.dart';
+export 'src/ban_phat_hanh.dart';
 export 'src/cap_nhat/ban_ke.dart';
 export 'src/cap_nhat/chu_ky.dart' show LoiBanKe;
 export 'src/cap_nhat/nguon.dart';

@@ -51,3 +51,6 @@ jobs:
 
       - name: Test
         run: flutter test
+
+      - name: Test bản quốc tế (ADR-0008)
+        run: flutter test --dart-define=TSU_BAN_QUOC_TE=true test/ban_quoc_te_test.dart
