@@ -101,7 +101,7 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [ ] **G10** Game thứ sáu **Hợp Nhất Hình Tròn** (tên cũ Giải Đố Núi Cấm, đổi theo yêu cầu chủ dự án 01/01/2027), id `hop-nhat-hinh-tron`.
       Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Hai repo, thư mục và liên kết đã theo tên mới (01/01/2027). Hai khoá đã tạo và ghim
       (#13 repo game). Còn: `dell` thử máy thật và rà (kênh #46); chủ dự án ký, đăng bản đầu.
-- [ ] **G11** Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
+- [x] **G11** (gói 0.6.0, có từ 1.1.2 / 1.2.2) Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
 - [ ] **G12** `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.

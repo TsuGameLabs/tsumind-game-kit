@@ -9,6 +9,10 @@
 
 ## Hàng đợi task (làm từ trên xuống)
 
+- [ ] **Bản 1.1.2 / 1.2.2 (LM, 02/01/2027)**: đã ký và công bố Lật, Nối, Núi Cấm, Chim 1.1.2 và Luyện Gõ Phím 1.2.2 (Android + Windows); gói chung 0.6.0
+  hoãn khoá cập nhật khi giữa ván. Máy ảo GitHub (`thu-may-ao.yml`): cả 5 đạt, riêng Núi Cấm và Chim đạt bằng Skia vì máy ảo sập khi dùng Impeller;
+  1.1.2 CHƯA thử trên máy thật. Còn: PR đưa lên trang, rồi nâng bản kê (`kenh-phat-hanh.yml`) từng game.
+- [ ] **Bộ hình mới (LM)**: chủ đề "Thiên nhiên Việt Nam" (Lật), "Chợ nổi miền Tây" (Nối), vách đá mềm (Chim). Nhánh `lm/feat/hinh-moi` ở từng repo game, cho bản kế tiếp.
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
   01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. CHỦ DỰ ÁN ĐỔI HƯỚNG 01/01/2027: Luyện Gõ Phím SONG SONG Android + Windows (ADR-0005),
   repo công khai là chủ ý, game mới tên Hợp Nhất Hình Tròn (PLAN G9, G10). Bản Windows: repo game #64, gói chung 0.4.0,

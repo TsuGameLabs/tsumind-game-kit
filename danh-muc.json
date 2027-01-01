@@ -42,7 +42,7 @@
       "app": {
         "android_id": "com.tsumind.xinchaonuicam",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.1",
+        "phien_ban": "1.1.2",
         "android_toi_thieu": "7.0",
         "mau": "#0B6E6E",
         "anh": [
@@ -84,37 +84,37 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-xin-chao-nui-cam-1.1.1-arm64-v8a.apk",
-            "byte": 17603310,
-            "sha256": "e179ea68bf3e85f01463abf885efc6722fdcc5be917a92efa4d8408abb1c99f3"
+            "tep": "tsumind-xin-chao-nui-cam-1.1.2-arm64-v8a.apk",
+            "byte": 17668846,
+            "sha256": "a8daecd123b671a3c7f6a66d8cc1dd06114a9fa12253c6b7a64167e9df3da1f0"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-xin-chao-nui-cam-1.1.1-armeabi-v7a.apk",
-            "byte": 15125238,
-            "sha256": "590022fb9ec37fd8787e012db5a4cd3f6c0110b44d1fa471438faefb9acc78c1"
+            "tep": "tsumind-xin-chao-nui-cam-1.1.2-armeabi-v7a.apk",
+            "byte": 15141622,
+            "sha256": "9d3aa8a095a24647726e7d50d65d8540f63ba38551b0bfddba0586e5c6b5a617"
           }
         ],
         "mo_ta": [
           {
-            "tep": "tsumind-xin-chao-nui-cam_1.1.1_update-android-arm64-v8a.json",
+            "tep": "tsumind-xin-chao-nui-cam_1.1.2_update-android-arm64-v8a.json",
             "byte": 242,
-            "sha256": "435c004a9422f8d8d5f6eb264ac9b7c9ce12ac1491bfd0a24b3bca70f405f15d"
+            "sha256": "8b7982bc3b2352f427b33b8928bec0afcbd81574db42a33001f3fb8f06edfd06"
           },
           {
-            "tep": "tsumind-xin-chao-nui-cam_1.1.1_update-android-arm64-v8a.json.sig",
+            "tep": "tsumind-xin-chao-nui-cam_1.1.2_update-android-arm64-v8a.json.sig",
             "byte": 155,
-            "sha256": "14935d7e20a83f372312ddde855fe3d3ee5e6e6366ea3debe889ac723e9d660e"
+            "sha256": "d38c63823049646386905762d8b82a44da59e70dbc0d4baad9c0c8443a914b0e"
           },
           {
-            "tep": "tsumind-xin-chao-nui-cam_1.1.1_update-android-armeabi-v7a.json",
+            "tep": "tsumind-xin-chao-nui-cam_1.1.2_update-android-armeabi-v7a.json",
             "byte": 246,
-            "sha256": "1cdba439c5f41570d31f7673496676a0b3057aba3f82fe15cb23ce487cbf5ffc"
+            "sha256": "601d5df72eea48003c233d338dedfd9de7e182f91e18d9f4efad9068113f4d57"
           },
           {
-            "tep": "tsumind-xin-chao-nui-cam_1.1.1_update-android-armeabi-v7a.json.sig",
+            "tep": "tsumind-xin-chao-nui-cam_1.1.2_update-android-armeabi-v7a.json.sig",
             "byte": 155,
-            "sha256": "e4712be5d3209d8630a7206e2f59192e5b01b594ac294cc08727535a76e9e31e"
+            "sha256": "ebd4ea1fcc42f87fb69ef74a2bb38727126b5bf3b3b5ed3213a47551862195c5"
           }
         ]
       }
@@ -141,7 +141,7 @@
       "app": {
         "android_id": "com.tsumind.chuchimvocanh",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.1",
+        "phien_ban": "1.1.2",
         "android_toi_thieu": "7.0",
         "mau": "#2E6E8E",
         "anh": [
@@ -183,37 +183,37 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-chu-chim-vo-canh-1.1.1-arm64-v8a.apk",
+            "tep": "tsumind-chu-chim-vo-canh-1.1.2-arm64-v8a.apk",
             "byte": 17367885,
-            "sha256": "1ff7308670b1fdc039438969f02ef0c101164b5107d3c8e14c36cf29f55a9b55"
+            "sha256": "4b96a0fe8b90fa288617aab3a7c14bc37d8486d0e480440511c4598155abfb3e"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-chu-chim-vo-canh-1.1.1-armeabi-v7a.apk",
+            "tep": "tsumind-chu-chim-vo-canh-1.1.2-armeabi-v7a.apk",
             "byte": 14836565,
-            "sha256": "640fc09d82c643741b72126179e13b83ae5637e069bfe11512c6973f6832b1cf"
+            "sha256": "c6487d78607da570681a7255129efaa6a23d6e01f6e7db6e8395ae243d86f169"
           }
         ],
         "mo_ta": [
           {
-            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-arm64-v8a.json",
+            "tep": "tsumind-chu-chim-vo-canh_1.1.2_update-android-arm64-v8a.json",
             "byte": 242,
-            "sha256": "f26091e95b26d7da6974cd9ab55927ed672838433629f6d85ebcceace851bcf8"
+            "sha256": "e2310967ae3519a0eb5a8ea5eedf21a443bfabd7b96a173cc167ff549e47b6e3"
           },
           {
-            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-arm64-v8a.json.sig",
+            "tep": "tsumind-chu-chim-vo-canh_1.1.2_update-android-arm64-v8a.json.sig",
             "byte": 155,
-            "sha256": "4407b9b4ecd905650a53af1b3a03fe3c6811128215b55a6dd1f1e6738e9a9817"
+            "sha256": "b1abf323da597c036ecaf3cc50e06fc59e16f6e40d7d1bc0076ef51ded6a65ea"
           },
           {
-            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-armeabi-v7a.json",
+            "tep": "tsumind-chu-chim-vo-canh_1.1.2_update-android-armeabi-v7a.json",
             "byte": 246,
-            "sha256": "4890c8b62c233d6e971050e61f20a3aab2ec1517cb69e2f4a4793ea01de85661"
+            "sha256": "5095cd3bad0f0f65318a3ef44411ac769ad80ba2d642c11b52c3b36dab3e1d51"
           },
           {
-            "tep": "tsumind-chu-chim-vo-canh_1.1.1_update-android-armeabi-v7a.json.sig",
+            "tep": "tsumind-chu-chim-vo-canh_1.1.2_update-android-armeabi-v7a.json.sig",
             "byte": 155,
-            "sha256": "3390e8f001159a12fb7711eb608f9ebcba6dc554400f61fbebda2b3adf48bf98"
+            "sha256": "6d66b9d3b24b0964be9f64e2924db1d49d54c5bc3b1df6ac0ad49d33fd173104"
           }
         ]
       }
@@ -240,7 +240,7 @@
       "app": {
         "android_id": "com.tsumind.latmanhghep",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.1",
+        "phien_ban": "1.1.2",
         "android_toi_thieu": "7.0",
         "mau": "#1F4E8C",
         "anh": [
@@ -282,37 +282,37 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-lat-manh-ghep-1.1.1-arm64-v8a.apk",
+            "tep": "tsumind-lat-manh-ghep-1.1.2-arm64-v8a.apk",
             "byte": 17376077,
-            "sha256": "8c5f1b00b774789094d6c4a6b8e24e6aa6d43c36f1787069815b807c45ec837b"
+            "sha256": "11985c99d99975ed6dc8f96231d30053bcb31fa6ee52a8ea0580d1918fbc2763"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-lat-manh-ghep-1.1.1-armeabi-v7a.apk",
-            "byte": 14848853,
-            "sha256": "61f03eba57f95785ba0920eaafc73d2773081f1530100678a36fc6cb855d1553"
+            "tep": "tsumind-lat-manh-ghep-1.1.2-armeabi-v7a.apk",
+            "byte": 14881621,
+            "sha256": "56c550f1cf5f6200478bb30fea5611b7cf59418b9f92b2d4039a5e510bb00b04"
           }
         ],
         "mo_ta": [
           {
-            "tep": "tsumind-lat-manh-ghep_1.1.1_update-android-arm64-v8a.json",
+            "tep": "tsumind-lat-manh-ghep_1.1.2_update-android-arm64-v8a.json",
             "byte": 236,
-            "sha256": "092ec84f9baaa937c10c66962a4e7cc297e3cbb19a60378e23c826527f6dbb45"
+            "sha256": "6a07b784cafc620b83405da8605913e6ec2b7a3a1fb0a6ce71e9319b8ef41f3c"
           },
           {
-            "tep": "tsumind-lat-manh-ghep_1.1.1_update-android-arm64-v8a.json.sig",
+            "tep": "tsumind-lat-manh-ghep_1.1.2_update-android-arm64-v8a.json.sig",
             "byte": 151,
-            "sha256": "22145cffffafb3d3ca16e5628e4b9253988fbbbcd325986e704975dd07436979"
+            "sha256": "6b9829521c520d5f62d0e1e336114d66ed265f3156caba089938507fb7c3bbd8"
           },
           {
-            "tep": "tsumind-lat-manh-ghep_1.1.1_update-android-armeabi-v7a.json",
+            "tep": "tsumind-lat-manh-ghep_1.1.2_update-android-armeabi-v7a.json",
             "byte": 240,
-            "sha256": "0f9eeb2e68f03f8794e51d70ef36eb6295adf12dffa923fe5c5894b93e11aaa5"
+            "sha256": "67a09687d73aa5786a58c72b69244de464f837a6bf503d4178b4bf0c021ec81b"
           },
           {
-            "tep": "tsumind-lat-manh-ghep_1.1.1_update-android-armeabi-v7a.json.sig",
+            "tep": "tsumind-lat-manh-ghep_1.1.2_update-android-armeabi-v7a.json.sig",
             "byte": 151,
-            "sha256": "e7f0a7655f4c8eba040ef0bfeebb09a941c45e2f92a4a296fc624b774a11151c"
+            "sha256": "e752f6259c14932479c65edc25f71c45322d5e9aabfd4553308a5ca309027aa0"
           }
         ]
       }
@@ -339,7 +339,7 @@
       "app": {
         "android_id": "com.tsumind.noihinhgiongnhau",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.1",
+        "phien_ban": "1.1.2",
         "android_toi_thieu": "7.0",
         "mau": "#064A81",
         "anh": [
@@ -381,37 +381,37 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-noi-hinh-giong-nhau-1.1.1-arm64-v8a.apk",
+            "tep": "tsumind-noi-hinh-giong-nhau-1.1.2-arm64-v8a.apk",
             "byte": 17535821,
-            "sha256": "c79e235ecbd79b4e31f828f9568613a5e043f3f3b7756ff1e82309162d4db0bf"
+            "sha256": "7b637278aac06354017163565fb966e73ca89f1a2cfd16f73acbd3c5bb60eb6d"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-noi-hinh-giong-nhau-1.1.1-armeabi-v7a.apk",
-            "byte": 15057749,
-            "sha256": "5d32eed759c8a78b17c38a0d56ae28d158cbf62453abb70beac84f8aa7e36549"
+            "tep": "tsumind-noi-hinh-giong-nhau-1.1.2-armeabi-v7a.apk",
+            "byte": 15074133,
+            "sha256": "36626c7638a4a4f10b6bfa2244cc25d275a323eeff1a0cc020a2a983495a8f6d"
           }
         ],
         "mo_ta": [
           {
-            "tep": "tsumind-noi-hinh-giong-nhau_1.1.1_update-android-arm64-v8a.json",
+            "tep": "tsumind-noi-hinh-giong-nhau_1.1.2_update-android-arm64-v8a.json",
             "byte": 248,
-            "sha256": "77a6bb40d88ab698881bc22ea6801dee70df1995498ae649b63866bdc57bdfb0"
+            "sha256": "1497b17724cde91310e901df8c14a643ac80facbea41d2ed9dd18de4bfc9b595"
           },
           {
-            "tep": "tsumind-noi-hinh-giong-nhau_1.1.1_update-android-arm64-v8a.json.sig",
+            "tep": "tsumind-noi-hinh-giong-nhau_1.1.2_update-android-arm64-v8a.json.sig",
             "byte": 159,
-            "sha256": "790b1c881ac042846c783903b847f2748b137b34c00ddf8fb6d03b6db71b90f6"
+            "sha256": "a8b3eafc65e9865edcaea6fed195e538029c23177163cb3ab1a17ff899a6db90"
           },
           {
-            "tep": "tsumind-noi-hinh-giong-nhau_1.1.1_update-android-armeabi-v7a.json",
+            "tep": "tsumind-noi-hinh-giong-nhau_1.1.2_update-android-armeabi-v7a.json",
             "byte": 252,
-            "sha256": "ed45e8d34f905d046e6511cb60a62ae4d19dac5de8cfc4c5145d8460d327dc0b"
+            "sha256": "562c998e3cfb91ac06b87fd21303224d9518c91c612cd81c2d325b31d6b8f05c"
           },
           {
-            "tep": "tsumind-noi-hinh-giong-nhau_1.1.1_update-android-armeabi-v7a.json.sig",
+            "tep": "tsumind-noi-hinh-giong-nhau_1.1.2_update-android-armeabi-v7a.json.sig",
             "byte": 159,
-            "sha256": "d6c53b1015b13d04a2ceea3b6fce96949cab7c65be6a87eabc39b1655df36f64"
+            "sha256": "6ead89da00634b80bfa6a7c38a735a457da636afd15d8ff0661760ad9aa3ac4f"
           }
         ]
       }
@@ -439,7 +439,7 @@
       "app": {
         "android_id": "com.tsumind.luyengophim",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.2.1",
+        "phien_ban": "1.2.2",
         "android_toi_thieu": "7.0",
         "mau": "#1B4F8F",
         "anh": [
@@ -481,20 +481,20 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-luyen-go-phim-1.2.1-arm64-v8a.apk",
+            "tep": "tsumind-luyen-go-phim-1.2.2-arm64-v8a.apk",
             "byte": 18129741,
-            "sha256": "e312b214e259c45a2f91941a9f673f998f433ada2c8d5b2612ba956bfa9ced66"
+            "sha256": "0cf85ba35e8a3c782e7329de11c0a3948ca5a959d9e9aa17a5a2dc94ae8c4dc0"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-luyen-go-phim-1.2.1-armeabi-v7a.apk",
-            "byte": 15668053,
-            "sha256": "2c1df527a1a2dbd4c1c2c18633488a25597bd4894f6af84c581a6febc6b560f8"
+            "tep": "tsumind-luyen-go-phim-1.2.2-armeabi-v7a.apk",
+            "byte": 15684437,
+            "sha256": "a6843273e8c3ebec435f54b20ec6dbb6aa9fcd867d34bc5a0c9e1fdf1310248a"
           }
         ],
         "windows": {
           "trang_thai": "da-phat-hanh",
-          "phien_ban": "1.2.1",
+          "phien_ban": "1.2.2",
           "anh": [
             {
               "tep": "windows-1-man-chinh.webp",
@@ -516,44 +516,44 @@
           "tep": [
             {
               "abi": "x64",
-              "tep": "tsumind-luyen-go-phim_1.2.1_windows-x64-setup.exe",
-              "byte": 11579584,
-              "sha256": "04ddb1d0b77902393ad4fc0e61de556ea4d9eb5bedeef740becdbcacad3323e1"
+              "tep": "tsumind-luyen-go-phim_1.2.2_windows-x64-setup.exe",
+              "byte": 11582068,
+              "sha256": "2a760530eb1cbca882f349686c04756eb044ddfc795ed1a8b6e2259ce91bce6d"
             }
           ],
           "mo_ta": [
             {
-              "tep": "tsumind-luyen-go-phim_1.2.1_update-windows-x64.json",
+              "tep": "tsumind-luyen-go-phim_1.2.2_update-windows-x64.json",
               "byte": 238,
-              "sha256": "eeea5077259b4db957fbd1913402058b88e8ff862f9f668ee07f487f4fd3fa4b"
+              "sha256": "bce0398bee0539ba855edead206525f619c287ac7fd767d04fdcff73e9340343"
             },
             {
-              "tep": "tsumind-luyen-go-phim_1.2.1_update-windows-x64.json.sig",
+              "tep": "tsumind-luyen-go-phim_1.2.2_update-windows-x64.json.sig",
               "byte": 151,
-              "sha256": "f75bf0c063428f918b68725fb04c2d9bca2aceaa911f1a94826c688675bca8ac"
+              "sha256": "185422b84ae978185fb08d08676f0538c70dc7d1cf0e0705a549257535fd161a"
             }
           ]
         },
         "mo_ta": [
           {
-            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-arm64-v8a.json",
+            "tep": "tsumind-luyen-go-phim_1.2.2_update-android-arm64-v8a.json",
             "byte": 236,
-            "sha256": "19a8d1fd52fd51e6a1220857c5ebe5628388d11a82be6748b7df3be5a3ce9e5b"
+            "sha256": "ab444d10361a429bd9be7aab9dfa3ac0b0d3e4233692f936727b282d38a6a827"
           },
           {
-            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-arm64-v8a.json.sig",
+            "tep": "tsumind-luyen-go-phim_1.2.2_update-android-arm64-v8a.json.sig",
             "byte": 151,
-            "sha256": "80d66c154f4fb4a18e122e91378ea9a7e5ed870ba2d1af6fb4202dbd3b99e3d9"
+            "sha256": "0cc152b33631a0ae8ae5fa084ed5e71017f91f763efbfbd9a32a18a3c71b8504"
           },
           {
-            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-armeabi-v7a.json",
+            "tep": "tsumind-luyen-go-phim_1.2.2_update-android-armeabi-v7a.json",
             "byte": 240,
-            "sha256": "9fcf8e3b1d81fec705a64bce75d62cf42d6bda176f7498d05c798f3603a62422"
+            "sha256": "59802d683f7790b7231ecaf59e4c1319be502c580500edce9e5c5690fcd780d3"
           },
           {
-            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-armeabi-v7a.json.sig",
+            "tep": "tsumind-luyen-go-phim_1.2.2_update-android-armeabi-v7a.json.sig",
             "byte": 151,
-            "sha256": "0ed2eca81d1a53d5615247fac6af9e35a30b81d28ec58d3b12abcbc4c9551fa5"
+            "sha256": "b16129145190291193f8cbde1dc678363ba84a9708b5686b4ea392dc8dafe8bf"
           }
         ]
       }
