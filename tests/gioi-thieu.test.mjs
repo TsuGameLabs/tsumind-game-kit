@@ -19,6 +19,9 @@ const NHAN_DIEN = [/<title>[^<]*\| TsuMIND<\/title>/, /<meta name="description" 
   /<link rel="manifest"/, /shared\/tokens\.css/, /shared\/tsumind-chan-trang\.js/, /<html[^>]*lang="vi"/,
   /<html[^>]*data-theme="(light|dark)"/, /<body[^>]*data-platform="web"/]
 
+// Chủ dự án bỏ ba cụm này khỏi mọi nội dung người dùng thấy (01/01/2027).
+const BA_CUM = /(mã\s+)?nguồn\s+mở|không\s+(có\s+)?quảng\s+cáo|miễn\s+phí|open[\s-]source|\bno ads\b/iu
+
 function kiemHtml (h) {
   for (const mau of NHAN_DIEN) assert.match(h, mau)
   // Chế độ nền (ECOSYSTEM_IDENTITY.md 4.1): HTML gốc Tối, script đồng bộ nằm sau theme-color và trước stylesheet đầu tiên.
@@ -28,7 +31,17 @@ function kiemHtml (h) {
   for (const m of h.matchAll(/<script\b([^>]*)>/gi)) assert.ok(/\ssrc=/i.test(m[1]) || /application\/ld\+json/.test(m[1]), 'script nội tuyến')
   assert.doesNotMatch(h, /<style\b|\sstyle=["']|\son[a-z]+=["']/i)
   assert.doesNotMatch(h, /type="module"|app\.js|game\.js/, 'còn mã chơi trên trình duyệt')
+  assert.doesNotMatch(h, BA_CUM)
+  assert.doesNotMatch(h, /"offers"/, 'giá 0 trong dữ liệu có cấu trúc hiện thành "Miễn phí" ở máy tìm kiếm')
 }
+
+test('gói Flutter chung và danh mục không dùng ba cụm đã bỏ', () => {
+  assert.doesNotMatch(JSON.stringify(DM), BA_CUM)
+  const lib = new URL('../goi/tsumind_game_kit/lib/', import.meta.url)
+  const tep = readdirSync(lib, { recursive: true }).filter(t => t.endsWith('.dart'))
+  assert.ok(tep.length > 10)
+  for (const t of tep) assert.doesNotMatch(readFileSync(new URL(t, lib), 'utf8'), BA_CUM, t)
+})
 
 test('danh mục: ít nhất 5 game có app, mọi game có nen_tang, site là game.tsumind.com', () => {
   assert.equal(DM.site.mien, 'game.tsumind.com')

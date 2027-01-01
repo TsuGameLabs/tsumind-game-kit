@@ -15,6 +15,7 @@
   được, kèm hướng dẫn cài và SHA-256. `tools/tai-apk.mjs` ghim, tải và kiểm tệp; CI kiểm lại tệp trên site sau khi triển khai. Thêm trang `404.html`.
 
 ### Sửa
+- Trang trò chơi và màn Giới thiệu của gói Flutter chung viết lại lời giới thiệu, bỏ dòng Giá; nút giấy phép đổi thành "Giấy phép phần mềm".
 - Gói Flutter chung: lượt chơi 0 điểm không còn được báo "Kỷ lục mới!" và không vào bảng kỷ lục.
 - Gói Flutter chung: màu nhấn chế độ Tối đạt 4,5:1; hộp hướng dẫn, tạm dừng, kết quả không tràn ở cỡ chữ 2,0; biểu tượng thanh trạng thái
   đọc được trên AppBar trong suốt. `dong-bo-goi-flutter.mjs` thêm `--chi <id>`.
