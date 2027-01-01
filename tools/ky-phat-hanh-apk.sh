@@ -8,15 +8,16 @@
 # Chạy ở TERMINAL RIÊNG của chủ dự án:  bash tools/ky-phat-hanh-apk.sh <id> [--nhap]
 #   --nhap : tạo bản phát hành ở dạng nháp (xem lại trên GitHub rồi mới công bố). Game có cả Windows: xem tools/dang-ban.sh
 #   --thu  : chỉ tải, ký, kiểm chữ ký và in SHA256SUMS - KHÔNG tạo repo, KHÔNG đăng
+#   --thu=<thư mục> : như --thu, chép APK đã ký vào thư mục đó để cài thử trên máy thật TRƯỚC khi đăng
 # Cần: gh (đăng nhập tài khoản có quyền ghi TsuGameLabs), Android SDK build-tools (apksigner), JDK, khoá từ tao-khoa-ky-apk.sh.
 set -Eeuo pipefail
 # Dừng giữa chừng thì nói rõ ở đâu: lượt 1.2.0 (01/01/2027) chỉ đăng được phần Android mà không ai thấy phần Windows đã hỏng.
 trap 'echo "CHƯA XONG: dừng ở $(basename "${BASH_SOURCE[0]}") dòng $LINENO. Sửa lỗi in phía trên rồi chạy lại đúng lệnh này." >&2' ERR
 umask 077
 
-id="${1:-}"; nhap=""; thu=0
-for co in "${@:2}"; do case "$co" in --nhap) nhap="--draft" ;; --thu) thu=1 ;; *) echo "Cờ lạ: $co" >&2; exit 2 ;; esac; done
-[[ "$id" =~ ^[a-z0-9-]+$ ]] || { echo "Dùng: bash tools/ky-phat-hanh-apk.sh <id> [--nhap] [--thu]" >&2; exit 2; }
+id="${1:-}"; nhap=""; thu=0; thu_ra=""
+for co in "${@:2}"; do case "$co" in --nhap) nhap="--draft" ;; --thu) thu=1 ;; --thu=?*) thu=1; thu_ra="${co#--thu=}" ;; *) echo "Cờ lạ: $co" >&2; exit 2 ;; esac; done
+[[ "$id" =~ ^[a-z0-9-]+$ ]] || { echo "Dùng: bash tools/ky-phat-hanh-apk.sh <id> [--nhap] [--thu[=<thư mục>]]" >&2; exit 2; }
 ORG=TsuGameLabs; REPO="$ORG/tsumind-$id"; PH="$ORG/tsumind-$id-releases"
 GOC="$(cd "$(dirname "$0")/.." && pwd)"
 # shellcheck source=tools/dang-ban.sh
@@ -65,7 +66,10 @@ done
 if [ -n "$ghim" ]; then node "$GOC/tools/mo-ta-goi.mjs" --ky "$id" "$ten_ver" "$tam/ra" "$pem" "$ghim"; fi
 mota=(); [ -z "$ghim" ] || mota=("$tam"/ra/*_update-android-*.json "$tam"/ra/*_update-android-*.json.sig)
 ( cd "$tam/ra" && sha256sum ./*.apk | sed 's| \./| |' > SHA256SUMS.txt )
-if [ "$thu" = 1 ]; then echo "THỬ: ký và kiểm đạt cho $id $ten_ver (main@${sha:0:7}), không đăng."; cat "$tam/ra/SHA256SUMS.txt"; exit 0; fi
+if [ "$thu" = 1 ]; then echo "THỬ: ký và kiểm đạt cho $id $ten_ver (main@${sha:0:7}), không đăng."; cat "$tam/ra/SHA256SUMS.txt"
+  if [ -n "$thu_ra" ]; then mkdir -p "$thu_ra"; cp "$tam"/ra/*.apk "$thu_ra/"; echo "APK đã ký ở $thu_ra"; fi
+  exit 0
+fi
 
 if ! gh repo view "$PH" >/dev/null 2>&1; then
   gh repo create "$PH" --public --description "Bản phát hành app Android $id (TsuMIND, TsuGameLabs) - chỉ tệp đã ký, không mã nguồn" \
