@@ -248,7 +248,7 @@ ${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)
       </section>
       <section>
         <h2>Quyền riêng tư</h2>
-        <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật. Không có tài khoản, không thu thập dữ liệu cá nhân.')}</p>
+        <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật.')}</p>
         <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>
       </section>
     </div>
