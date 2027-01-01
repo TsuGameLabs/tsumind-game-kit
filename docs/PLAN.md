@@ -103,6 +103,6 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
       (#13 repo game). Còn: `dell` thử máy thật và rà (kênh #46); chủ dự án ký, đăng bản đầu.
 - [x] **G11** (gói 0.6.0, có từ 1.1.2 / 1.2.2) Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
 - [ ] **G12** `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
-- [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Mã và bản phát hành xong 02/01/2027; còn đưa lên trang và đo trên máy thật.
+- [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Đã phát hành và lên trang 02/01/2027; còn đo trên máy thật.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
