@@ -15,6 +15,8 @@
   được, kèm hướng dẫn cài và SHA-256. `tools/tai-apk.mjs` ghim, tải và kiểm tệp; CI kiểm lại tệp trên site sau khi triển khai. Thêm trang `404.html`.
 
 ### Sửa
+- Gói Flutter chung 0.6.1: phát tiếng ở luồng riêng. Trước đó mỗi tiếng làm khựng hình 45-90 ms trên điện thoại thật vì `SoundPool.play` chờ dịch
+  vụ âm thanh ngay trên luồng vẽ.
 - Mục Quyền riêng tư ở trang trò chơi và màn Giới thiệu chỉ mô tả nơi lưu tiến độ và kết nối mạng, bỏ "không tài khoản", "không thu thập dữ liệu".
 - Trang trò chơi và màn Giới thiệu của gói Flutter chung viết lại lời giới thiệu, bỏ dòng Giá; nút giấy phép đổi thành "Giấy phép phần mềm".
 - Gói Flutter chung: lượt chơi 0 điểm không còn được báo "Kỷ lục mới!" và không vào bảng kỷ lục.
