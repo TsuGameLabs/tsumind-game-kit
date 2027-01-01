@@ -7,7 +7,9 @@
 #   --nhap : tạo bản phát hành ở dạng nháp (xem lại trên GitHub rồi mới công bố)
 #   --thu  : chỉ tải, ký, tự kiểm và in SHA256SUMS - KHÔNG đăng
 # Cần: gh (đăng nhập tài khoản có quyền ghi TsuGameLabs), Node, khoá từ tao-khoa-updater.sh.
-set -euo pipefail
+set -Eeuo pipefail
+# Dừng giữa chừng thì nói rõ ở đâu: lượt 1.2.0 (01/01/2027) chỉ đăng được phần Android mà không ai thấy phần Windows đã hỏng.
+trap 'echo "CHƯA XONG: dừng ở $(basename "${BASH_SOURCE[0]}") dòng $LINENO. Sửa lỗi in phía trên rồi chạy lại đúng lệnh này." >&2' ERR
 umask 077
 
 id="${1:-}"; nhap=""; thu=0
