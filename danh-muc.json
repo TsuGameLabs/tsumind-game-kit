@@ -439,7 +439,7 @@
       "app": {
         "android_id": "com.tsumind.luyengophim",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.1.1",
+        "phien_ban": "1.2.1",
         "android_toi_thieu": "7.0",
         "mau": "#1B4F8F",
         "anh": [
@@ -481,41 +481,19 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-luyen-go-phim-1.1.1-arm64-v8a.apk",
+            "tep": "tsumind-luyen-go-phim-1.2.1-arm64-v8a.apk",
             "byte": 18129741,
-            "sha256": "af44b8ee03db6b513af62ca5b37528f34f0fcb72acfbb70ca162c7390afe9082"
+            "sha256": "e312b214e259c45a2f91941a9f673f998f433ada2c8d5b2612ba956bfa9ced66"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-luyen-go-phim-1.1.1-armeabi-v7a.apk",
+            "tep": "tsumind-luyen-go-phim-1.2.1-armeabi-v7a.apk",
             "byte": 15668053,
-            "sha256": "4922a238b8d134b8cc13b7d7f3927ab93fc4f75d9e5831ba5db45947aff2d1f7"
-          }
-        ],
-        "mo_ta": [
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-arm64-v8a.json",
-            "byte": 236,
-            "sha256": "8aa6f8377065fe995b74274383dc0d79e366caef6bfe1fefb48c29b3e985840a"
-          },
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-arm64-v8a.json.sig",
-            "byte": 151,
-            "sha256": "f1ffac298c1dac6b5bd615c6ff07dd360dc9f7ca4cfbe016dc26bcee30b2c742"
-          },
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-armeabi-v7a.json",
-            "byte": 240,
-            "sha256": "5435539deefc0545a6086e8c557bcf96ac97105a23ed8f981bf5b5ea93fcd343"
-          },
-          {
-            "tep": "tsumind-luyen-go-phim_1.1.1_update-android-armeabi-v7a.json.sig",
-            "byte": 151,
-            "sha256": "9f15e0fb1ff03e05f80f057005f0bc268e3661cab5ea77f09f1b5bac3d6d4fe2"
+            "sha256": "2c1df527a1a2dbd4c1c2c18633488a25597bd4894f6af84c581a6febc6b560f8"
           }
         ],
         "windows": {
-          "trang_thai": "sap-ra-mat",
+          "trang_thai": "da-phat-hanh",
           "phien_ban": "1.2.1",
           "anh": [
             {
@@ -534,8 +512,50 @@
               "tep": "windows-4-chon-bai.webp",
               "mo_ta": "Sáu loại bài, bốn mức độ, ba thời lượng"
             }
+          ],
+          "tep": [
+            {
+              "abi": "x64",
+              "tep": "tsumind-luyen-go-phim_1.2.1_windows-x64-setup.exe",
+              "byte": 11579584,
+              "sha256": "04ddb1d0b77902393ad4fc0e61de556ea4d9eb5bedeef740becdbcacad3323e1"
+            }
+          ],
+          "mo_ta": [
+            {
+              "tep": "tsumind-luyen-go-phim_1.2.1_update-windows-x64.json",
+              "byte": 238,
+              "sha256": "eeea5077259b4db957fbd1913402058b88e8ff862f9f668ee07f487f4fd3fa4b"
+            },
+            {
+              "tep": "tsumind-luyen-go-phim_1.2.1_update-windows-x64.json.sig",
+              "byte": 151,
+              "sha256": "f75bf0c063428f918b68725fb04c2d9bca2aceaa911f1a94826c688675bca8ac"
+            }
           ]
-        }
+        },
+        "mo_ta": [
+          {
+            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-arm64-v8a.json",
+            "byte": 236,
+            "sha256": "19a8d1fd52fd51e6a1220857c5ebe5628388d11a82be6748b7df3be5a3ce9e5b"
+          },
+          {
+            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-arm64-v8a.json.sig",
+            "byte": 151,
+            "sha256": "80d66c154f4fb4a18e122e91378ea9a7e5ed870ba2d1af6fb4202dbd3b99e3d9"
+          },
+          {
+            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-armeabi-v7a.json",
+            "byte": 240,
+            "sha256": "9fcf8e3b1d81fec705a64bce75d62cf42d6bda176f7498d05c798f3603a62422"
+          },
+          {
+            "tep": "tsumind-luyen-go-phim_1.2.1_update-android-armeabi-v7a.json.sig",
+            "byte": 151,
+            "sha256": "0ed2eca81d1a53d5615247fac6af9e35a30b81d28ec58d3b12abcbc4c9551fa5"
+          }
+        ]
       }
     },
     {
