@@ -96,7 +96,7 @@ mục đích thương mại khi chưa có văn bản cho phép của TsuMIND.
   tài sản thương hiệu TsuMIND, sinh bởi `TsuGameLabs/tsumind-game-kit` (`tools/sinh-thuong-hieu.mjs`) từ bản đã qua dây
   chuyền chính thức `tsumind-org/tsumind` (`packages/brand/build-assets.js`). Chữ trên ảnh chia sẻ: phông Be Vietnam
   Pro (SIL Open Font License 1.1).
-""" + ("""- Mã nguồn ứng dụng phát triển từ dự án mã nguồn mở của Daniel-wambua, giấy phép MIT (xem `LICENSE`; giữ nguyên
+""" + ("""- Mã nguồn ứng dụng phát triển từ dự án của Daniel-wambua, giấy phép MIT (xem `LICENSE`; giữ nguyên
   dòng bản quyền gốc khi phân phối). Phụ thuộc npm: xem `client/package-lock.json`.
 """ if mit else ''), de)
 

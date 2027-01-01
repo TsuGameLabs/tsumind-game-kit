@@ -172,7 +172,6 @@ ${b.anh.map((x, i) => `        <li>
     applicationCategory: 'GameApplication',
     operatingSystem: nenTang,
     inLanguage: 'vi',
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'VND' },
     publisher: { '@type': 'Organization', name: 'TsuMIND' },
     ...(coApk && { softwareVersion: a.phien_ban, fileSize: mb(a.apk[0].byte), downloadUrl: `https://${SITE.mien}/tai/${a.apk[0].tep}` }),
     url
@@ -243,14 +242,13 @@ ${tinhNang}
         <h2>Thông tin</h2>
         <dl>
           <dt>Nền tảng</dt><dd>${thoat(nenTang)}</dd>
-${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}${coWin ? `          <dt>Dung lượng bản Windows</dt><dd>${mb(a.windows.tep[0].byte)}</dd>\n` : ''}          <dt>Giá</dt><dd>Miễn phí, không quảng cáo</dd>
-          <dt>Mạng</dt><dd>${thoat(a.mang || 'Chơi không cần mạng; chỉ dùng mạng để kiểm tra và tải bản cập nhật')}</dd>
+${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)).join(' hoặc ')}, tuỳ máy</dd>\n` : ''}${coWin ? `          <dt>Dung lượng bản Windows</dt><dd>${mb(a.windows.tep[0].byte)}</dd>\n` : ''}          <dt>Mạng</dt><dd>${thoat(a.mang || 'Chơi không cần mạng; chỉ dùng mạng để kiểm tra và tải bản cập nhật')}</dd>
           <dt>Ngôn ngữ</dt><dd>Tiếng Việt</dd>
         </dl>
       </section>
       <section>
         <h2>Quyền riêng tư</h2>
-        <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật. Không có tài khoản, không quảng cáo, không thu thập dữ liệu cá nhân.')}</p>
+        <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật. Không có tài khoản, không thu thập dữ liệu cá nhân.')}</p>
         <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>
       </section>
     </div>
