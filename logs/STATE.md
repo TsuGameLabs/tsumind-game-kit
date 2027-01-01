@@ -14,7 +14,7 @@
   repo công khai là chủ ý, game mới tên Hợp Nhất Hình Tròn (PLAN G9, G10). Bản Windows: repo game #64, gói chung 0.4.0,
   `tools/phat-hanh-windows.sh`, bản kê kênh `windows`. CI Windows cài, mở, cập nhật, gỡ đạt. Repo game `main` `08cc2b0` xanh cả Android và Windows. 1.2.0 KHÔNG đăng (Android không gõ được dấu: `enableSuggestions: false` bị bàn phím coi là ô mật khẩu), thay bằng 1.2.1.
   1.2.1 ĐÃ CÔNG BỐ 01/01/2027 cho cả hai nền tảng (chủ dự án cho phép agent tự ký lượt này). Laban Key trên máy ảo Android 11: Telex ra "yêu sáu chiều"; bản lỗi để nguyên "yeeu".
-  CHƯA thử: VNI, bàn phím Samsung, điện thoại thật, máy Windows thật. Khung có nhóm kiểm 9 chặn lỗi này (#75, phiếu DELL: kênh #47).
+  Đạt trên SM-M325FV (Android 13) với APK đã phát hành: Telex và VNI, Laban Key và bàn phím Samsung, bài Từ. CHƯA thử: 5 loại bài còn lại, máy Windows thật. Khung có nhóm kiểm 9 chặn lỗi này (#75, phiếu DELL: kênh #47).
   Hợp Nhất Hình Tròn: `dell` giữ repo và thử máy thật, LM không ghi vào đó, hoãn ký 1.0.0 (kênh #46). Núi Cấm 3D: nháp 0.94.0 đã ký, chờ phiên `tsumind-nuicam3d` thử máy thật.
   Runner `dell` ngừng nhận việc: đã xoá biến `CI_RUNNER` (trước là `tsu-ci`) ở game-kit,
   noi-hinh-giong-nhau, luyen-go-phim; ba game kia vẫn `tsu-ci`.
