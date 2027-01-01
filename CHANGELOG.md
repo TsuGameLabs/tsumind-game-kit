@@ -6,6 +6,8 @@
 
 ### Thêm
 
+- Gói Flutter chung 0.8.0: phiên chơi có chế độ khách và đăng nhập tuỳ chọn, màn chọn lối vào, mục "Tài khoản và dữ liệu" trong Cài đặt, tự ghép
+  bản sao lưu (`PhienChoi`, `KhoTienDo`, `SoKyLuc.ghep`; ADR-0007, đề xuất). Kit không gọi mạng; chưa trò chơi nào dùng.
 - Trang `game.tsumind.com/nuicam3d/` cho app Núi Cấm 3D (sắp ra mắt). Bộ sinh trang nhận trò chơi nằm ngang (`app.huong`) và app có dùng mạng
   (`app.mang`, `app.rieng_tu`).
 - Site trò chơi có bộ chọn giao diện Sáng / Tối / Hệ thống ở chân trang, mặc định theo hệ thống.
@@ -15,6 +17,8 @@
   được, kèm hướng dẫn cài và SHA-256. `tools/tai-apk.mjs` ghim, tải và kiểm tệp; CI kiểm lại tệp trên site sau khi triển khai. Thêm trang `404.html`.
 
 ### Sửa
+- Mục Quyền riêng tư ở trang trò chơi và màn Giới thiệu chỉ mô tả nơi lưu tiến độ và kết nối mạng, bỏ "không tài khoản", "không thu thập dữ liệu".
+- Trang trò chơi và màn Giới thiệu của gói Flutter chung viết lại lời giới thiệu, bỏ dòng Giá; nút giấy phép đổi thành "Giấy phép phần mềm".
 - Gói Flutter chung: lượt chơi 0 điểm không còn được báo "Kỷ lục mới!" và không vào bảng kỷ lục.
 - Gói Flutter chung: màu nhấn chế độ Tối đạt 4,5:1; hộp hướng dẫn, tạm dừng, kết quả không tràn ở cỡ chữ 2,0; biểu tượng thanh trạng thái
   đọc được trên AppBar trong suốt. `dong-bo-goi-flutter.mjs` thêm `--chi <id>`.

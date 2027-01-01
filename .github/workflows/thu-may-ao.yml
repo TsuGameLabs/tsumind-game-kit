@@ -1,0 +1,73 @@
+name: Thử máy ảo Android
+
+# Chạy bản release của từng game trên máy ảo Android trước khi ký (cổng ADR-0002 mục 3.4). Hai lượt mỗi game: bản đúng số, rồi bản giả
+# số cũ 1.0.0 để màn "Cần cập nhật ứng dụng" chạy thật. Hỏng khi app thoát, treo hoặc không mở được. Không ký, không đăng, không secret.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  thu:
+    name: ${{ matrix.id }}${{ matrix.hau_to }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        # Máy ảo không màn hình của GitHub có lúc tự sập (tiến trình emulator chết) khi Impeller vẽ hai game nhiều hình động.
+        # Hai game đó chạy bằng Skia ("-skia") để vẫn thử được mã của app; phần dựng hình bằng Impeller phải xem trên máy thật.
+        include:
+          - { id: luyen-go-phim, hau_to: '', ref: main }
+          - { id: lat-manh-ghep, hau_to: '', ref: main }
+          - { id: noi-hinh-giong-nhau, hau_to: '', ref: main }
+          - { id: xin-chao-nui-cam, hau_to: -skia, ref: main }
+          - { id: chu-chim-vo-canh, hau_to: -skia, ref: main }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: TsuGameLabs/tsumind-${{ matrix.id }}
+          path: game
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Flutter 3.50.3 (ghim thẻ và commit, như android.yml của repo game)
+        run: |
+          git clone --quiet --depth 1 --branch 3.50.3 https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = 493b58a7f990b9f69491a0116208c713946ece77
+          "$RUNNER_TEMP/flutter/bin/flutter" --disable-analytics
+      - name: Dựng hai APK x86_64
+        working-directory: game/app
+        env:
+          HAU_TO: ${{ matrix.hau_to }}
+        run: |
+          if [ "$HAU_TO" = -skia ]; then
+            sed -i 's|</application>|<meta-data android:name="io.flutter.embedding.android.EnableImpeller" android:value="false" /></application>|' android/app/src/main/AndroidManifest.xml
+            grep -q EnableImpeller android/app/src/main/AndroidManifest.xml
+          fi
+          flutter pub get --enforce-lockfile
+          flutter build apk --release --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/moi.apk"
+          ver=$(awk '/^version:/{print $2; exit}' pubspec.yaml); ver=${ver%%+*}
+          sed -i "s/^version:.*/version: 1.0.0+1/" pubspec.yaml
+          grep -rlF "'$ver'" lib | xargs sed -i "s/'${ver//./\\.}'/'1.0.0'/"
+          flutter build apk --release --target-platform android-x64
+          cp build/app/outputs/flutter-apk/app-release.apk "$RUNNER_TEMP/cu.apk"
+      - name: Chạy trên máy ảo
+        env:
+          ID: ${{ matrix.id }}
+        run: bash tools/thu-may-ao.sh "$ID" "$RUNNER_TEMP/moi.apk" "$RUNNER_TEMP/cu.apk" "$RUNNER_TEMP/anh"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: thu-may-ao-${{ matrix.id }}${{ matrix.hau_to }}
+          path: ${{ runner.temp }}/anh
+          retention-days: 7

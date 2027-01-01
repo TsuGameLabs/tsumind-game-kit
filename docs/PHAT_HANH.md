@@ -123,6 +123,12 @@ Gửi 5 dòng công khai `<id>-updater-1:<khoá>` cho agent. Agent ghim vào `TS
 chạy `ky-phat-hanh-apk.sh`. Kịch bản ký tự tạo `tsumind-<id>_<bản>_update-android-<abi>.json` + `.sig`, đối chiếu khoá trên máy với khoá ghim
 trong app (lệch thì dừng) và đăng cùng APK; `tai-apk.mjs --cap-nhat` ghim chúng vào `app.mo_ta` để site phục vụ ở `/tai/`.
 
+### 2.3.1. Thử trên máy ảo trước khi ký
+
+`gh workflow run thu-may-ao.yml --ref main`: cài bản release của 5 game từ `main`, mở, bấm ngẫu nhiên 600 lần, rồi chạy bản giả số cũ để màn "Cần cập
+nhật ứng dụng" hiện thật. Ảnh và nhật ký nằm ở artifact. Dòng "máy ảo sập" là tiến trình emulator của runner chết, không phải app thoát. Đạt ở đây không
+thay cho thử trên máy thật.
+
 ### 2.4. Phát hành game có cả Android và Windows (Luyện Gõ Phím, ADR-0005)
 
 Một phiên bản là MỘT bản phát hành `v<phiên bản>` chứa cả APK và bộ cài. Hai kịch bản chạy thứ tự nào cũng được: cái đầu tạo bản phát hành,
