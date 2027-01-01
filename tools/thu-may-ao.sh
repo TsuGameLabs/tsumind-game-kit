@@ -6,19 +6,25 @@ sdk="${ANDROID_HOME:?}"; export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmd
 sudo chmod 666 /dev/kvm
 # avdmanager và emulator tìm máy ảo ở hai chỗ khác nhau khi runner đặt XDG_CONFIG_HOME: chỉ rõ một thư mục.
 export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
-img='system-images;android-34;google_apis;x86_64'
+img='system-images;android-30;google_apis;x86_64'
 # `yes` nhận SIGPIPE khi sdkmanager xong trước: không để pipefail coi là lỗi.
 { yes 2>/dev/null || true; } | sdkmanager --install "$img" emulator platform-tools >/dev/null
 echo no | avdmanager create avd -n thu -k "$img" -d pixel_5 --force >/dev/null
-emulator -avd thu -no-window -no-audio -no-boot-anim -no-snapshot -memory 4096 -gpu swangle_indirect >"$anh/may-ao.txt" 2>&1 &
-# shellcheck disable=SC2016
-timeout 400 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done'
-sleep 20; adb shell input keyevent 82
+# Bộ dựng hình phần mềm của máy ảo đôi khi tự sập (mất thiết bị). Khi đó dựng máy ảo mới và làm lại lượt đang dở, tối đa 4 lần;
+# app thoát mà máy ảo còn sống thì là lỗi của app, không thử lại.
+mo_may() {
+  adb kill-server >/dev/null 2>&1 || true
+  emulator -avd thu -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -memory 3072 -gpu swiftshader_indirect >>"$anh/may-ao.txt" 2>&1 &
+  may=$!
+  # shellcheck disable=SC2016
+  timeout 300 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done' || return 1
+  sleep 20; adb shell input keyevent 82
+}
+con_song() { kill -0 "$may" 2>/dev/null && [ "$(timeout 20 adb get-state 2>/dev/null)" = device ]; }
 
-loi=0
 chay() { # <tên> <apk> <có thao tác ngẫu nhiên: 1|0>
   local ten=$1 apk=$2 pid sau
-  adb install -r "$apk" >/dev/null; adb logcat -c
+  adb install -r "$apk" >/dev/null || loi=1; adb logcat -c
   adb shell am start -W -n "$goi/.MainActivity" | tee "$anh/$ten-mo.txt"
   grep -q '^Status: ok' "$anh/$ten-mo.txt" || { echo "::error::$id $ten: không mở được"; loi=1; }
   sleep 20; pid=$(adb shell pidof "$goi" | tr -d '\r' || true); adb exec-out screencap -p >"$anh/$ten-1.png"
@@ -33,7 +39,20 @@ chay() { # <tên> <apk> <có thao tác ngẫu nhiên: 1|0>
   if grep -E "FATAL EXCEPTION|Fatal signal|E flutter|ANR in $goi" "$anh/$ten-logcat.txt" | grep -v "EGL Error: Success"; then echo "::error::$id $ten: có lỗi trong nhật ký"; loi=1; fi
   adb uninstall "$goi" >/dev/null
 }
-chay moi "$moi" 1
-chay so-cu "$cu" 0
+luot() {
+  local lan
+  for lan in 1 2 3 4; do
+    if [ "$lan" -gt 1 ] || ! con_song; then [ -z "$may" ] || kill "$may" 2>/dev/null || true; sleep 3; mo_may || continue; fi
+    if (loi=0; chay "$@"; exit "$loi"); then echo "$id $1: đạt (lần $lan)"; return 0; fi
+    sleep 5
+    if con_song; then return 1; fi
+    echo "::warning::$id $1: máy ảo sập ở lần $lan, dựng lại"
+  done
+  echo "::error::$id $1: máy ảo sập cả 4 lần, CHƯA thử được"; return 1
+}
+may=; mo_may || true
+hong=0
+luot moi "$moi" 1 || hong=1
+luot so-cu "$cu" 0 || hong=1
 adb emu kill || true
-exit "$loi"
+exit "$hong"
