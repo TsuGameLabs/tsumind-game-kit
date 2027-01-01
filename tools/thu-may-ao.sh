@@ -4,6 +4,8 @@ set -euo pipefail
 id=$1 moi=$2 cu=$3 anh=$4; goi="com.tsumind.${id//-/}"; mkdir -p "$anh"
 sdk="${ANDROID_HOME:?}"; export PATH="$sdk/platform-tools:$sdk/emulator:$sdk/cmdline-tools/latest/bin:$PATH"
 sudo chmod 666 /dev/kvm
+# avdmanager và emulator tìm máy ảo ở hai chỗ khác nhau khi runner đặt XDG_CONFIG_HOME: chỉ rõ một thư mục.
+export ANDROID_AVD_HOME="$HOME/.android/avd"; mkdir -p "$ANDROID_AVD_HOME"
 img='system-images;android-30;google_apis;x86_64'
 # `yes` nhận SIGPIPE khi sdkmanager xong trước: không để pipefail coi là lỗi.
 { yes 2>/dev/null || true; } | sdkmanager --install "$img" emulator platform-tools >/dev/null
