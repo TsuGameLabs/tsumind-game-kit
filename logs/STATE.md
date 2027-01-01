@@ -12,8 +12,11 @@
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
   01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. CHỦ DỰ ÁN ĐỔI HƯỚNG 01/01/2027: Luyện Gõ Phím SONG SONG Android + Windows (ADR-0005),
   repo công khai là chủ ý, game mới tên Hợp Nhất Hình Tròn (PLAN G9, G10). Bản Windows: repo game #64, gói chung 0.4.0,
-  `tools/phat-hanh-windows.sh`, bản kê kênh `windows`. CI Windows cài, mở, cập nhật, gỡ đạt. Repo game `main` `3fac445` xanh cả Android và Windows. CHỦ DỰ ÁN CÒN PHẢI: đăng 1.2.0 (`docs/PHAT_HANH.md` 2.4), cài thử máy thật.
-  Sau đó agent chạy `node tools/tai-apk.mjs --cap-nhat luyen-go-phim 1.2.0`. Runner `dell` ngừng nhận việc: đã xoá biến `CI_RUNNER` (trước là `tsu-ci`) ở game-kit,
+  `tools/phat-hanh-windows.sh`, bản kê kênh `windows`. CI Windows cài, mở, cập nhật, gỡ đạt. Repo game `main` `08cc2b0` xanh cả Android và Windows. 1.2.0 KHÔNG đăng (Android không gõ được dấu: `enableSuggestions: false` bị bàn phím coi là ô mật khẩu), thay bằng 1.2.1.
+  CHỦ DỰ ÁN CÒN PHẢI: ký 1.2.1 vào nháp (`docs/PHAT_HANH.md` 2.4), thử Telex và VNI trên điện thoại thật rồi mới Publish. Khung có nhóm kiểm 9 chặn lỗi này (#75, phiếu DELL: kênh #47).
+  Hợp Nhất Hình Tròn: `dell` giữ repo và thử máy thật, LM không ghi vào đó, hoãn ký 1.0.0 (kênh #46). Núi Cấm 3D: nháp 0.94.0 đã ký, chờ phiên `tsumind-nuicam3d` thử máy thật.
+  Repo game `luyen-go-phim` PR #67 (khung + tài liệu) chỉ gộp SAU khi ký 1.2.1: kịch bản ký lấy APK của commit đầu `main`.
+  Sau đó agent chạy `node tools/tai-apk.mjs --cap-nhat luyen-go-phim 1.2.1`. Runner `dell` ngừng nhận việc: đã xoá biến `CI_RUNNER` (trước là `tsu-ci`) ở game-kit,
   noi-hinh-giong-nhau, luyen-go-phim; ba game kia vẫn `tsu-ci`.
   Đọc `logs/handover/20261227_BG-0043_hoan-thien-giao-dien-5-game-va-go-pages.md`.
   30/12/2026 (LM): phần A (A0-A4), B1, B2, C1-C6 XONG. 5 giao diện 1.1.0 đã gộp vào `main` từng repo; gói chung #53. 4 game đã gỡ khỏi Pages,
