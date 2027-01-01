@@ -6,6 +6,8 @@
 
 ### Thêm
 
+- Gói Flutter chung 0.8.0: phiên chơi có chế độ khách và đăng nhập tuỳ chọn, màn chọn lối vào, mục "Tài khoản và dữ liệu" trong Cài đặt, tự ghép
+  bản sao lưu (`PhienChoi`, `KhoTienDo`, `SoKyLuc.ghep`; ADR-0007, đề xuất). Kit không gọi mạng; chưa trò chơi nào dùng.
 - Trang `game.tsumind.com/nuicam3d/` cho app Núi Cấm 3D (sắp ra mắt). Bộ sinh trang nhận trò chơi nằm ngang (`app.huong`) và app có dùng mạng
   (`app.mang`, `app.rieng_tu`).
 - Site trò chơi có bộ chọn giao diện Sáng / Tối / Hệ thống ở chân trang, mặc định theo hệ thống.
