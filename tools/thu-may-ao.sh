@@ -12,9 +12,13 @@ img='system-images;android-30;google_apis;x86_64'
 echo no | avdmanager create avd -n thu -k "$img" -d pixel_5 --force >/dev/null
 # Bộ dựng hình phần mềm của máy ảo đôi khi tự sập (mất thiết bị). Khi đó dựng máy ảo mới và làm lại lượt đang dở, tối đa 4 lần;
 # app thoát mà máy ảo còn sống thì là lỗi của app, không thử lại.
-mo_may() {
+# Mọi lệnh adb có hạn giờ: máy ảo mất thì `adb logcat` chờ thiết bị mãi.
+adb() { timeout -k 5 "${HAN:-60}" adb "$@"; }
+# Mỗi lần thử một bộ dựng hình; `guest` dựng hình ngay trong máy ảo nên không qua phần hay sập.
+bo_hinh=(swiftshader_indirect guest swangle_indirect guest)
+mo_may() { # <lần thử>
   adb kill-server >/dev/null 2>&1 || true
-  emulator -avd thu -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -memory 3072 -gpu swiftshader_indirect >>"$anh/may-ao.txt" 2>&1 &
+  emulator -avd thu -no-window -no-audio -no-boot-anim -no-snapshot -wipe-data -memory 3072 -gpu "${bo_hinh[$1-1]}" >>"$anh/may-ao.txt" 2>&1 &
   may=$!
   # shellcheck disable=SC2016
   timeout 300 bash -c 'adb wait-for-device; until [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d "\r")" = 1 ]; do sleep 3; done' || return 1
@@ -24,12 +28,12 @@ con_song() { kill -0 "$may" 2>/dev/null && [ "$(timeout 20 adb get-state 2>/dev/
 
 chay() { # <tên> <apk> <có thao tác ngẫu nhiên: 1|0>
   local ten=$1 apk=$2 pid sau
-  adb install -r "$apk" >/dev/null || loi=1; adb logcat -c
+  HAN=240 adb install -r "$apk" >/dev/null || loi=1; adb logcat -c
   adb shell am start -W -n "$goi/.MainActivity" | tee "$anh/$ten-mo.txt"
   grep -q '^Status: ok' "$anh/$ten-mo.txt" || { echo "::error::$id $ten: không mở được"; loi=1; }
   sleep 20; pid=$(adb shell pidof "$goi" | tr -d '\r' || true); adb exec-out screencap -p >"$anh/$ten-1.png"
   if [ "$3" = 1 ]; then
-    adb shell monkey -p "$goi" --pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 --throttle 100 -s 7 600 >"$anh/$ten-monkey.txt" 2>&1 || loi=1
+    HAN=400 adb shell monkey -p "$goi" --pct-syskeys 0 --pct-appswitch 0 --pct-anyevent 0 --throttle 100 -s 7 600 >"$anh/$ten-monkey.txt" 2>&1 || loi=1
     sleep 3; adb exec-out screencap -p >"$anh/$ten-2.png"
   fi
   sau=$(adb shell pidof "$goi" | tr -d '\r' || true)
@@ -42,15 +46,15 @@ chay() { # <tên> <apk> <có thao tác ngẫu nhiên: 1|0>
 luot() {
   local lan
   for lan in 1 2 3 4; do
-    if [ "$lan" -gt 1 ] || ! con_song; then [ -z "$may" ] || kill "$may" 2>/dev/null || true; sleep 3; mo_may || continue; fi
+    if [ "$lan" -gt 1 ] || ! con_song; then [ -z "$may" ] || kill "$may" 2>/dev/null || true; pkill -9 qemu-system || true; sleep 3; mo_may "$lan" || continue; fi
     if (loi=0; chay "$@"; exit "$loi"); then echo "$id $1: đạt (lần $lan)"; return 0; fi
     sleep 5
     if con_song; then return 1; fi
-    echo "::warning::$id $1: máy ảo sập ở lần $lan, dựng lại"
+    echo "::warning::$id $1: máy ảo sập ở lần $lan, dựng lại (bộ dựng hình ${bo_hinh[lan-1]})"
   done
   echo "::error::$id $1: máy ảo sập cả 4 lần, CHƯA thử được"; return 1
 }
-may=; mo_may || true
+may=; mo_may 1 || true
 hong=0
 luot moi "$moi" 1 || hong=1
 luot so-cu "$cu" 0 || hong=1
