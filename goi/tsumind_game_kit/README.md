@@ -11,6 +11,7 @@ mọi game nhận khi nâng thẻ.
 | `CaiDat`, `PhanHoi` | `lib/src/cai_dat.dart` | Âm thanh, rung, giảm chuyển động, Sáng/Tối/Theo máy; phản hồi chạm |
 | `AmThanh`, `Tieng` | `lib/src/am_thanh.dart`, `android/` | Bảy tiếng ngắn trong `assets/am/` phát bằng `SoundPool`; sinh lại bằng `python3 tools/sinh-am-thanh.py`. Máy không phát được thì game vẫn chạy, chỉ không có tiếng |
 | `SoKyLuc`, `KetQuaLuot` | `lib/src/ky_luc.dart` | Kỷ lục theo cấp, sao 0-3, mở khoá cấp kế khi cấp trước có sao |
+| `TaiKhoan`, `DongBoTienDo`, `KhoDriveRieng` | `lib/src/tai_khoan/` | Đăng nhập tuỳ chọn, đồng bộ và xoá tiến độ trên đám mây (ADR-0007, đề xuất). Chưa có lớp Google thật, chưa dùng trong game |
 | `chayGame`, `UngDungGame`, `DichVuGame`, `TuTamDung` | `lib/src/ung_dung.dart` | Khởi động app, khoá hướng, cung cấp dịch vụ xuống cây widget, tự tạm dừng khi rời app |
 | `ManMoDau`, `ManCaiDat`, `ManGioiThieu`, `moHuongDan`, `moTamDung`, `moKetQua`, `HangSao`, `OSoLieu` | `lib/src/man_hinh.dart` | Các màn và hộp thoại chung |
 
