@@ -17,12 +17,18 @@ có thể mất ván và mất kết quả chưa ghi.
 4. "Phiên bản không chính thức" khoá ngay, không hoãn.
 5. Xin Chào Núi Cấm tự lưu ván nên chỉ hoãn lúc đang diễn nước đi cuối và ghi kết quả.
 
+6. Trước khi khoá: ghi kết quả và tiến độ xuống máy, chờ tối đa 3 giây; lỗi hoặc quá giờ thì vẫn khoá. Lúc chờ không chạm được.
+7. Hạn 10 phút đo bằng đồng hồ máy tính cả lúc ngủ (`CLOCK_BOOTTIME`, `GetTickCount64`), nên chỉnh giờ hay xuống nền không kéo dài được.
+   Có thêm bản mới hơn nữa vẫn giữ hạn cũ. Đang hoãn thì ván mới không được tính.
+8. Bản đang chạy thấp hơn `min` của bản kê: không hoãn.
+
+Điểm 6-8 có từ gói 0.6.0, theo `APP_INTEGRITY.md` 2.2.3 (bộ quy ước v13.197.0, chủ dự án đồng ý 01/01/2027, kênh #55).
+
 Mã: `CongCapNhat.datBan`, `hoanToiDa` và widget `GiuVan` trong gói `tsumind_game_kit` 0.5.0. Test ở `test/cap_nhat_test.dart`.
 
 ## Lệch chuẩn
 
-`APP_INTEGRITY.md` 2.2 ghi "có bản mới là khoá". Đây là điểm lệch có chủ ý, ghi ở `AGENTS.md` B.4 và đã đề xuất với bộ quy ước. Nếu bộ
-quy ước không nhận thì đặt `hoanToiDa` về 0.
+Bản quy ước repo đang dùng chưa có mục 2.2.3, nên điểm lệch còn ghi ở `AGENTS.md` B.4 tới khi repo lên v13.197.0.
 
 ## Phương án đã loại
 
