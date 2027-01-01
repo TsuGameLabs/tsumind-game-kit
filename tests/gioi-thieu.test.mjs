@@ -20,7 +20,7 @@ const NHAN_DIEN = [/<title>[^<]*\| TsuMIND<\/title>/, /<meta name="description" 
   /<html[^>]*data-theme="(light|dark)"/, /<body[^>]*data-platform="web"/]
 
 // Chủ dự án bỏ ba cụm này khỏi mọi nội dung người dùng thấy (01/01/2027).
-const BA_CUM = /(mã\s+)?nguồn\s+mở|không\s+(có\s+)?quảng\s+cáo|miễn\s+phí|open[\s-]source|\bno ads\b/iu
+const BA_CUM = /không\s+(có\s+)?tài\s+khoản|không\s+thu\s+thập|(mã\s+)?nguồn\s+mở|không\s+(có\s+)?quảng\s+cáo|miễn\s+phí|open[\s-]source|\bno ads\b/iu
 
 function kiemHtml (h) {
   for (const mau of NHAN_DIEN) assert.match(h, mau)
@@ -35,7 +35,7 @@ function kiemHtml (h) {
   assert.doesNotMatch(h, /"offers"/, 'giá 0 trong dữ liệu có cấu trúc hiện thành "Miễn phí" ở máy tìm kiếm')
 }
 
-test('gói Flutter chung và danh mục không dùng ba cụm đã bỏ', () => {
+test('gói Flutter chung và danh mục không dùng các cụm đã bỏ', () => {
   assert.doesNotMatch(JSON.stringify(DM), BA_CUM)
   const lib = new URL('../goi/tsumind_game_kit/lib/', import.meta.url)
   const tep = readdirSync(lib, { recursive: true }).filter(t => t.endsWith('.dart'))
