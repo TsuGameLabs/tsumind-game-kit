@@ -96,11 +96,12 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
 - [ ] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
       - 30/12/2026: 5 giao diện và gói chung đã gộp. Còn: chủ dự án ký + đăng 1.1.0, đo máy thật; agent đổi ảnh và APK trên site sau khi đăng.
-- [ ] **G9** Luyện Gõ Phím phát triển SONG SONG Android và Windows (ADR-0005, chủ dự án 01/01/2027; thay "chỉ Windows" của ADR-0004), bản 1.2.0 chung.
-      App Android đã khôi phục ở repo game (#65), `main` xanh. Còn: chủ dự án ký + cài thử máy thật + đăng 1.2.0; agent ghim lên site, kênh `github` và `windows` tự nâng.
+- [ ] **G9** Luyện Gõ Phím phát triển SONG SONG Android và Windows (ADR-0005, chủ dự án 01/01/2027; thay "chỉ Windows" của ADR-0004), bản 1.2.1 chung (1.2.0 bỏ vì Android không gõ được dấu).
+      App Android đã khôi phục ở repo game (#65), `main` xanh. Còn: chủ dự án ký + thử Telex/VNI trên máy thật + đăng 1.2.1; agent ghim lên site, kênh `github` và `windows` tự nâng.
 - [ ] **G10** Game thứ sáu **Hợp Nhất Hình Tròn** (tên cũ Giải Đố Núi Cấm, đổi theo yêu cầu chủ dự án 01/01/2027), id `hop-nhat-hinh-tron`.
-      Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Hai repo, thư mục và liên kết đã theo tên mới (01/01/2027). Còn: chủ dự án tạo khoá ký
-      và khoá updater; agent ghim vân tay + khoá updater; chủ dự án ký, thử máy thật, đăng bản đầu.
-- [ ] **G11** Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; thêm test `phienBan` khớp `pubspec.yaml` cho Lật Mảnh Ghép.
+      Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Hai repo, thư mục và liên kết đã theo tên mới (01/01/2027). Hai khoá đã tạo và ghim
+      (#13 repo game). Còn: `dell` thử máy thật và rà (kênh #46); chủ dự án ký, đăng bản đầu.
+- [ ] **G11** Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
+- [ ] **G12** `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
