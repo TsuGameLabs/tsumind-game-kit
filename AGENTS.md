@@ -55,7 +55,6 @@ node tools/dong-bo-khung.mjs --check        # khung đã đồng bộ tới mọ
 | --- | --- | --- |
 | Repo ở org `TsuGameLabs`, không ở `tsumind-org` (`AGENTS.md` mục 4) | Chủ project chọn org riêng cho mảng game (chat 12/11/2026) | Giữ |
 | Tài sản thương hiệu sinh bằng công cụ riêng (`tools/sinh-thuong-hieu.mjs`), không chạy thẳng `packages/brand/build-assets.js` | Dây chuyền chính thức chỉ ghi vào `apps/*/public/` của repo `tsumind`; ở đây chỉ THU NHỎ từ đầu ra của nó (`brand/NGUON.md`) | Đề xuất cho dây chuyền chính thức nhận thư mục đích tuỳ ý thì bỏ công cụ riêng |
-| Màn khoá cập nhật chờ hết ván, tối đa 10 phút (bản quy ước đang dùng, `APP_INTEGRITY.md` 2.2, ghi có bản mới là khoá) | Khoá giữa ván làm mất ván và kết quả chưa ghi (ADR-0006, LO-0126) | Bộ quy ước v13.197.0 đã nhận (mục 2.2.3); xoá dòng này khi repo lên bản đó |
 
 ### B.5. Việc riêng của repo cần biết trước khi sửa
 

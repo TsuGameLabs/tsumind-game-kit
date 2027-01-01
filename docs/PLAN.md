@@ -102,7 +102,8 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
       Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Hai repo, thư mục và liên kết đã theo tên mới (01/01/2027). Hai khoá đã tạo và ghim
       (#13 repo game). Còn: `dell` thử máy thật và rà (kênh #46); chủ dự án ký, đăng bản đầu.
 - [x] **G11** (gói 0.6.0, có từ 1.1.2 / 1.2.2) Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
-- [ ] **G12** `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
+- [x] **G12** (có ở cả 5 game: tệp `<id>-apk-choi-thu` của `android.yml`) `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
 - [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Đã phát hành và lên trang 02/01/2027; còn đo trên máy thật.
+- [ ] **G14** Màn dừng khi app bị can thiệp (`APP_INTEGRITY.md` 2.3.1, bộ quy ước v13.199.0): CHỜ mô-đun chung `tsumind_ui` phát hành, repo không được tự viết mã dò.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
