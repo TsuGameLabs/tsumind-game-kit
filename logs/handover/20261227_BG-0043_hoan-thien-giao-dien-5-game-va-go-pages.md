@@ -3,7 +3,7 @@
 - **Mã phiếu**: BG-0043
 - **Từ**: phiên game-kit máy `lm` - **Đến**: phiên game-kit kế tiếp, máy `lm`
 - **Thời điểm**: 27/12/2026
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (02/01/2027)
 - **Nhánh git**: không có việc dở; 5 repo game ở `main`, không có tệp chưa commit
 
 ## 1. Việc đã làm xong
@@ -115,3 +115,7 @@ Cập nhật 30/12/2026 (máy lm). Phần của agent xong trừ C7, chờ APK 1
 - Phần C: C1-C6 xong, đã gộp: xin-chao #23, lat-manh-ghep #26, noi-hinh #26, chu-chim #26, luyen-go-phim #56, gói chung game-kit #53. Chủ dự án uỷ
   quyền duyệt giao diện 29/12/2026. C7 làm cùng lúc ghim APK 1.1.0 (cách làm ở `logs/STATE.md`). C8: chủ dự án ký và đăng.
 - Giới hạn: Nối Hình cấp 7-8 trên máy hẹp có ô khoảng 43-47 dp, dưới 48 dp. Không khoá tệp ở `LOCKS.md` của 4 repo game làm sau trước khi sửa (sót).
+
+Đóng 02/01/2027: C7 và C8 xong, các bản từ 1.1.0 tới 1.2.0 / 1.3.0 đã ký, đăng và lên site. Phần còn lại theo dõi ở chỗ khác:
+- Khung hình trên máy thật: PLAN G16.
+- A5, xoá 4 project Pages cũ: việc của chủ dự án.

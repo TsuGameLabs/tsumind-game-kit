@@ -94,7 +94,7 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [x] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). 5/5 game v1.0.0 công khai
       26/12/2026 (lat-manh-ghep, luyen-go-phim, xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau); khoá ký sao lưu mã hoá (`~/.local/bin/sao-luu-khoa-ky.sh`, bản của bộ quy ước).
 - [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
-- [ ] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
+- [x] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
       - 30/12/2026: 5 giao diện và gói chung đã gộp. Còn: chủ dự án ký + đăng 1.1.0, đo máy thật; agent đổi ảnh và APK trên site sau khi đăng.
 - [ ] **G9** Luyện Gõ Phím phát triển SONG SONG Android và Windows (ADR-0005, chủ dự án 01/01/2027; thay "chỉ Windows" của ADR-0004), bản 1.2.1 chung (1.2.0 bỏ vì Android không gõ được dấu).
       App Android đã khôi phục ở repo game (#65), `main` xanh. 1.2.1 đã công bố và lên site 01/01/2027. Gõ dấu đạt trên SM-M325FV (Telex/VNI, Laban Key/Samsung). Còn: máy Windows thật.
@@ -102,7 +102,13 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
       Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Hai repo, thư mục và liên kết đã theo tên mới (01/01/2027). Hai khoá đã tạo và ghim
       (#13 repo game). `dell` đã rà và thử máy thật; chủ dự án đã ký, 1.0.0 lên trang 02/01/2027 (#87), 1.0.1 (#88) và 1.0.2 nối tiếp cùng ngày.
 - [x] **G11** (gói 0.6.0, có từ 1.1.2 / 1.2.2) Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
-- [ ] **G12** `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
-- [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Mã và bản phát hành xong 02/01/2027; còn đưa lên trang và đo trên máy thật.
+- [x] **G12** (có ở cả 5 game: tệp `<id>-apk-choi-thu` của `android.yml`) `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
+- [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Đã phát hành và lên trang 02/01/2027; còn đo trên máy thật.
+- [ ] **G14** Màn dừng khi app bị can thiệp (`APP_INTEGRITY.md` 2.3.1, bộ quy ước v13.199.0): CHỜ mô-đun chung `tsumind_ui` phát hành, repo không được tự viết mã dò.
+- [ ] **G15** Hai lối vào "Đăng nhập bằng Google" và "Chơi với tư cách khách" cho mọi game (ADR-0072 của bộ quy ước, Phase TC0): làm tiếp từ PR nháp #82.
+- [ ] **G16** Đạt cổng khung hình (`TESTING_QUALITY.md` 8.1: tối đa 0,1% khung trên 32 ms, không khung nào quá 51 ms) trước khi đăng 1.2.1 / 1.3.1.
+      Chơi tay trên OPPO CPH1989 (60 Hz) 02/01/2027, khung trên 32 ms: Chú Chim Vỗ Cánh 1/4300 (dài nhất 51,5 ms), Xin Chào Núi Cấm 0/7047 (27,3 ms) ĐẠT,
+      Lật Mảnh Ghép 19/3215, Nối Hình Giống Nhau 6/2756, Luyện Gõ Phím 11/1783 CHƯA ĐẠT. SM-M325FV (90 Hz): Chú Chim 0/8963 ĐẠT, bốn game còn lại chưa đo tay.
+      Ba game chưa đạt đã sửa (PR #44, #44, #77 của từng repo), CHƯA đo lại.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.

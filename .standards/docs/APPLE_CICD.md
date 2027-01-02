@@ -45,7 +45,7 @@ Phụ lục A (website/PWA trên Safari) · B (Codemagic, Xcode Cloud) · C (l�
 | R11 | Commit/PR **không** ghi đồng tác giả AI hay "Generated with" (sản phẩm đứng tên chủ dự án). Commit theo Conventional Commits tiếng Việt như repo đang dùng. |
 | R12 | Tôn trọng bảo vệ nhánh: bị từ chối ⇒ nhánh + PR, chờ CI xanh, không vượt. |
 | R13 | **0 đồng**: ngoại lệ DUY NHẤT đã có trong bộ quy ước là Apple Developer Program 99 USD/năm (`DISTRIBUTION_TRUST` bảng phí, 👤 trả). Không bật gói trả phí nào khác (Codemagic trả phí, phút macOS cho repo riêng tư, GitHub Team...). |
-| R14 | Nội dung công khai (README, mô tả cửa hàng, ghi chú phát hành) dùng "miễn phí, mã nguồn mở, không quảng cáo"; **cấm** "phi lợi nhuận / non-profit / từ thiện" (`PRODUCT_POLICY` 3.7.4). |
+| R14 | Nội dung công khai (README, mô tả cửa hàng, ghi chú phát hành) không dùng "miễn phí", "mã nguồn mở", "không quảng cáo"; **cấm** "phi lợi nhuận / non-profit / từ thiện" (`PRODUCT_POLICY` 3.7.4). |
 | R15 | AKB bắt buộc: `akb start` đầu phiên, `akb new issue|lesson` khi gặp lỗi > 10 phút, `akb close` + `akb sync` cuối phiên. |
 
 ---
@@ -73,7 +73,7 @@ Phụ lục A (website/PWA trên Safari) · B (Codemagic, Xcode Cloud) · C (l�
 | X17 | (1)(2) Codemagic dự phòng | Vượt hạn mức miễn phí là trả phí (R13) | Phụ lục B (không mặc định) |
 | X18 | (3) "$99 từ GitHub Sponsors / tài trợ" | Bộ quy ước ghi 👤 trả, dự kiến đầu 2027 | Theo bộ quy ước |
 | X19 | (3) PWA: `maximum-scale=1, user-scalable=no` | Vi phạm `ACCESSIBILITY` (WCAG 1.4.4 phóng to) | Phụ lục A: cấm chặn phóng to |
-| X20 | (1)(3) "phi lợi nhuận" | Cấm trong nội dung công khai (R14) | "miễn phí, mã nguồn mở" |
+| X20 | (1)(3) "phi lợi nhuận" | Cấm trong nội dung công khai (R14) | Không dùng, kể cả "miễn phí, mã nguồn mở" |
 | X21 | (2) Script tạo chứng chỉ Developer ID? Không nói | Khoá API **không** tạo được Developer ID (chỉ Account Holder) | `csr-devid` + 👤 tải lên + `import-devid` |
 | X22 | (2) Script cần `jq`, `python3-jwt` | Máy này không có `jq`; thêm phụ thuộc không cần | Chỉ `python3` + `python3-cryptography` (có sẵn), JSON bằng Python |
 | X23 | (1)(3) "Không lỗi dù nhỏ nhất trên mọi thiết bị Apple" | Không cấu hình nào bảo đảm được (App Review, iOS mới, phần cứng) | Mục 3: cam kết đúng mức + cổng kiểm thật |
@@ -211,7 +211,7 @@ Chạy script từ **bản sao trung tâm** của bộ quy ước (registry nằ
 `.standards/scripts/apple/` nhưng KHÔNG sửa registry ở đó):
 
 ```bash
-STD=~/projects/tsudev-standards/tsudev-standards
+STD=~/projects/tsumind-org/tsumind-standards
 git -C "$STD" pull --ff-only
 bash -n "$STD/scripts/apple/setup_apple_signing.sh" && "$STD/scripts/apple/setup_apple_signing.sh" doctor
 ```
@@ -251,7 +251,7 @@ iOS. Thêm/sửa dòng ⇒ PR bộ quy ước, chủ dự án xác nhận Bundle
 ### 7.5. Cách dùng (đúng thứ tự)
 
 ```bash
-S=~/projects/tsudev-standards/tsudev-standards/scripts/apple/setup_apple_signing.sh
+S=~/projects/tsumind-org/tsumind-standards/scripts/apple/setup_apple_signing.sh
 KEY_ID=ABCDE12345                                                  # 👤 đọc ở App Store Connect (H2) - thay giá trị
 ISSUER_ID=00000000-0000-0000-0000-000000000000                     # 👤 (H2) - thay giá trị
 $S doctor                                                          # công cụ, đồng hồ, gh
@@ -368,7 +368,7 @@ Khoá **phải có mặt** (workflow chặn nếu thiếu) để TestFlight khô
 **Phase 3 - Pilot (1 repo).** Đề xuất **sound-db** (không phần mở rộng, không quyền đặc biệt). Lotus-share để sau khi multicast được duyệt (AP1 mục 4.3 gợi ý lotus trước - đổi vì chờ duyệt multicast lâu; 👤 có thể chọn khác).
 
 ```bash
-S=~/projects/tsudev-standards/tsudev-standards/scripts/apple/setup_apple_signing.sh; R=tsumind-org/sound-db
+S=~/projects/tsumind-org/tsumind-standards/scripts/apple/setup_apple_signing.sh; R=tsumind-org/sound-db
 # (a) mục 9 cho repo (PrivacyInfo, khai mã hoá) - PR riêng, CI apple.yml xanh
 $S register-bundles --repos $R            # 👤 tạo App Record nếu chưa có
 $S push --repos $R && $S verify --repos $R
@@ -525,7 +525,7 @@ Cho website TsuMIND (`*.tsumind.com`) và bản web của app. Trước H1 đây
 ## PHỤ LỤC C - LỆNH NHANH
 
 ```bash
-S=~/projects/tsudev-standards/tsudev-standards/scripts/apple/setup_apple_signing.sh
+S=~/projects/tsumind-org/tsumind-standards/scripts/apple/setup_apple_signing.sh
 R=tsumind-org/sound-db; MA=sounddb; RUN=1234567890                    # thay theo repo / lần chạy
 $S doctor; $S status
 $S push --dry-run; $S verify

@@ -50,3 +50,11 @@ test('repo còn web/ và tệp khung đã bỏ: vẫn báo LỆCH và THỪA', t
   assert.match(r.stdout, /LỆCH g\/web\/shared\/a\.css/)
   assert.match(r.stdout, /THỪA g\/web\/shared\/cu\.css/)
 })
+
+test('chưa có repo của game: báo BỎ QUA và thoát khác 0', t => {
+  const { goc, chay } = dung(t, {})
+  rmSync(join(goc, 'g'), { recursive: true })
+  const r = chay('--apply')
+  assert.equal(r.status, 1)
+  assert.match(r.stderr, /BỎ QUA g/)
+})

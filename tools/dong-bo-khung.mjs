@@ -35,11 +35,12 @@ function tepCuaRepo (repo) {
 
 const { games, khung_tep_bo: tepBo = [] } = JSON.parse(readFileSync(join(KIT, 'danh-muc.json'), 'utf8'))
 let lech = 0
+let boQua = 0
 const chon = games.filter(g => g.khung_dong_bo && (!chi || g.id === chi))
 if (chi && !chon.length) { console.error(`Không có game '${chi}' với khung_dong_bo: true trong danh-muc.json`); process.exit(2) }
 for (const g of chon) {
   const repo = join(GOC, g.thu_muc)
-  if (!existsSync(repo)) { console.warn(`BỎ QUA ${g.id}: chưa có ${repo}`); continue }
+  if (!existsSync(repo)) { console.warn(`BỎ QUA ${g.id}: chưa có ${repo}`); boQua++; continue }
   // SPA (Vite): web/ là bản build, nên shared/ còn phải có trong client/public/ để build ra đủ.
   const tepRepo = tepCuaRepo(repo)
   const chiApp = !tepRepo.some(t => t.startsWith('web/')) && existsSync(join(repo, 'app', 'pubspec.yaml'))
@@ -69,4 +70,4 @@ for (const g of chon) {
   }
 }
 console.log(`dong-bo-khung: ${lech} tệp ${che === 'apply' ? 'đã ghi' : 'lệch'}`)
-if (che === 'check' && lech) process.exit(1)
+if ((che === 'check' && lech) || boQua) process.exit(1)

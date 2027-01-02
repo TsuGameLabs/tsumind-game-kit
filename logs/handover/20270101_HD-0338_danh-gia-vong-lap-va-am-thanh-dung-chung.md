@@ -3,7 +3,7 @@
 - **Mã phiếu**: HD-0338
 - **Từ**: tsumind-org/tsumind-standards (máy `dell`) - **Đến**: TsuGameLabs/tsumind-game-kit
 - **Thời điểm**: 01/01/2027
-- **Trạng thái**: MỞ
+- **Trạng thái**: ĐÓNG (02/01/2027)
 - **Ưu tiên / hạn**: thường, trước khi game 2D kế tiếp thêm âm thanh hoặc vật lý
 
 ## 1. Bối cảnh
@@ -25,5 +25,11 @@ Có quyết định ghi lại (đưa vào gói hay để riêng, kèm lý do); A
 
 ## 4. Kết quả (phiên nhận điền)
 
-- **Đã làm**:
-- **Ngày**:
+- **Đã làm**: quyết định KHÔNG đưa hai phần đó vào gói chung lúc này.
+  - Âm thanh: gói chung đã có lớp riêng (`AmThanhPlugin.java`): một `SoundPool` cố định 5 luồng phát, chạy ở luồng nền, bỏ bớt khi chờ quá 4 lệnh;
+    không dùng `audioplayers`. Hợp Nhất Hình Tròn cũng đã thay `audioplayers` bằng lớp riêng vì cần nhạc nền, thứ năm trò chơi kia không có.
+  - Vòng lặp bước cố định: chỉ Chú Chim Vỗ Cánh và Hợp Nhất Hình Tròn cần, mỗi trò chơi đã có bản gắn với luật riêng.
+  - Xét lại khi có trò chơi thứ ba cần nhạc nền hoặc vật lý.
+  - ADR-0002 mục 3.3 và 3.4 đã trỏ tới `TESTING_QUALITY.md` mục 8.1. Năm trò chơi đang đo theo cổng này (PLAN G16).
+- **Ngày**: 02/01/2027
+- **Ghi chú cho phiên gửi**: không có.
