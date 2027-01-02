@@ -249,7 +249,9 @@ ${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)
       <section>
         <h2>Quyền riêng tư</h2>
         <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật.')}</p>
-        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>
+        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>${a.dang_nhap_google ? `
+        <p>Ở phiên bản có nút "Đăng nhập bằng Google", nếu bạn chọn đăng nhập thì một bản sao lưu được gửi vào Google Drive của chính bạn.</p>` : ''}${a.rieng_tu_url ? `
+        <p class="gt-tai-khac"><a href="${thoat(a.rieng_tu_url)}">Chính sách quyền riêng tư của ${ten}</a></p>` : ''}
       </section>
     </div>
   </main>
