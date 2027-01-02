@@ -9,7 +9,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { runInNewContext } from 'node:vm'
 import { ABI, KIEU_APK, TRAN_BYTE, dsTep, ghimNenTang, saiLech, tenApk } from '../tools/tai-apk.mjs'
-import { dungSite, mienCua, sinhDanhMuc, sinhTrang } from '../tools/sinh-gioi-thieu.mjs'
+import { dungSite, mienCua, sinhDanhMuc, sinhRiengTu, sinhTrang } from '../tools/sinh-gioi-thieu.mjs'
 
 const DM = JSON.parse(readFileSync(new URL('../danh-muc.json', import.meta.url), 'utf8'))
 const coApp = DM.games.filter(g => g.app)
@@ -62,6 +62,21 @@ for (const g of coApp) {
   })
 }
 
+test('trang quyền riêng tư: đạt luật nhận diện, phần Google chỉ có khi app có đăng nhập, trang game dẫn tới', () => {
+  const co = coApp.filter(g => g.app.trang_rieng_tu)
+  assert.ok(co.length >= 1)
+  for (const g of co) {
+    const h = sinhRiengTu(g)
+    kiemHtml(h)
+    assert.match(h, new RegExp(`<link rel="canonical" href="${mienCua(g)}/quyen-rieng-tu/"`))
+    assert.match(h, /privacy@tsumind\.com/)
+    assert.equal(/drive\.appdata/.test(h), g.app.dang_nhap_google === true)
+    assert.match(sinhTrang(g), /href="\.\/quyen-rieng-tu\/"/)
+  }
+  const khong = sinhRiengTu({ ...co[0], app: { ...co[0].app, dang_nhap_google: undefined } })
+  assert.doesNotMatch(khong, /Google/)
+})
+
 test('ảnh chụp đúng khổ theo hướng màn hình của app', () => {
   for (const g of coApp) {
     const ngang = g.app.huong === 'ngang'
@@ -110,7 +125,7 @@ test('dựng site: đủ tài sản, mọi tham chiếu cục bộ trong HTML tr
   const html = []
   const duyet = d => { for (const t of readdirSync(d)) { const p = join(d, t); statSync(p).isDirectory() ? duyet(p) : p.endsWith('.html') && html.push(p) } }
   duyet(dich)
-  assert.equal(html.length, coApp.length + 2) // danh mục + 404
+  assert.equal(html.length, coApp.length + coApp.filter(g => g.app.trang_rieng_tu).length + 2) // danh mục + 404
   for (const f of html) {
     const h = readFileSync(f, 'utf8')
     for (const m of h.matchAll(/(?:src|href)="(\.{1,2}\/[^"#?]*)"/g)) {

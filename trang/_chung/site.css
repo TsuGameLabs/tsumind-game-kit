@@ -16,6 +16,13 @@
 /* Ảnh cửa sổ máy tính có chữ nhỏ: cột cố định (minmax co về mức nhỏ nhất khi có nhiều ảnh) và bỏ lề mặc định của figure. */
 .gt-anh--cua-so ul { grid-auto-columns: min(34rem, 88%); }
 .gt-anh--cua-so figure { margin: 0; }
+/* Trang chữ dài (quyền riêng tư). */
+.gt-van-ban { max-width: 46rem; margin: var(--sp-6) auto 0; display: grid; gap: var(--sp-6); }
+.gt-van-ban ul { margin: var(--sp-2) 0; padding-left: var(--sp-5); display: grid; gap: var(--sp-2); }
+.gt-van-ban p + p { margin-top: var(--sp-2); }
+.gt-van-ban code { overflow-wrap: anywhere; }
+.gt-van-ban a { color: var(--text-link); }
+
 @media (max-width: 40rem) {
   .gt-anh--ngang ul { grid-auto-columns: 88%; }
 }

@@ -249,7 +249,109 @@ ${coApk ? `          <dt>Dung lượng tải</dt><dd>${a.apk.map(t => mb(t.byte)
       <section>
         <h2>Quyền riêng tư</h2>
         <p>${thoat(a.rieng_tu || 'App chỉ kết nối tsumind.com và game.tsumind.com để kiểm tra và tải bản cập nhật.')}</p>
-        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>
+        <p>Điểm, kỷ lục và cài đặt chỉ lưu trên máy của bạn; ${a.windows ? 'gỡ app Android là xoá hết, gỡ bản Windows vẫn giữ lại (xoá được trong Cài đặt của ứng dụng)' : 'gỡ app là xoá hết'}.</p>${a.trang_rieng_tu ? `
+        <p><a href="./quyen-rieng-tu/">Xem đầy đủ quyền riêng tư</a></p>` : ''}
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+`
+}
+
+// Trang quyền riêng tư của một game ở "/<id>/quyen-rieng-tu/" (app.trang_rieng_tu = ngày cập nhật DD/MM/YYYY). Cửa hàng và màn xin quyền
+// của Google trỏ tới đây, nên chỉ ghi điều app thật sự làm; đổi app thì đổi trang trước. app.dang_nhap_google: có lối đăng nhập (ADR-0072).
+export function sinhRiengTu (g) {
+  const a = g.app
+  const ten = thoat(g.ten)
+  const url = `${mienCua(g)}/quyen-rieng-tu/`
+  const moTa = `${ten} lưu gì trên máy, gửi gì qua mạng và cách xoá dữ liệu của bạn.`
+  const google = a.dang_nhap_google
+    ? `
+      <section>
+        <h2>Khi bạn đăng nhập bằng Google</h2>
+        <p>Phần này áp dụng cho phiên bản có nút <strong>Đăng nhập bằng Google</strong>. Việc đăng nhập là tuỳ chọn, chơi với tư cách khách vẫn đủ tính năng.</p>
+        <ul>
+          <li><strong>Quyền xin:</strong> chỉ quyền đọc và ghi thư mục riêng của ứng dụng trong Google Drive của bạn (<code>drive.appdata</code>).
+            App không xem được tệp khác trong Drive và không xin tên, email hay ảnh đại diện.</li>
+          <li><strong>Gửi đi:</strong> tiến độ và kỷ lục của trò chơi này, kèm một mã ngẫu nhiên để không trộn dữ liệu giữa các tài khoản.
+            App gửi thẳng tới Google Drive của bạn. TsuMIND không nhận và không xem được bản sao này.</li>
+          <li><strong>Mục đích:</strong> giữ tiến độ khi bạn đổi máy hoặc cài lại trò chơi. Dữ liệu này không được bán, không chuyển cho bên khác,
+            không dùng để quảng cáo.</li>
+          <li><strong>Thời gian lưu:</strong> tới khi bạn xoá.</li>
+        </ul>
+        <p>${ten} dùng thông tin nhận từ API của Google đúng theo
+          <a href="https://developers.google.com/terms/api-services-user-data-policy" rel="noopener">Chính sách dữ liệu người dùng của Dịch vụ API Google</a>,
+          gồm cả các yêu cầu về Sử dụng có giới hạn.</p>
+      </section>
+      <section>
+        <h2>Xoá bản sao lưu và ngắt kết nối Google</h2>
+        <p>Mở Cài đặt của trò chơi, mục <strong>Tài khoản và dữ liệu</strong>:</p>
+        <ul>
+          <li><strong>Xoá bản sao lưu trên Drive</strong> xoá bản sao của trò chơi này và ngừng sao lưu.</li>
+          <li><strong>Ngắt kết nối Google</strong> thu hồi quyền đã cấp cho trò chơi.</li>
+          <li><strong>Đăng xuất</strong> ngừng sao lưu, bản trên Drive vẫn còn.</li>
+        </ul>
+        <p>Đã gỡ trò chơi? Mở Google Drive trên máy tính, vào Cài đặt, mục Quản lý ứng dụng, tìm trò chơi rồi xoá dữ liệu ứng dụng ẩn và ngắt kết nối.</p>
+      </section>`
+    : ''
+  return `<!doctype html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- TỆP SINH từ danh-muc.json - sửa ở bộ sinh, không sửa tệp này. -->
+  <title>Quyền riêng tư của ${ten} | TsuMIND</title>
+  <meta name="description" content="${moTa}" />
+  <meta name="theme-color" content="#0A0A0A" />
+  <script src="../../shared/giao-dien.js"></script>
+  <link rel="canonical" href="${url}" />
+  <meta property="og:site_name" content="TsuMIND" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Quyền riêng tư của ${ten}" />
+  <meta property="og:description" content="${moTa}" />
+  <meta property="og:image" content="${mienCua(g)}/og-image.png" />
+  <meta property="og:url" content="${url}" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="../../favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="96x96" href="../../favicon-96x96.png" />
+  <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="stylesheet" href="../../shared/tokens.css" />
+  <link rel="stylesheet" href="../../shared/tsumind-chan-trang.css" />
+  <link rel="stylesheet" href="../../shared/gioi-thieu.css" />
+  <link rel="stylesheet" href="../../shared/site.css" />
+  <script defer src="../../shared/tsumind-chan-trang.js"></script>
+</head>
+<body data-platform="web">
+  <main class="gt">
+    <header class="gt-dau gt-dau--danh-muc">
+      <div>
+        <p class="gt-ve"><a href="../">← ${ten}</a></p>
+        <h1>Quyền riêng tư của ${ten}</h1>
+        <p class="gt-mo-ta">Cập nhật ngày ${thoat(a.trang_rieng_tu)}</p>
+      </div>
+    </header>
+    <div class="gt-van-ban">
+      <section>
+        <h2>Dữ liệu trên máy của bạn</h2>
+        <p>Tiến độ, kỷ lục và cài đặt nằm trong vùng lưu riêng của app trên máy. App không gửi chúng cho TsuMIND. Ảnh kết quả chỉ rời máy khi bạn tự bấm chia sẻ.</p>
+        <p>Muốn xoá thì gỡ app, hoặc vào cài đặt Android, mục Ứng dụng, chọn ${ten} rồi xoá dữ liệu.</p>
+      </section>
+      <section>
+        <h2>Kết nối mạng</h2>
+        <p>App kết nối <code>tsumind.com</code> và <code>game.tsumind.com</code> để kiểm tra và tải bản cập nhật. Yêu cầu này không kèm tiến độ, điểm hay mã định danh của bạn.
+          Như mọi kết nối mạng, máy chủ thấy địa chỉ IP và thời điểm kết nối; cách xử lý nằm trong
+          <a href="https://tsumind.com/privacy">chính sách quyền riêng tư của TsuMIND</a>.</p>
+      </section>${google}
+      <section>
+        <h2>Trẻ em</h2>
+        <p>Trò chơi không hỏi tên, tuổi hay thông tin liên hệ.${a.dang_nhap_google ? ' Người dưới 16 tuổi cần hỏi cha mẹ hoặc người giám hộ trước khi đăng nhập bằng Google.' : ''}</p>
+      </section>
+      <section>
+        <h2>Liên hệ</h2>
+        <p>Câu hỏi hoặc yêu cầu về dữ liệu cá nhân xin gửi tới <a href="mailto:privacy@tsumind.com">privacy@tsumind.com</a>. Khi trang này thay đổi, ngày cập nhật ở đầu trang đổi theo.</p>
       </section>
     </div>
   </main>
@@ -391,6 +493,10 @@ export function dungSite (dich, thuMucApk) {
     mkdirSync(join(dich, g.id), { recursive: true })
     if (existsSync(nguon)) cpSync(nguon, join(dich, g.id), { recursive: true })
     writeFileSync(join(dich, g.id, 'index.html'), sinhTrang(g))
+    if (g.app.trang_rieng_tu) {
+      mkdirSync(join(dich, g.id, 'quyen-rieng-tu'), { recursive: true })
+      writeFileSync(join(dich, g.id, 'quyen-rieng-tu/index.html'), sinhRiengTu(g))
+    }
   }
   return loi
 }

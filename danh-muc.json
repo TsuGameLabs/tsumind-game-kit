@@ -575,6 +575,8 @@
       ],
       "app": {
         "android_id": "com.tsumind.hopnhathinhtron",
+        "trang_rieng_tu": "02/01/2027",
+        "dang_nhap_google": true,
         "trang_thai": "da-phat-hanh",
         "phien_ban": "1.0.1",
         "android_toi_thieu": "7.0",

@@ -6,6 +6,8 @@
 
 ### Thêm
 
+- Trang `game.tsumind.com/hop-nhat-hinh-tron/quyen-rieng-tu/` (`app.trang_rieng_tu`, `app.dang_nhap_google`): dữ liệu trên máy, kết nối mạng, sao lưu Google Drive
+  và cách xoá. Cần có trước khi công bố màn xin quyền của Google.
 - Trang `game.tsumind.com/nuicam3d/` cho app Núi Cấm 3D (sắp ra mắt). Bộ sinh trang nhận trò chơi nằm ngang (`app.huong`) và app có dùng mạng
   (`app.mang`, `app.rieng_tu`).
 - Site trò chơi có bộ chọn giao diện Sáng / Tối / Hệ thống ở chân trang, mặc định theo hệ thống.
