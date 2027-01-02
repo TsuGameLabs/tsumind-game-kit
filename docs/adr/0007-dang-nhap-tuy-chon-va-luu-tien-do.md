@@ -1,7 +1,7 @@
 # ADR-0007 - Đăng nhập tuỳ chọn và lưu tiến độ cho trò chơi
 
-- Trạng thái: **ĐỀ XUẤT**, phần kit của ADR-0070 và ADR-0072 (bộ quy ước). Chỉ đưa vào trò chơi phát hành khi ADR-0072 có hiệu lực và
-  trò chơi có tên trong bảng sản phẩm của ADR-0070.
+- Trạng thái: **CHẤP NHẬN**, phần kit của ADR-0070 và ADR-0072 (bộ quy ước, hiệu lực từ `v14.x`). Chỉ trò chơi có tên trong bảng
+  sản phẩm của ADR-0070 mới được dùng.
 - Ngày: 01/01/2027. Sửa 02/01/2027: bỏ Facebook, thêm màn chọn lối vào, tách lớp Google khỏi kit, ghép tự động.
 
 ## 1. Bối cảnh
@@ -18,9 +18,11 @@ Chủ dự án muốn mọi trò chơi có đăng nhập Google kèm chế độ
 4. Hai bên cùng đổi thì tự ghép theo từng kho (`KhoTienDo.ghep`), không hỏi giữ bản nào. Hàm ghép phải giao hoán, chạy lại không đổi kết quả,
    và ném `FormatException` khi trường nào sai; khi đó cả máy lẫn Drive giữ nguyên.
 5. Không ghép khi đang trong ván. Sao lưu chạy khi mở app và khi xong ván.
-6. Xoá bản trên Drive, ngắt kết nối, xoá dữ liệu trên máy là ba việc riêng. Bản trên Drive biến mất thì mọi máy ngừng tự sao lưu
+6. Xoá bản trên Drive, ngắt kết nối, xoá dữ liệu trên máy là ba việc riêng. Xoá bản trên Drive để lại mã nhận kho kèm dấu `da_xoa`,
+   trừ khi người chơi chọn xoá cả mã. Gặp dấu đó, hoặc bản trên Drive biến mất, thì mọi máy ngừng tự sao lưu
    cho tới khi người chơi bấm "Sao lưu ngay", để bản vừa xoá không tự sống lại từ máy khác.
-7. Lượt chơi có tài khoản mang dấu `tk`; thiếu dấu là lượt của khách, kể cả sau khi chép vào tài khoản.
+7. Drive trống mà máy còn kho của một tài khoản thì hỏi người chơi dùng lại kho nào hay mở kho mới, nêu ngày dùng cuối của từng kho.
+8. Lượt chơi có tài khoản mang dấu `tk`; thiếu dấu là lượt của khách, kể cả sau khi chép vào tài khoản.
 
 ## 3. Đã cân nhắc
 
@@ -31,6 +33,6 @@ Chủ dự án muốn mọi trò chơi có đăng nhập Google kèm chế độ
 
 ## 4. Việc phải xong trước khi phát hành
 
-- ADR-0072 gộp và repo trò chơi nâng `.standards` lên bản có nó; khai `network-egress.json` và `.central-login-allow`.
+- Repo trò chơi nâng `.standards` lên bản có nó; khai `network-egress.json` và `.central-login-allow`.
 - Lớp Google thật, thử trên điện thoại bằng APK ký khoá phát hành, rà độc lập.
 - Trang quyền riêng tư nhắc Google Drive và cách xoá; tờ An toàn dữ liệu.
