@@ -6,6 +6,7 @@
 
 ### Thêm
 
+- Trang Hợp Nhất Hình Tròn nói rõ việc sao lưu Google Drive và dẫn tới chính sách riêng (`app.dang_nhap_google`, `app.rieng_tu_url`).
 - Trang `game.tsumind.com/nuicam3d/` cho app Núi Cấm 3D (sắp ra mắt). Bộ sinh trang nhận trò chơi nằm ngang (`app.huong`) và app có dùng mạng
   (`app.mang`, `app.rieng_tu`).
 - Site trò chơi có bộ chọn giao diện Sáng / Tối / Hệ thống ở chân trang, mặc định theo hệ thống.
