@@ -62,6 +62,17 @@ for (const g of coApp) {
   })
 }
 
+test('app có đăng nhập Google: trang nói rõ việc sao lưu và dẫn tới chính sách riêng; app khác thì không nhắc Google Drive', () => {
+  assert.ok(coApp.some(g => g.app.dang_nhap_google))
+  for (const g of coApp) {
+    const h = sinhTrang(g)
+    assert.equal(h.includes('Google Drive'), g.app.dang_nhap_google === true, g.id)
+    if (!g.app.dang_nhap_google) continue
+    assert.match(g.app.rieng_tu_url, /^https:\/\/tsumind\.com\/privacy\//)
+    assert.ok(h.includes(`href="${g.app.rieng_tu_url}"`))
+  }
+})
+
 test('ảnh chụp đúng khổ theo hướng màn hình của app', () => {
   for (const g of coApp) {
     const ngang = g.app.huong === 'ngang'
