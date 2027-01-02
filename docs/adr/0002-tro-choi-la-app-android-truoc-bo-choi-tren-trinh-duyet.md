@@ -60,7 +60,7 @@
 | --- | --- |
 | Kích thước | APK tách ABI (`arm64-v8a`, `armeabi-v7a`): dung lượng **tải** (nén gzip, gần với Play/trình duyệt) ≤ 10 MiB; APK thô ≤ 20 MiB. Số đo 25/12/2026 (Lật Mảnh Ghép): engine `libflutter.so` 11,3 MB lưu không nén (Android ≥ 6.0) nên thô 16,8 MB, tải 7,9 MB. Dựng `--obfuscate --split-debug-info`; AAB cho Play |
 | Khởi động lạnh | ≤ 2 giây tới màn chơi trên máy tầm trung (Android 10+, 4 GB RAM) |
-| Khung hình | 60 khung hình/giây ổn định, không khung > 32 ms trong 60 giây chơi (Flutter DevTools / `flutter run --profile`) |
+| Khung hình | Theo `.standards/docs/TESTING_QUALITY.md` mục 8.1 (sửa 02/01/2027, phiếu kênh #69): trong lúc chơi không khung nào > 51 ms, tối đa 0,1% số khung > 32 ms, không chậm dần; đo trên điện thoại thật bằng bản phát hành |
 | Hỗ trợ | `minSdk` 24 (Android 7.0), `targetSdk` theo mức Play hiện hành (36); dọc là chính, xoay ngang không vỡ bố cục; màn 4,7-7 inch và máy tính bảng |
 | Đầy đủ | Màn mở đầu, chọn cấp/chặng, hướng dẫn cách chơi lần đầu, tạm dừng/tiếp tục (tự tạm dừng khi rời app), kết quả + sao, kỷ lục, cài đặt âm thanh/rung, giới thiệu + quyền riêng tư; toàn bộ tiếng Việt (ADR-0021) |
 | Tiếp cận | Vùng chạm ≥ 48 dp, tương phản đạt WCAG AA, tôn trọng "giảm chuyển động" và cỡ chữ hệ thống |
@@ -68,7 +68,7 @@
 
 ### 3.4 Cổng phát hành Android
 
-CI xanh (phân tích, test, dựng APK/AAB, kiểm quyền, kiểm kích thước) + chơi thử trên máy thật hoặc giả lập đạt mục 3.3 + trang giới thiệu
+CI xanh (phân tích, test, dựng APK/AAB, kiểm quyền, kiểm kích thước) + chơi thử trên máy thật đạt mục 3.3, gồm phép đo `TESTING_QUALITY.md` 8.1 + trang giới thiệu
 có ảnh chụp app thật + `app-integrity.json` khai `platforms: ["android"]`. Ghi ngày đạt vào `docs/ARCHITECTURE.md` của repo game.
 
 ### 3.5 Game 3D (`nuicam3d`) và game luyện tập (`luyen-go-phim`)

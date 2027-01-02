@@ -15,8 +15,8 @@
   đạt bằng Skia vì máy ảo sập khi dùng Impeller (bản cũ cũng vậy). CHƯA thử trên máy thật, chưa thử Windows thật.
   ĐÃ LÊN TRANG 02/01/2027 (PR #86, `a903598`): tệp tải về khớp SHA-256, bản kê `versions.json` ghi 1.2.0 và 1.3.0 (Android, Windows).
   1.2.1 / 1.3.1 đã ký thử, CHƯA đăng: số đo điện thoại thật ở PLAN G16, ba game phải đo lại. Còn thử Windows thật.
-  Bộ quy ước v14.2.0 (ADR-0072) buộc có hai lối vào trước lần phát hành kế, trừ bản vá lỗi nghiêm trọng: chờ chủ dự án chốt 1.2.1 đăng trước hay chờ đăng nhập (PLAN G15).
-- [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
+  Bộ quy ước v14.2.0 (ADR-0072) buộc có hai lối vào trước lần phát hành kế, trừ bản vá lỗi nghiêm trọng: chủ dự án ĐÃ CHỐT 02/01/2027: 1.2.1 / 1.3.1 là bản vá, đăng ngay khi đo đạt G16; đăng nhập làm ở bản kế (PLAN G15).
+- [x] **BG-0043 (phiếu ĐÓNG 02/01/2027, còn A5: chủ dự án xoá 4 Pages cũ)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
   01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. CHỦ DỰ ÁN ĐỔI HƯỚNG 01/01/2027: Luyện Gõ Phím SONG SONG Android + Windows (ADR-0005),
   repo công khai là chủ ý, game mới tên Hợp Nhất Hình Tròn (PLAN G9, G10). Bản Windows: repo game #64, gói chung 0.4.0,
   `tools/phat-hanh-windows.sh`, bản kê kênh `windows`. CI Windows cài, mở, cập nhật, gỡ đạt. Repo game `main` `08cc2b0` xanh cả Android và Windows. 1.2.0 KHÔNG đăng (Android không gõ được dấu: `enableSuggestions: false` bị bàn phím coi là ô mật khẩu), thay bằng 1.2.1.

@@ -94,7 +94,7 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [x] **A1** Phát hành APK ký thật trên repo `-releases` (ADR-0003 mục 2.4): ký ngoại tuyến (`docs/PHAT_HANH.md`). 5/5 game v1.0.0 công khai
       26/12/2026 (lat-manh-ghep, luyen-go-phim, xin-chao-nui-cam, chu-chim-vo-canh, noi-hinh-giong-nhau); khoá ký sao lưu mã hoá (`~/.local/bin/sao-luu-khoa-ky.sh`, bản của bộ quy ước).
 - [x] **G7** Phiếu cho phiên `tsumind-nuicam3d` (ADR-0003 mục 2.3): chỉ Android; đo bản web trên máy thật rồi chọn TWA hay làm thử Godot 4 có hạn. Đã gửi 25/12/2026 (`tsumind-nuicam3d` HD-TZZDR); phần làm thuộc repo đó.
-- [ ] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
+- [x] **G8** Giao diện riêng cho từng game + rà cổng ADR-0002 mục 3.3/3.4, bản 1.1.0 (phiếu BG-0043, chủ dự án 27/12/2026).
       - 30/12/2026: 5 giao diện và gói chung đã gộp. Còn: chủ dự án ký + đăng 1.1.0, đo máy thật; agent đổi ảnh và APK trên site sau khi đăng.
 - [ ] **G9** Luyện Gõ Phím phát triển SONG SONG Android và Windows (ADR-0005, chủ dự án 01/01/2027; thay "chỉ Windows" của ADR-0004), bản 1.2.1 chung (1.2.0 bỏ vì Android không gõ được dấu).
       App Android đã khôi phục ở repo game (#65), `main` xanh. 1.2.1 đã công bố và lên site 01/01/2027. Gõ dấu đạt trên SM-M325FV (Telex/VNI, Laban Key/Samsung). Còn: máy Windows thật.
