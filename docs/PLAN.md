@@ -100,7 +100,7 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
       App Android đã khôi phục ở repo game (#65), `main` xanh. 1.2.1 đã công bố và lên site 01/01/2027. Gõ dấu đạt trên SM-M325FV (Telex/VNI, Laban Key/Samsung). Còn: máy Windows thật.
 - [x] **G10** Game thứ sáu **Hợp Nhất Hình Tròn** (tên cũ Giải Đố Núi Cấm, đổi theo yêu cầu chủ dự án 01/01/2027), id `hop-nhat-hinh-tron`.
       Đã đổi tên trong repo game (#7), thêm vào danh mục và trang giới thiệu (sắp ra mắt). Hai repo, thư mục và liên kết đã theo tên mới (01/01/2027). Hai khoá đã tạo và ghim
-      (#13 repo game). `dell` đã rà và thử máy thật; chủ dự án đã ký, 1.0.0 lên trang 02/01/2027 (#87), 1.0.1 nối tiếp cùng ngày.
+      (#13 repo game). `dell` đã rà và thử máy thật; chủ dự án đã ký, 1.0.0 lên trang 02/01/2027 (#87), 1.0.1 (#88) và 1.0.2 nối tiếp cùng ngày.
 - [x] **G11** (gói 0.6.0, có từ 1.1.2 / 1.2.2) Từ phiếu LO-0126: cho game báo "đang bận" để hoãn màn khoá cập nhật tới hết ván; `phienBan` khớp `pubspec.yaml` đã có ở khung (#75).
 - [ ] **G12** `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
 - [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Mã và bản phát hành xong 02/01/2027; còn đưa lên trang và đo trên máy thật.
