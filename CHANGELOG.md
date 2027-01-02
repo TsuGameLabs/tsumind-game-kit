@@ -6,6 +6,8 @@
 
 ### Thêm
 
+- Gói Flutter chung 0.8.0: phiên chơi có chế độ khách và đăng nhập tuỳ chọn, màn chọn lối vào, mục "Tài khoản và dữ liệu" trong Cài đặt, tự ghép
+  bản sao lưu (`PhienChoi`, `KhoTienDo`, `SoKyLuc.ghep`; ADR-0007). Kit không gọi mạng; chưa trò chơi nào dùng.
 - Trang Hợp Nhất Hình Tròn nói rõ việc sao lưu Google Drive và dẫn tới chính sách riêng (`app.dang_nhap_google`, `app.rieng_tu_url`).
 - Trang `game.tsumind.com/nuicam3d/` cho app Núi Cấm 3D (sắp ra mắt). Bộ sinh trang nhận trò chơi nằm ngang (`app.huong`) và app có dùng mạng
   (`app.mang`, `app.rieng_tu`).
