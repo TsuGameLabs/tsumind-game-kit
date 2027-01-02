@@ -578,7 +578,7 @@
         "dang_nhap_google": true,
         "rieng_tu_url": "https://tsumind.com/privacy/hop-nhat-hinh-tron",
         "trang_thai": "da-phat-hanh",
-        "phien_ban": "1.0.2",
+        "phien_ban": "1.0.3",
         "android_toi_thieu": "7.0",
         "mau": "#2F77B5",
         "anh": [
@@ -620,37 +620,37 @@
         "apk": [
           {
             "abi": "arm64-v8a",
-            "tep": "tsumind-hop-nhat-hinh-tron-1.0.2-arm64-v8a.apk",
+            "tep": "tsumind-hop-nhat-hinh-tron-1.0.3-arm64-v8a.apk",
             "byte": 18982682,
-            "sha256": "06f6422f75bd99e6b59d60dbe69f70b09fc122dffb221d3a874e13ab71e5c86d"
+            "sha256": "901e4122fcdaecfeaf3774961a169b996b87192a4430c9a267bd14a946323963"
           },
           {
             "abi": "armeabi-v7a",
-            "tep": "tsumind-hop-nhat-hinh-tron-1.0.2-armeabi-v7a.apk",
-            "byte": 16553762,
-            "sha256": "b77028b045ace3651f66656d16f34d2a6c1513fc83d97deffe57c832f0c9abb9"
+            "tep": "tsumind-hop-nhat-hinh-tron-1.0.3-armeabi-v7a.apk",
+            "byte": 16566050,
+            "sha256": "02ceed2cd559d435efaf07fe7393a957866b0248166222b8a2d1b1ecdb0d1357"
           }
         ],
         "mo_ta": [
           {
-            "tep": "tsumind-hop-nhat-hinh-tron_1.0.2_update-android-arm64-v8a.json",
+            "tep": "tsumind-hop-nhat-hinh-tron_1.0.3_update-android-arm64-v8a.json",
             "byte": 246,
-            "sha256": "ffa0f26fa5c006d3187cb8d0afe5a166b006ba940b83411a1f6047b2f5eaa0d1"
+            "sha256": "6cc311463b44c433f40df7336a27f2922a43d78c4342986e48fc4092f4d56bd3"
           },
           {
-            "tep": "tsumind-hop-nhat-hinh-tron_1.0.2_update-android-arm64-v8a.json.sig",
+            "tep": "tsumind-hop-nhat-hinh-tron_1.0.3_update-android-arm64-v8a.json.sig",
             "byte": 158,
-            "sha256": "39079e324410d351801220294b66bb7025f80178635d2c49fa15b55e9f368886"
+            "sha256": "345b45be01dca0a964ca2d750f94bc6e15adaa7943b49385dc459e716465019a"
           },
           {
-            "tep": "tsumind-hop-nhat-hinh-tron_1.0.2_update-android-armeabi-v7a.json",
+            "tep": "tsumind-hop-nhat-hinh-tron_1.0.3_update-android-armeabi-v7a.json",
             "byte": 250,
-            "sha256": "3d6d120a27ecb45661d07699246c34bdf0dce0b3c5f1edfd68166de77c7c912a"
+            "sha256": "b234261c10b771281b44acaac27ed57511b794684913dfdb3630e8be3c538987"
           },
           {
-            "tep": "tsumind-hop-nhat-hinh-tron_1.0.2_update-android-armeabi-v7a.json.sig",
+            "tep": "tsumind-hop-nhat-hinh-tron_1.0.3_update-android-armeabi-v7a.json.sig",
             "byte": 158,
-            "sha256": "a20972565563dda47ce42314c9ef6ad6162c87c87d5c3e02fd8f4e4e38dcf8f9"
+            "sha256": "a08d5f1d178767606869574450603f28ce088c69527fcfff706973dd077029fa"
           }
         ]
       }
