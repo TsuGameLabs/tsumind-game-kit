@@ -14,7 +14,8 @@
   1.1.2 / 1.2.2 đã công bố cùng ngày nhưng KHÔNG đưa lên trang, thay bằng bản này. Máy ảo GitHub (`thu-may-ao.yml`): cả 5 đạt, riêng Núi Cấm và Chim
   đạt bằng Skia vì máy ảo sập khi dùng Impeller (bản cũ cũng vậy). CHƯA thử trên máy thật, chưa thử Windows thật.
   ĐÃ LÊN TRANG 02/01/2027 (PR #86, `a903598`): tệp tải về khớp SHA-256, bản kê `versions.json` ghi 1.2.0 và 1.3.0 (Android, Windows).
-  Còn: thử và đo trên điện thoại thật (chờ máy rảnh và chủ dự án đồng ý cài), thử Windows thật.
+  1.2.1 / 1.3.1 đã ký thử, CHƯA đăng: số đo điện thoại thật ở PLAN G16, ba game phải đo lại. Còn thử Windows thật.
+  Bộ quy ước v14.2.0 (ADR-0072) buộc có hai lối vào trước lần phát hành kế, trừ bản vá lỗi nghiêm trọng: chờ chủ dự án chốt 1.2.1 đăng trước hay chờ đăng nhập (PLAN G15).
 - [ ] **BG-0043 (phiếu MỞ, làm trước tiên)**: gỡ tên miền khỏi 4 Pages cũ, rà cổng ADR-0002 mục 3.4, làm lại giao diện 5 game, bản 1.1.0.
   01/01/2027 (LM): 1.1.1 đã lên trang và bản kê ghi 1.1.1 cho cả 5 game. CHỦ DỰ ÁN ĐỔI HƯỚNG 01/01/2027: Luyện Gõ Phím SONG SONG Android + Windows (ADR-0005),
   repo công khai là chủ ý, game mới tên Hợp Nhất Hình Tròn (PLAN G9, G10). Bản Windows: repo game #64, gói chung 0.4.0,

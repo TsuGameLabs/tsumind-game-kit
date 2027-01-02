@@ -105,5 +105,10 @@ Nguồn: [ADR-0002](adr/0002-tro-choi-la-app-android-truoc-bo-choi-tren-trinh-du
 - [x] **G12** (có ở cả 5 game: tệp `<id>-apk-choi-thu` của `android.yml`) `android.yml` mỗi game có thêm bản chơi thử không ghim vân tay: bản CI ký debug mà ghim vân tay thật thì tự khoá "Phiên bản không chính thức".
 - [ ] **G13** Bộ hình và chuyển động mới cho 5 game, phát hành 1.2.0 (Luyện Gõ Phím 1.3.0). Đã phát hành và lên trang 02/01/2027; còn đo trên máy thật.
 - [ ] **G14** Màn dừng khi app bị can thiệp (`APP_INTEGRITY.md` 2.3.1, bộ quy ước v13.199.0): CHỜ mô-đun chung `tsumind_ui` phát hành, repo không được tự viết mã dò.
+- [ ] **G15** Hai lối vào "Đăng nhập bằng Google" và "Chơi với tư cách khách" cho mọi game (ADR-0072 của bộ quy ước, Phase TC0): làm tiếp từ PR nháp #82.
+- [ ] **G16** Đạt cổng khung hình (`TESTING_QUALITY.md` 8.1: tối đa 0,1% khung trên 32 ms, không khung nào quá 51 ms) trước khi đăng 1.2.1 / 1.3.1.
+      Chơi tay trên OPPO CPH1989 (60 Hz) 02/01/2027, khung trên 32 ms: Chú Chim Vỗ Cánh 1/4300 (dài nhất 51,5 ms), Xin Chào Núi Cấm 0/7047 (27,3 ms) ĐẠT,
+      Lật Mảnh Ghép 19/3215, Nối Hình Giống Nhau 6/2756, Luyện Gõ Phím 11/1783 CHƯA ĐẠT. SM-M325FV (90 Hz): Chú Chim 0/8963 ĐẠT, bốn game còn lại chưa đo tay.
+      Ba game chưa đạt đã sửa (PR #44, #44, #77 của từng repo), CHƯA đo lại.
 
 Tiêu chí nghiệm thu mỗi game: cổng ADR-0002 mục 3.3 + 3.4 đạt, APK trên Release của repo `-releases`, trang giới thiệu có ảnh chụp app thật.
